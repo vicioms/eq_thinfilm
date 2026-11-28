@@ -58,7 +58,7 @@ square deviation $w^2$ of the arc from the cubic, along its normal, and take
 $X$ as the length of the cubic. The cubic removes the mean position, tilt and
 curvature of an arc. For a self-affine contour, $w\propto X^{\zeta}$; the
 local exponent is $d\ln w/d\ln X$, with $95\%$ bootstrap intervals over
-realizations.
+realizations. We use arcs up to $\ell=P/4$ and all sizes $L_x$.
 All quantities are computed from the saved pinned contours.
 
 \begin{table}[H]
@@ -135,23 +135,54 @@ All quantities are computed from the saved pinned contours.
 
 \begin{figure}[H]
  \centering
- \includegraphics[width=\linewidth]{fig4_arc_width.pdf}
- \caption{Width $w$ of arcs about a smooth cubic versus the arc size $X$, at
- $L_x=1024$, for arcs up to $\ell=L_x/4$. Symbols as in
- Fig.~\ref{fig:spectra}. Black guides show $X^{1.25}$ (qEW, dashed) and
- $X^{0.63}$ (qKPZ, dash-dotted), fitted in amplitude for $X\geq50$ and
- placed $2.2$ times above the largest $\Delta$ and below the smallest
- $\Delta$ in each panel.}
- \label{fig:arc-width}
+ \includegraphics[width=\linewidth]{fig4_arc_isotropic.pdf}
+ \caption{Arc widths of isotropic walls.
+ (a) Consecutive arcs of length $\ell=256$ (coloured) with their fitted
+ cubics (black), for the wall at $\Delta=0.04$, $L_x=1024$ and seed $0$.
+ (b) Width $w$ about the cubic versus the arc size $X$ at $\Delta=0.04$ for
+ every $L_x$; the grey line is $\Delta=0.02$ at $L_x=2048$.
+ The black dashed and dotted lines have slopes $1.25$ and $0.63$.
+ (c) Local exponent $d\ln w/d\ln X$, with $95\%$ bootstrap intervals.}
+ \label{fig:arc-isotropic}
 \end{figure}
 
 \begin{figure}[H]
  \centering
- \includegraphics[width=\linewidth]{fig5_arc_local.pdf}
- \caption{Local exponent $d\ln w/d\ln X$ of the widths in
- Fig.~\ref{fig:arc-width}. Error bars give $95\%$ bootstrap intervals. The
- dashed and dash-dotted lines mark qEW and qKPZ.}
- \label{fig:arc-local}
+ \includegraphics[width=\linewidth]{fig5_arc_edge.pdf}
+ \caption{Arc widths of edge walls.
+ (a) Consecutive arcs of length $\ell=256$ (coloured) with their fitted
+ cubics (black), for the wall at $\Delta=0.04$, $L_x=1024$ and seed $0$.
+ (b) Width $w$ about the cubic versus the arc size $X$ at $\Delta=0.04$ for
+ every $L_x$; grey lines are $\Delta=0.02$ ($L_x=2048$), $0.08$ and $0.16$ ($L_x=1024$), from light to dark.
+ The black dashed and dotted lines have slopes $1.25$ and $0.63$.
+ (c) Local exponent $d\ln w/d\ln X$, with $95\%$ bootstrap intervals.}
+ \label{fig:arc-edge}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig6_arc_screw.pdf}
+ \caption{Arc widths of screw walls.
+ (a) Consecutive arcs of length $\ell=256$ (coloured) with their fitted
+ cubics (black), for the wall at $\Delta=0.04$, $L_x=1024$ and seed $0$.
+ (b) Width $w$ about the cubic versus the arc size $X$ at $\Delta=0.04$ for
+ every $L_x$; the grey line is $\Delta=0.02$ at $L_x=2048$.
+ The black dashed and dotted lines have slopes $1.25$ and $0.63$.
+ (c) Local exponent $d\ln w/d\ln X$, with $95\%$ bootstrap intervals.}
+ \label{fig:arc-screw}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig7_arc_45.pdf}
+ \caption{Arc widths of $45^\circ$ walls.
+ (a) Consecutive arcs of length $\ell=256$ (coloured) with their fitted
+ cubics (black), for the wall at $\Delta=0.04$, $L_x=1024$ and seed $0$.
+ (b) Width $w$ about the cubic versus the arc size $X$ at $\Delta=0.04$ for
+ every $L_x$; the grey line is $\Delta=0.02$ at $L_x=1024$.
+ The black dashed and dotted lines have slopes $1.25$ and $0.63$.
+ (c) Local exponent $d\ln w/d\ln X$, with $95\%$ bootstrap intervals.}
+ \label{fig:arc-45}
 \end{figure}
 
 \textbf{Discussion.} \emph{(1) Isotropic disorder.} At $\Delta=0.04$, $u_o/W$
@@ -195,15 +226,20 @@ sizeable fraction of $W$.
 
 \emph{(5) Arc widths.} At small $X$ the arcs are smooth, and the local
 exponent has a maximum of $2.0$--$2.4$ at $X\simeq12$--$20$, where the cubic
-removes the curvature of short arcs (Figs.~\ref{fig:arc-width} and
-\ref{fig:arc-local}). It then decreases. At $X\simeq200$ it gives
-$1.27$--$1.30$ for isotropic walls, close to qEW, $1.07$--$1.25$ for edge
-walls, $1.10$--$1.13$ for screw walls and $1.09$--$1.13$ for $45^\circ$
-walls. For edge walls at $\Delta=0.16$, the arc widths give $1.18$ at
-$X\simeq210$, larger than the spectral estimate; folds as large as $W$ affect
-the two estimators differently. At $L_x=1024$ the arcs reach only
-$X\simeq200$--$450$, so they cover at most the start of the edge crossover to
-qKPZ seen in Fig.~\ref{fig:local}b.
+removes the curvature of short arcs. The widths for different $L_x$ nearly coincide
+where they overlap. Isotropic walls approach qEW: at $\Delta=0.04$ and
+$L_x=2048$ the local exponent is $1.25$ at $X\simeq230$ and $1.18$--$1.23$
+for $290\lesssim X\lesssim540$ (Fig.~\ref{fig:arc-isotropic}). Edge walls fall
+below qEW for $X\gtrsim120$. At $\Delta=0.04$ and $L_x=4096$ they reach
+$0.82$--$0.84$ for $380\lesssim X\lesssim740$ and $0.78$ at $X\simeq930$,
+approaching qKPZ (Fig.~\ref{fig:arc-edge}). At $\Delta=0.02$ the local
+exponent is $1.01$--$1.03$ for $300\lesssim X\lesssim490$. At $\Delta=0.08$
+and $0.16$ only $L_x=1024$ is available, and the arcs stop at $X\simeq250$,
+before the large-scale regime. Screw walls have a minimum of $0.97$ at
+$X\simeq460$ and rise to $1.2$ at $X\simeq1350$ (Fig.~\ref{fig:arc-screw}).
+The $45^\circ$ walls have a minimum of $0.98$ at $X\simeq380$ and rise to
+$1.1$ at $X\simeq900$ (Fig.~\ref{fig:arc-45}). At $\Delta=0.02$ both give
+$1.07$--$1.08$ at the largest $X$.
 
 \begin{thebibliography}{1}
 \bibitem{kfr} A.~B. Kolton, E.~E. Ferrero, and A.~Rosso, \emph{Depinning free

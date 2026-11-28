@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "notes/interface_roughness"))
+sys.path.insert(0, str(OUT))
 import bubble_depinning as bd  # noqa: E402
 from make_figures import decode  # noqa: E402
 
@@ -165,68 +166,63 @@ def local_figure(stats):
     plt.close(fig)
 
 
-def width_figure(arcs, name):
-    """Arc width w about the smooth cubic versus the arc size X, Lx = 1024, with reference slopes."""
-    fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.4), layout="constrained", sharex=True)
-    for ax, (label, panel), tag in zip(axes.flat, PANEL_ORDER, "abcd"):
-        keys = [k for k in arcs if k.split()[0] == label]
-        for k in keys:
-            D = k.split()[1]
-            c = COLORS[label]
-            r = arcs[k]["cubic"]
-            ax.loglog(r["X"], r["w"], ls="none", marker=MARKERS[D], ms=4.5, color=c,
-                      mfc="none" if D == "0.02" else c, mew=.9, label=fr"$\Delta={float(D):g}$")
-        # reference slopes over the large arcs, X >= 50: qEW above the largest Delta, qKPZ below the smallest
-        for zeta, guide, k, factor in ((1.25, "qEW", keys[-1], 2.2), (.633, "qKPZ", keys[0], 1/2.2)):
-            X, w = np.array(arcs[k]["cubic"]["X"]), np.array(arcs[k]["cubic"]["w"])
-            take = X >= 50
-            amp = factor*np.exp(np.mean(np.log(w[take]) - zeta*np.log(X[take])))
-            xx = np.geomspace(40, X.max()*1.2, 20)
-            ax.plot(xx, amp*xx**zeta, "--" if guide == "qEW" else "-.", c="black", lw=.9)
-            ax.text(xx[0], amp*xx[0]**zeta*(1.35 if factor > 1 else .72), guide, fontsize=8,
-                    ha="left", va="bottom" if factor > 1 else "top")
-        ax.set(title=f"({tag}) {panel}", xlim=(5.5, 560))
-        ax.set_xticks([8, 16, 32, 64, 128, 256], labels=["8", "16", "32", "64", "128", "256"])
-        ax.xaxis.set_minor_formatter(NullFormatter())
-        ax.legend(frameon=False, fontsize=8, loc="upper left")
-        ax.title.set_fontsize(10)
-    for ax in axes[1]:
-        ax.set_xlabel(r"$X$")
-    for ax in axes[:, 0]:
-        ax.set_ylabel(r"$w$")
-    for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=200)
-    plt.close(fig)
+SIZE_COLORS = ("#37658b", "#23947d", "#d4932b", "#ac4263", "#6b4f9e")   # L = 256 ... 4096, as in the roughness note
+SIZE_MARKERS = ("o", "s", "^", "D", "v")
+SIZE_LIST = (256, 512, 1024, 2048, 4096)
+GREYS = {"0.02": ".65", "0.08": ".45", "0.16": ".15"}
 
 
-def arc_figure(arcs, method, name):
-    """Local exponent d ln w / d ln X of the arc width about the cubic, Lx = 1024."""
-    fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.0), layout="constrained", sharex=True, sharey=True)
-    for ax, (label, panel), tag in zip(axes.flat, PANEL_ORDER, "abcd"):
-        keys = [k for k in arcs if k.split()[0] == label]
-        for j, k in enumerate(keys):
-            D = k.split()[1]
-            c = COLORS[label]
-            r = arcs[k][method]
-            x = np.array(r["X"])*1.03**(j - (len(keys) - 1)/2)
-            z = np.array(r["zeta"])
-            ci = np.array(r["ci95"])
-            ax.errorbar(x, z, yerr=np.abs(np.stack((z - ci[0], ci[1] - z))), ls="-", lw=.6,
-                        marker=MARKERS[D], ms=4, color=c, mfc="none" if D == "0.02" else c, mew=.9,
-                        elinewidth=.6, capsize=0, label=fr"$\Delta={float(D):g}$")
-        for guide, ls in (("qEW", "--"), ("qKPZ", "-.")):
-            ax.axhline(GUIDES[guide], ls=ls, c="black", lw=.9)
-            ax.text(1.01, GUIDES[guide], guide, fontsize=8, ha="left", va="center",
-                    transform=ax.get_yaxis_transform())
-        ax.set(xscale="log", xlim=(5.5, 560), ylim=(0, 2.6), title=f"({tag}) {panel}")
-        ax.set_xticks([8, 16, 32, 64, 128, 256], labels=["8", "16", "32", "64", "128", "256"])
+def arc_figure(arcs, label, title, run, a, name):
+    """(a) arcs of length 256 of the Delta = 0.04, Lx = 1024, seed 0 wall with their cubics, (b) width about the
+    cubic versus X for every size at Delta = 0.04 (other Delta: grey lines, largest size), (c) local exponent."""
+    import make_bubble_arc_figure as arcmod
+    from arc_width import flat_resampled
+    fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.8), layout="constrained")
+    z = np.load(ROOT / "runs" / run / "walls.npz")
+    i = np.flatnonzero((z["L"] == 1024) & (z["aniso"] == a) & (z["seed"] == 0))[0]
+    line, points, ds = flat_resampled(z, i, 1024)
+    arcmod.example_panel(axes[0], (line, points, ds), lambda j, phi: (SIZE_COLORS[2], SIZE_COLORS[0])[j % 2], "cubic")
+    main_key = f"{label} 0.04"
+    others = [k for k in arcs if k.split()[0] == label and k != main_key]
+    sizes = [L for L in SIZE_LIST if str(L) in arcs[main_key]]
+    style = {L: (c, m) for L, c, m in zip(SIZE_LIST, SIZE_COLORS, SIZE_MARKERS)}
+
+    ax = axes[1]
+    for L in sizes:
+        r = arcs[main_key][str(L)]
+        ax.loglog(r["X"], r["w"], ls="none", marker=style[L][1], color=style[L][0], ms=5)
+    for k in others:
+        r = arcs[k][max(arcs[k], key=int)]
+        ax.loglog(r["X"], r["w"], color=GREYS[k.split()[1]], lw=1.2)
+    r = arcs[main_key][str(sizes[-1])]
+    anchor = np.exp(np.interp(np.log(200), np.log(r["X"]), np.log(r["w"])))
+    xx = np.geomspace(60, max(r["X"])*1.2, 100)
+    ax.plot(xx, 1.6*anchor*(xx/200)**1.25, "--", c="black", lw=1.3)
+    ax.text(xx[-1], 1.6*anchor*(xx[-1]/200)**1.25*1.15, r"$\zeta=1.25$", ha="right", va="bottom", fontsize=10)
+    ax.plot(xx, .5*anchor*(xx/200)**.63, ":", c="black", lw=1.6)
+    ax.text(xx[-1], .5*anchor*(xx[-1]/200)**.63*.8, r"$\zeta=0.63$", ha="right", va="top", fontsize=10)
+    handles = [Line2D([], [], c=style[L][0], marker=style[L][1], ls="none", label=fr"$L_x={L}$") for L in sizes]
+    handles += [Line2D([], [], c=GREYS[k.split()[1]], lw=1.2,
+                       label=fr"$\Delta={float(k.split()[1]):g}$, $L_x={max(arcs[k], key=int)}$") for k in others]
+    ax.legend(handles=handles, frameon=False, fontsize=7, loc="upper left")
+    ax.set(xlabel=r"$X$", ylabel=r"$w$", title="(b) Width about the cubic")
+
+    ax = axes[2]
+    for L in sizes:
+        r = arcs[main_key][str(L)]
+        zeta, ci = np.array(r["zeta"]), np.array(r["ci95"])
+        ax.errorbar(r["X"], zeta, yerr=np.abs(ci - zeta), ls="none", marker=style[L][1], color=style[L][0],
+                    ms=5, capsize=2, lw=.8)
+    for k in others:
+        r = arcs[k][max(arcs[k], key=int)]
+        ax.plot(r["X"], r["zeta"], color=GREYS[k.split()[1]], lw=1.2)
+    ax.axhline(1.25, ls="--", c="black", lw=1.3)
+    ax.axhline(.63, ls=":", c="black", lw=1.6)
+    ax.text(6.5, 1.25*1.03, r"$\zeta=1.25$", fontsize=10)
+    ax.text(6.5, .63*1.04, r"$\zeta=0.63$", fontsize=10)
+    ax.set(xscale="log", xlabel=r"$X$", ylabel=r"$d\ln w/d\ln X$", ylim=(.3, 2.6), title="(c) Local exponent")
+    for ax in axes[1:]:
         ax.xaxis.set_minor_formatter(NullFormatter())
-        ax.legend(frameon=False, fontsize=8, loc="lower left")
-        ax.title.set_fontsize(10)
-    for ax in axes[1]:
-        ax.set_xlabel(r"$X$")
-    for ax in axes[:, 0]:
-        ax.set_ylabel(r"local $\zeta=d\ln w/d\ln X$")
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"{name}.{ext}", dpi=200)
     plt.close(fig)
@@ -241,8 +237,11 @@ def main():
     local_figure(stats)
     arcs = json.loads((OUT / "arc_width_statistics.json").read_text())
     arcs.pop("definition")
-    width_figure(arcs, "fig4_arc_width")
-    arc_figure(arcs, "cubic", "fig5_arc_local")
+    for label, title, run, a, name in (("Isotropic", "Isotropic walls", "flat_D0.04_b0_A2", 0.0, "fig4_arc_isotropic"),
+                                       ("Edge", "Edge walls", "flat_D0.04_b90_A2", 1.0, "fig5_arc_edge"),
+                                       ("Screw", "Screw walls", "flat_D0.04_b0_A2", 1.0, "fig6_arc_screw"),
+                                       ("45deg", r"$45^\circ$ walls", "flat_D0.04_b45_A2", 1.0, "fig7_arc_45")):
+        arc_figure(arcs, label, title, run, a, name)
 
 
 if __name__ == "__main__":
