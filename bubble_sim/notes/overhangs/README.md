@@ -7,10 +7,12 @@ Read [overhangs_note.pdf](overhangs_note.pdf).
 - `measure.py`: u_o / W per case and size, arc-length spectra S_h(n) at Lx = 1024, their slopes and local exponents, from the saved contours (`runs/flat_*/walls.npz`) -> `overhang_statistics.json`.
 - `arc_width.py`: width of arcs of length ell about a smooth cubic (spline with no interior knot), with the method of `../interface_roughness/make_bubble_arc_figure.py`, for every case and size -> `arc_width_statistics.json`.
 - `make_overhang_figures.py`: `fig1_force` (quenched force at Delta = 0.04 with the pinned contours, Lx = 512, seed 0; regenerated from the seed with `bubble_depinning.make_disorder`), `fig2_spectra` (qEW / qKPZ guides per scale range), `fig3_local_zeta` (local exponent versus n and L_x/n, bootstrap intervals), `fig4_arc_isotropic` to `fig7_arc_45` (example arcs with their cubics, arc width w versus X for every size, local exponent), in the style of the bubble arc figures of the roughness note.
+- `order_parameter.py`: test for a critical disorder Delta_c. Per orientation (edge, 45 deg, screw, isotropic), every Delta and Lx found in `runs/flat_D*_b*_A2/walls.npz`: largest overhang l_max / Lx, u_o / W, P / Lx (bootstrap intervals), brackets where a larger size significantly overtakes a smaller one, and a finite-size collapse once three sizes have three Delta each -> `order_parameter_statistics.json`, `delta_c_<orientation>` figures (not yet in the note).
 
 ```bash
 python3 measure.py
 python3 arc_width.py
 python3 make_overhang_figures.py
+python3 order_parameter.py
 pdflatex overhangs_note.tex && pdflatex overhangs_note.tex
 ```

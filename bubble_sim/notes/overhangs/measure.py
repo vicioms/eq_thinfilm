@@ -19,8 +19,8 @@ SIZES = (256, 512, 1024, 2048, 4096)
 NMAX = 128  # modes kept for the spectra at L = 1024 (the figure shows n <= 45)
 
 
-def wall(curve, L):
-    """Crossing-height variance per column x = j + 1/2 (KFR Eq. 11) and h(s) = y(s) along the arc length."""
+def crossings(curve, L):
+    """Closed contour line and the heights y where it crosses each column x = j + 1/2 (column index j)."""
     line = np.vstack((curve, curve[:1] + (L, 0)))
     line = line[np.r_[True, np.linalg.norm(np.diff(line, axis=0), axis=1) > 0]]
     p, q = line[:-1], line[1:]
@@ -33,6 +33,12 @@ def wall(curve, L):
     col = np.mod(col, L)
     n = np.bincount(col, minlength=L)
     assert np.all(n % 2 == 1)
+    return line, col, y, n
+
+
+def wall(curve, L):
+    """Crossing-height variance per column x = j + 1/2 (KFR Eq. 11) and h(s) = y(s) along the arc length."""
+    line, col, y, n = crossings(curve, L)
     mean = np.bincount(col, y, L) / n
     var = np.bincount(col, y**2, L) / n - mean**2
     length = np.r_[0., np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
