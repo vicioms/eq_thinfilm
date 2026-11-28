@@ -16,7 +16,7 @@ CASES = [("Isotropic", f"flat_D{D}_b0_A2", 0.0, D) for D in ("0.02", "0.04")] + 
         [("Screw", f"flat_D{D}_b0_A2", 1.0, D) for D in ("0.02", "0.04")] + \
         [("45deg", f"flat_D{D}_b45_A2", 1.0, D) for D in ("0.02", "0.04")]
 SIZES = (256, 512, 1024, 2048, 4096)
-NMAX = 45   # modes kept for the spectra at L = 1024
+NMAX = 128  # modes kept for the spectra at L = 1024 (the figure shows n <= 45)
 
 
 def wall(curve, L):
@@ -63,14 +63,32 @@ def main():
                                  multivalued_fraction=float(np.mean([r["multi"] for r in rows])),
                                  P_over_L=float(np.mean([r["P"] for r in rows]) / L))
             if L == 1024:
-                spectra[key] = np.mean([r["hn2"] for r in rows], axis=0)[2:].tolist()
+                spectra[key] = np.array([r["hn2"][2:] for r in rows])
             print(key, L, len(rows), f"{100*table[key][L]['uo_over_W']:.2f}", flush=True)
     n = np.arange(2, NMAX + 1)
-    zeta = {key: {f"{a}_{b}": float((-np.polyfit(np.log(n[(n >= a) & (n <= b)]),
-                                                 np.log(np.array(S)[(n >= a) & (n <= b)]), 1)[0] - 1) / 2)
-                  for a, b in ((2, 8), (12, NMAX), (2, NMAX))} for key, S in spectra.items()}
+    rng = np.random.default_rng(20261128)
+
+    def slope(S, a, b):
+        take = (n >= a) & (n <= b)
+        x = np.log(n[take]) - np.log(n[take]).mean()
+        return (-(np.log(S[..., take]) @ x) / (x @ x) - 1) / 2
+
+    zeta, local = {}, {}
+    starts = np.unique(np.round(2 * 2**(np.arange(0, 21) / 4)).astype(int))   # windows [n0, 2 n0], n0 = 2 ... 64
+    for key, hn2 in spectra.items():
+        draws = rng.integers(len(hn2), size=(2000, len(hn2)))
+        boot = hn2[draws].mean(axis=1)
+        mean = hn2.mean(axis=0)
+        zeta[key] = {f"{a}_{b}": dict(zeta=float(slope(mean, a, b)),
+                                      ci95=np.quantile(slope(boot, a, b), [.025, .975]).tolist())
+                     for a, b in ((2, 8), (2, 11), (12, 45), (2, 45))}
+        local[key] = dict(n=[float(np.sqrt(a * 2 * a)) for a in starts],
+                          zeta=[float(slope(mean, a, 2 * a)) for a in starts],
+                          ci95=[np.quantile(slope(boot, a, 2 * a), [.025, .975]).tolist() for a in starts])
+        spectra[key] = mean.tolist()
     (OUT / "overhang_statistics.json").write_text(json.dumps(
         dict(table=table, spectra_L1024=dict(n=n.tolist(), S=spectra), zeta_L1024=zeta,
+             local_zeta_L1024=dict(window="least-squares slope over n0 <= n <= 2 n0, at n = sqrt(2) n0", **local),
              definition="u_o^2 = <mean over columns of the variance of crossing heights>, "
                         "W^2 = <variance of h(s) = y(s) along s>, both disorder averages; "
                         "S_h(n) = <|h_n|^2> of the mean-subtracted h(s)"), indent=1) + "\n")

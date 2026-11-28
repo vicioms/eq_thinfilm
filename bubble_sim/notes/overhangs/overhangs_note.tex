@@ -44,6 +44,11 @@ $S_h(n)=\langle|\hat h_n|^2\rangle$ of the mean-subtracted height $h(s)=y(s)$,
 with $s$ the arc length along the contour. The slope
 $S_h(n)\propto n^{-(1+2\zeta)}$ gives $\zeta$ for comparison with qEW
 ($\zeta=1.25$) and qKPZ ($\zeta=0.63$).
+
+\emph{(3) Scale dependence.} The local exponent is the least-squares slope of
+$S_h(n)$ over $n_0\leq n\leq2n_0$, plotted at $n=\sqrt2\,n_0$, with $95\%$
+bootstrap intervals over realizations. It is shown against $n$ and against the
+scale $L_x/n$.
 All quantities are computed from the saved pinned contours.
 
 \begin{table}[H]
@@ -77,30 +82,43 @@ All quantities are computed from the saved pinned contours.
  \caption{Arc-length spectra at $L_x=1024$ for isotropic (blue), edge (red),
  screw (green) and $45^\circ$ (purple) walls. Open symbols show
  $\Delta=0.02$. Black guides show $n^{-3.5}$ (qEW) and $n^{-2.26}$ (qKPZ),
- placed three times above the largest $\Delta$ and three times below the
- smallest $\Delta$ in each panel.}
+ for the smallest $\Delta$ ($0.4$ times the data) and the largest $\Delta$
+ ($2.5$ times the data) in each panel. In each range, $2\leq n\leq11$ and
+ $12\leq n\leq45$, the guide is the one closer to the fitted slope, with its
+ amplitude fitted to the data.}
  \label{fig:spectra}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig3_local_zeta.pdf}
+ \caption{Local exponent at $L_x=1024$ versus the mode $n$ (bottom) and the
+ scale $L_x/n$ (top), with the symbols of Fig.~\ref{fig:spectra}. Error bars
+ give $95\%$ bootstrap intervals. The dashed and dash-dotted lines mark qEW
+ and qKPZ. Symbols are shifted slightly in $n$ for visibility.}
+ \label{fig:local}
 \end{figure}
 
 \begin{table}[H]
  \centering
  \caption{Effective $\zeta$ from least-squares slopes of $S_h(n)$ at
- $L_x=1024$.}
+ $L_x=1024$, with $95\%$ bootstrap intervals.}
  \label{tab:zeta}
- \begin{tabular}{llrr}
+ \begin{tabular}{llrrrr}
   \toprule
-  Wall & $\Delta$ & $2\leq n\leq8$ & $12\leq n\leq45$\\
+  Wall & $\Delta$ & \multicolumn{2}{c}{$2\leq n\leq11$} &
+  \multicolumn{2}{c}{$12\leq n\leq45$}\\
   \midrule
-  Isotropic & $0.02$ & $1.33$ & $1.42$\\
-  Isotropic & $0.04$ & $1.13$ & $1.20$\\
-  Edge & $0.02$ & $0.78$ & $1.61$\\
-  Edge & $0.04$ & $0.68$ & $1.44$\\
-  Edge & $0.08$ & $0.71$ & $1.03$\\
-  Edge & $0.16$ & $0.58$ & $0.61$\\
-  Screw & $0.02$ & $1.03$ & $1.20$\\
-  Screw & $0.04$ & $1.47$ & $1.37$\\
-  $45^\circ$ & $0.02$ & $0.82$ & $1.35$\\
-  $45^\circ$ & $0.04$ & $1.28$ & $1.05$\\
+  Isotropic & $0.02$ & $1.28$ & $[1.20,1.36]$ & $1.42$ & $[1.36,1.47]$\\
+  Isotropic & $0.04$ & $1.14$ & $[1.04,1.23]$ & $1.20$ & $[1.13,1.28]$\\
+  Edge & $0.02$ & $0.91$ & $[0.84,0.99]$ & $1.61$ & $[1.55,1.66]$\\
+  Edge & $0.04$ & $0.72$ & $[0.66,0.79]$ & $1.44$ & $[1.38,1.49]$\\
+  Edge & $0.08$ & $0.69$ & $[0.60,0.78]$ & $1.03$ & $[0.96,1.10]$\\
+  Edge & $0.16$ & $0.55$ & $[0.45,0.68]$ & $0.61$ & $[0.50,0.73]$\\
+  Screw & $0.02$ & $1.09$ & $[1.01,1.16]$ & $1.20$ & $[1.14,1.26]$\\
+  Screw & $0.04$ & $1.47$ & $[1.38,1.55]$ & $1.37$ & $[1.30,1.44]$\\
+  $45^\circ$ & $0.02$ & $0.88$ & $[0.81,0.95]$ & $1.35$ & $[1.29,1.40]$\\
+  $45^\circ$ & $0.04$ & $1.27$ & $[1.19,1.35]$ & $1.05$ & $[1.01,1.11]$\\
   \bottomrule
  \end{tabular}
 \end{table}
@@ -108,31 +126,41 @@ All quantities are computed from the saved pinned contours.
 \textbf{Discussion.} \emph{(1) Isotropic disorder.} At $\Delta=0.04$, $u_o/W$
 rises from $14\%$ at $L_x=256$ to $39\%$ at $L_x=2048$. This suggests a
 crossover at $\ell_o(\Delta)$, as in the uncorrelated case~\cite{kfr}. At
-$\Delta=0.02$, $u_o/W$ stays below $8\%$. The spectra are close to qEW at both
-$\Delta$.
+$\Delta=0.02$, $u_o/W$ stays below $8\%$. At both $\Delta$ the local exponent
+stays between $1.0$ and $1.45$ for $L_x/n\gtrsim40$, close to qEW
+(Fig.~\ref{fig:local}a). At smaller scales it rises, since the contour is
+smooth there.
 
-\emph{(2) Edge walls.} At $\Delta=0.02$ no column crosses the wall more than
-once. At $\Delta=0.04$, $u_o/W$ stays below $5\%$ up to $L_x=4096$, and the
-low modes give $\zeta\simeq0.68$, consistent with qKPZ. At $\Delta=0.08$ and
-$0.16$, folds are comparable to $W$, and at $\Delta=0.16$ the whole spectrum
-still has a qKPZ-like slope. We ask whether a critical disorder $\Delta_c$
+\emph{(2) Edge walls.} The spectra cross over from qEW at intermediate scales
+to qKPZ at large scales (Fig.~\ref{fig:local}b). The local exponent stays
+near qKPZ for $L_x/n\gtrsim180$ at $\Delta=0.02$, $\gtrsim120$ at
+$\Delta=0.04$ and $\gtrsim40$ at $\Delta=0.08$. At $\Delta=0.16$ it stays
+between $0.5$ and $1.1$ at all scales shown, apart from two noisy windows
+near $n\simeq6$.
+The qKPZ range therefore grows as $\Delta$ increases. Overhangs follow a
+different trend. At $\Delta=0.02$ no column crosses the wall more than once,
+and at $\Delta=0.04$ $u_o/W$ stays below $5\%$ up to $L_x=4096$. At
+$\Delta=0.08$ and $0.16$, folds are comparable to $W$, and $S_h(n)$ still
+shows a qKPZ-like slope. We ask whether a critical disorder $\Delta_c$
 separates these regimes.
 
 \emph{(3) Screw walls.} At $\Delta=0.02$ overhangs are negligible
-($u_o/W<0.3\%$). At $\Delta=0.04$, $u_o/W\simeq12$--$15\%$ with no clear
-trend in $L_x$. The contours form long segments perpendicular to
-$\hat{\boldsymbol b}$, along the stripes of $\eta_a$
-(Fig.~\ref{fig:force}d), and the low modes give $\zeta\simeq1.47$, steeper
-than qEW.
+($u_o/W<0.3\%$), and the local exponent is close to qEW
+($1.0$--$1.3$ for $6\lesssim n\lesssim30$). At $\Delta=0.04$,
+$u_o/W\simeq12$--$15\%$ with no clear trend in $L_x$. The contours form long
+segments perpendicular to $\hat{\boldsymbol b}$, along the stripes of
+$\eta_a$ (Fig.~\ref{fig:force}d). The local exponent is $1.35$--$1.7$ for
+$L_x/n\gtrsim50$, steeper than qEW, and $1.15$--$1.35$ at smaller scales.
 
 \emph{(4) $45^\circ$ walls.} At $\Delta=0.02$ no column crosses the wall more
-than once up to $L_x=1024$. At $\Delta=0.04$, $u_o/W$ grows from $47\%$ to
+than once up to $L_x=1024$, and the local exponent is $0.85$--$1.15$ for
+$4\lesssim n\lesssim12$. At $\Delta=0.04$, $u_o/W$ grows from $47\%$ to
 $68\%$ between $L_x=256$ and $2048$, the largest values in
 Table~\ref{tab:uo}. Here too the contours fold along segments
-perpendicular to $\hat{\boldsymbol b}$ (Fig.~\ref{fig:force}c), and the low
-modes give $\zeta\simeq1.28$. For both screw and $45^\circ$ walls at
-$\Delta=0.04$, the effective $\zeta$ exceeds $1$ and $u_o$ is a sizeable
-fraction of $W$.
+perpendicular to $\hat{\boldsymbol b}$ (Fig.~\ref{fig:force}c). The local
+exponent stays between $0.9$ and $1.5$ at all scales shown, with no qKPZ
+range. For both screw and $45^\circ$ walls at $\Delta=0.04$, $u_o$ is a
+sizeable fraction of $W$.
 
 \begin{thebibliography}{1}
 \bibitem{kfr} A.~B. Kolton, E.~E. Ferrero, and A.~Rosso, \emph{Depinning free

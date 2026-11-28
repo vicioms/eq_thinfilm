@@ -6,6 +6,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.patheffects as pe
 from matplotlib.lines import Line2D
 from matplotlib.ticker import NullFormatter
 import numpy as np
@@ -23,6 +24,7 @@ PANELS = [("Isotropic", "flat_D0.04_b0_A2", 0.0, 0.0),
           ("Screw", "flat_D0.04_b0_A2", 1.0, 0.0)]
 COLORS = {"Isotropic": "#275c83", "Edge": "#ac2f3a", "Screw": "#2f7d4f", "45deg": "#6b4f9e"}
 MARKERS = {"0.02": "o", "0.04": "s", "0.08": "^", "0.16": "D"}
+PANEL_ORDER = (("Isotropic", "Isotropic"), ("Edge", "Edge"), ("Screw", "Screw"), ("45deg", r"$45^\circ$"))
 
 
 def force_figure():
@@ -46,7 +48,8 @@ def force_figure():
     for ax, (title, g, line, y0, y1), tag in zip(axes, data, "abcd"):
         image = ax.imshow(g, origin="lower", cmap="RdBu_r", vmin=-.1, vmax=.1, interpolation="nearest",
                           extent=(-.5, L - .5, -.5, g.shape[0] - .5))
-        ax.plot(line[:, 0], line[:, 1], c="black", lw=.9)
+        ax.plot(line[:, 0], line[:, 1], c="black", lw=1.6,
+                path_effects=[pe.Stroke(linewidth=3.6, foreground="white"), pe.Normal()])
         ax.set(xlim=(0, L), ylim=(y0, y1), title=f"({tag}) {title}")
         ax.set_xticks([0, 128, 256, 384, 512])
         ax.tick_params(labelsize=8)
@@ -64,12 +67,31 @@ def force_figure():
     plt.close(fig)
 
 
+GUIDES = {"qEW": 1.25, "qKPZ": .633}
+RANGES = ((2, 11), (12, 45))   # large and small scales at Lx = 1024
+
+
+def guide_segments(n, S):
+    """For each range, the guide (qEW or qKPZ) closer to the fitted slope; equal neighbours are merged."""
+    picks = []
+    for a, b in RANGES:
+        take = (n >= a) & (n <= b)
+        zeta = (-np.polyfit(np.log(n[take]), np.log(S[take]), 1)[0] - 1) / 2
+        name = min(GUIDES, key=lambda g: abs(GUIDES[g] - zeta))
+        if picks and picks[-1][0] == name:
+            picks[-1] = (name, picks[-1][1], b)
+        else:
+            picks.append((name, a, b))
+    return picks
+
+
 def spectra_figure(stats):
     n = np.array(stats["spectra_L1024"]["n"])
-    S = {k: np.array(v) for k, v in stats["spectra_L1024"]["S"].items()}
+    keep = n <= 45
+    n = n[keep]
+    S = {k: np.array(v)[keep] for k, v in stats["spectra_L1024"]["S"].items()}
     fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.6), layout="constrained", sharex=True)
-    for ax, (label, title), tag in zip(axes.flat, (("Isotropic", "Isotropic"), ("Edge", "Edge"),
-                                                   ("Screw", "Screw"), ("45deg", r"$45^\circ$")), "abcd"):
+    for ax, (label, title), tag in zip(axes.flat, PANEL_ORDER, "abcd"):
         keys = [k for k in S if k.split()[0] == label]
         handles = []
         for k in keys:
@@ -79,13 +101,19 @@ def spectra_figure(stats):
                       mfc="none" if D == "0.02" else c, mew=.9)
             handles.append(Line2D([], [], ls="none", marker=MARKERS[D], color=c,
                                   mfc="none" if D == "0.02" else c, label=fr"$\Delta={float(D):g}$"))
-        # guides through the data: qEW three times above the largest Delta, qKPZ three times below the smallest
-        nn = np.geomspace(n[0], n[-1], 50)
-        for zeta, name, k, factor in ((1.25, "qEW", keys[-1], 3), (.633, "qKPZ", keys[0], 1/3)):
-            amp = factor*np.median(S[k]*n**(1 + 2*zeta))
-            ax.plot(nn, amp*nn**-(1 + 2*zeta), "--", c="black", lw=.9)
-            ax.text(nn[0]*1.05, amp*nn[0]**-(1 + 2*zeta)*(1.5 if factor > 1 else .35), name, fontsize=8,
-                    va="bottom" if factor > 1 else "top")
+            # guides fitted in amplitude to each range: below the smallest Delta, above the largest one
+            if k not in (keys[0], keys[-1]):
+                continue
+            factor = .4 if k == keys[0] else 2.5
+            for name, a, b in guide_segments(n, S[k]):
+                take = (n >= a) & (n <= b)
+                slope = 1 + 2*GUIDES[name]
+                amp = factor*np.exp(np.mean(np.log(S[k][take]) + slope*np.log(n[take])))
+                nn = np.geomspace(a, b, 20)
+                ax.plot(nn, amp*nn**-slope, "--", c="black", lw=.9)
+                middle = np.sqrt(a*b)
+                ax.text(middle, amp*middle**-slope*(1.8 if factor > 1 else .55), name, fontsize=7,
+                        ha="center", va="bottom" if factor > 1 else "top")
         ax.legend(handles=handles, frameon=False, fontsize=8, loc="lower left")
         ax.set(title=f"({tag}) {title}")
         ax.set_xticks([2, 4, 8, 16, 32], labels=["2", "4", "8", "16", "32"])
@@ -100,11 +128,50 @@ def spectra_figure(stats):
     plt.close(fig)
 
 
+def local_figure(stats):
+    local = stats["local_zeta_L1024"]
+    fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.2), layout="constrained", sharex=True, sharey=True)
+    for ax, (label, title), tag in zip(axes.flat, PANEL_ORDER, "abcd"):
+        keys = [k for k in local if k.split()[0] == label]
+        for j, k in enumerate(keys):
+            D = k.split()[1]
+            c = COLORS[label]
+            x = np.array(local[k]["n"])*1.03**(j - (len(keys) - 1)/2)
+            z = np.array(local[k]["zeta"])
+            ci = np.array(local[k]["ci95"])
+            ax.errorbar(x, z, yerr=np.abs(np.stack((z - ci[:, 0], ci[:, 1] - z))), ls="-", lw=.6,
+                        marker=MARKERS[D], ms=4, color=c, mfc="none" if D == "0.02" else c, mew=.9,
+                        elinewidth=.6, capsize=0, label=fr"$\Delta={float(D):g}$")
+        for name, ls in (("qEW", "--"), ("qKPZ", "-.")):
+            ax.axhline(GUIDES[name], ls=ls, c="black", lw=.9)
+            ax.text(1.01, GUIDES[name], name, fontsize=8, ha="left", va="center",
+                    transform=ax.get_yaxis_transform())
+        ax.set(xscale="log", xlim=(2.4, 110), ylim=(0, 2.6), title=f"({tag}) {title}")
+        ax.set_xticks([2, 4, 8, 16, 32, 64], labels=["2", "4", "8", "16", "32", "64"])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, 1))
+        ax.title.set_fontsize(10)
+        top = ax.secondary_xaxis("top", functions=(lambda v: 1024/np.maximum(v, 1e-9), lambda v: 1024/np.maximum(v, 1e-9)))
+        top.set_xticks([512, 256, 128, 64, 32, 16], labels=["512", "256", "128", "64", "32", "16"])
+        top.xaxis.set_minor_formatter(NullFormatter())
+        top.tick_params(labelsize=8)
+    for ax in axes[1]:
+        ax.set_xlabel(r"Fourier mode $n$")
+    for ax in axes[:, 0]:
+        ax.set_ylabel(r"local $\zeta$")
+    fig.text(.5, 1.0, r"scale $L_x/n$", ha="center", va="bottom", fontsize=9)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig3_local_zeta.{ext}", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "font.family": "DejaVu Sans", "pdf.fonttype": 42})
     force_figure()
-    spectra_figure(json.loads((OUT / "overhang_statistics.json").read_text()))
+    stats = json.loads((OUT / "overhang_statistics.json").read_text())
+    spectra_figure(stats)
+    local_figure(stats)
 
 
 if __name__ == "__main__":
