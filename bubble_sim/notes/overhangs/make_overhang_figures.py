@@ -165,6 +165,40 @@ def local_figure(stats):
     plt.close(fig)
 
 
+def arc_figure(arcs, method, name, title):
+    """Local exponent d ln w / d ln X of the arc width about the mean line or the cubic, Lx = 1024."""
+    fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.0), layout="constrained", sharex=True, sharey=True)
+    for ax, (label, panel), tag in zip(axes.flat, PANEL_ORDER, "abcd"):
+        keys = [k for k in arcs if k.split()[0] == label]
+        for j, k in enumerate(keys):
+            D = k.split()[1]
+            c = COLORS[label]
+            r = arcs[k][method]
+            x = np.array(r["X"])*1.03**(j - (len(keys) - 1)/2)
+            z = np.array(r["zeta"])
+            ci = np.array(r["ci95"])
+            ax.errorbar(x, z, yerr=np.abs(np.stack((z - ci[0], ci[1] - z))), ls="-", lw=.6,
+                        marker=MARKERS[D], ms=4, color=c, mfc="none" if D == "0.02" else c, mew=.9,
+                        elinewidth=.6, capsize=0, label=fr"$\Delta={float(D):g}$")
+        for guide, ls in (("qEW", "--"), ("qKPZ", "-.")):
+            ax.axhline(GUIDES[guide], ls=ls, c="black", lw=.9)
+            ax.text(1.01, GUIDES[guide], guide, fontsize=8, ha="left", va="center",
+                    transform=ax.get_yaxis_transform())
+        ax.set(xscale="log", xlim=(5.5, 560), ylim=(0, 2.6), title=f"({tag}) {panel}")
+        ax.set_xticks([8, 16, 32, 64, 128, 256], labels=["8", "16", "32", "64", "128", "256"])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.legend(frameon=False, fontsize=8, loc="lower left")
+        ax.title.set_fontsize(10)
+    for ax in axes[1]:
+        ax.set_xlabel(r"$X$")
+    for ax in axes[:, 0]:
+        ax.set_ylabel(r"local $\zeta=d\ln w/d\ln X$")
+    fig.suptitle(title, fontsize=10)
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"{name}.{ext}", dpi=200)
+    plt.close(fig)
+
+
 def main():
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "font.family": "DejaVu Sans", "pdf.fonttype": 42})
@@ -172,6 +206,10 @@ def main():
     stats = json.loads((OUT / "overhang_statistics.json").read_text())
     spectra_figure(stats)
     local_figure(stats)
+    arcs = json.loads((OUT / "arc_width_statistics.json").read_text())
+    arcs.pop("definition")
+    arc_figure(arcs, "line", "fig4_arc_line", "Width about the mean line")
+    arc_figure(arcs, "cubic", "fig5_arc_cubic", "Width about a smooth cubic")
 
 
 if __name__ == "__main__":

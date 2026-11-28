@@ -49,6 +49,17 @@ $S_h(n)\propto n^{-(1+2\zeta)}$ gives $\zeta$ for comparison with qEW
 $S_h(n)$ over $n_0\leq n\leq2n_0$, plotted at $n=\sqrt2\,n_0$, with $95\%$
 bootstrap intervals over realizations. It is shown against $n$ and against the
 scale $L_x/n$.
+
+\emph{(4) Arc widths.} To avoid a single-valued height, we cut the contour,
+sampled uniformly in $s$, into arcs of length $\ell$ with start points $\ell/4$
+apart. For each arc we measure the mean square deviation $w^2$ from a
+reference, with two references. The \emph{line} is the straight line through
+the mean point of the arc along its chord; $X$ is the chord length. The
+\emph{cubic} is a smooth parametric cubic, with $x(s)$ and $y(s)$ fitted
+separately (a spline with no interior knot); the deviation is taken along its
+normal and $X$ is its length. The line removes the mean position and tilt of
+an arc, and the cubic also its curvature. The local exponent is
+$d\ln w/d\ln X$, with $95\%$ bootstrap intervals over realizations.
 All quantities are computed from the saved pinned contours.
 
 \begin{table}[H]
@@ -123,6 +134,23 @@ All quantities are computed from the saved pinned contours.
  \end{tabular}
 \end{table}
 
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig4_arc_line.pdf}
+ \caption{Local exponent of the arc width about the mean line,
+ $d\ln w/d\ln X$, at $L_x=1024$, for arcs up to $\ell=L_x/4$. Symbols as in
+ Fig.~\ref{fig:spectra}; error bars give $95\%$ bootstrap intervals. The
+ dashed and dash-dotted lines mark qEW and qKPZ.}
+ \label{fig:arc-line}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig5_arc_cubic.pdf}
+ \caption{As in Fig.~\ref{fig:arc-line}, for the width about a smooth cubic.}
+ \label{fig:arc-cubic}
+\end{figure}
+
 \textbf{Discussion.} \emph{(1) Isotropic disorder.} At $\Delta=0.04$, $u_o/W$
 rises from $14\%$ at $L_x=256$ to $39\%$ at $L_x=2048$. This suggests a
 crossover at $\ell_o(\Delta)$, as in the uncorrelated case~\cite{kfr}. At
@@ -161,6 +189,24 @@ perpendicular to $\hat{\boldsymbol b}$ (Fig.~\ref{fig:force}c). The local
 exponent stays between $0.9$ and $1.5$ at all scales shown, with no qKPZ
 range. For both screw and $45^\circ$ walls at $\Delta=0.04$, $u_o$ is a
 sizeable fraction of $W$.
+
+\emph{(5) Arc widths.} About the mean line, all cases give a local exponent
+of $1.6$--$1.7$ at $X\lesssim15$, where the contour is smooth, and smaller
+values at larger $X$ (Fig.~\ref{fig:arc-line}). At the largest arcs,
+$X\simeq200$, isotropic walls give $1.15$--$1.3$, close to qEW. Edge walls
+fall below qEW for $X\gtrsim60$ and reach $0.78$ and $0.79$ at
+$\Delta=0.04$ and $0.08$, and $0.91$ at $\Delta=0.02$. At $\Delta=0.16$ they give
+$1.04$--$1.06$, larger than the spectral estimate, since folds as large as
+$W$ affect the two estimators differently. Screw walls have a minimum of
+$1.16$--$1.19$ near $X\simeq100$ and rise to $1.37$ ($\Delta=0.02$) and
+$1.49$ ($\Delta=0.04$) at the largest $X$. The $45^\circ$ walls decrease to
+$0.88$ at $\Delta=0.02$ and have a minimum of $1.14$ at $\Delta=0.04$.
+About the cubic (Fig.~\ref{fig:arc-cubic}), the local exponent has a maximum
+of $2.0$--$2.4$ at $X\simeq12$--$20$, where the cubic removes the smooth
+curvature of short arcs. At $X\simeq200$ it gives $1.27$--$1.30$
+(isotropic), $1.07$--$1.25$ (edge), $1.10$--$1.13$ (screw) and
+$1.09$--$1.13$ ($45^\circ$). At $L_x=1024$ the arcs reach only $X\simeq200$--$450$, so they cover
+the start of the edge crossover to qKPZ seen in Fig.~\ref{fig:local}b.
 
 \begin{thebibliography}{1}
 \bibitem{kfr} A.~B. Kolton, E.~E. Ferrero, and A.~Rosso, \emph{Depinning free
