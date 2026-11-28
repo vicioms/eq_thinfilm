@@ -46,7 +46,7 @@ def force_figure():
     grid = fig.add_gridspec(1, 2)
     axes = list(grid[0].subgridspec(3, 1, height_ratios=left).subplots()) + [fig.add_subplot(grid[1])]
     for ax, (title, g, line, y0, y1), tag in zip(axes, data, "abcd"):
-        image = ax.imshow(g, origin="lower", cmap="RdBu_r", vmin=-.1, vmax=.1, interpolation="nearest",
+        image = ax.imshow(g, origin="lower", cmap="PuOr_r", vmin=-.1, vmax=.1, interpolation="nearest", alpha=.5,
                           extent=(-.5, L - .5, -.5, g.shape[0] - .5))
         ax.plot(line[:, 0], line[:, 1], c="black", lw=1.6,
                 path_effects=[pe.Stroke(linewidth=3.6, foreground="white"), pe.Normal()])
