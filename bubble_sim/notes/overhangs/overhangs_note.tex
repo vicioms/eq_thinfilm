@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\LARGE\bfseries Overhangs at depinning in phase-field walls: all orientations}
+\vspace{6pt}
+
+\textbf{Model.} The order parameter obeys
+$\partial_t\phi=\nabla^2\phi+\phi-\phi^3+F+\eta_a(\boldsymbol r)$, where $F$
+drives the wall. The quenched force $\eta_a$ has variance $\Delta^2$ and
+spectrum proportional to $k e^{-k^2w^2}[1+a\cos2(\chi-\beta)]$. Here $k$ and
+$\chi$ are the magnitude and angle of the wave vector, and $\beta$ is the angle
+of the Burgers vector from the $x$ axis. We compare isotropic disorder ($a=0$)
+with anisotropic disorder ($a=1$) for edge ($\beta=90^\circ$), screw
+($\beta=0^\circ$) and $45^\circ$ walls. We use $w=3$, $L_y=2L_x$ and
+periodicity along $x$.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig1_force.pdf}
+ \caption{Quenched force at $\Delta=0.04$ with the corresponding pinned
+ contours overlaid, for $L_x=512$ and seed $0$ in every panel. All panels use
+ the same horizontal scale and colour scale. The vertical window covers each
+ contour with a margin of $30$ sites.}
+ \label{fig:force}
+\end{figure}
+
+\textbf{Observables.} \emph{(1) Overhangs.} We measure their size with $u_o$.
+Its square is the variance of crossing heights on each vertical cut, averaged
+over $x$ and disorder, as in Eq.~(11) of Ref.~\cite{kfr}.
+
+\emph{(2) Roughness.} We compute the Fourier power
+$S_h(n)=\langle|\hat h_n|^2\rangle$ of the mean-subtracted height $h(s)=y(s)$,
+with $s$ the arc length along the contour. The slope
+$S_h(n)\propto n^{-(1+2\zeta)}$ gives $\zeta$ for comparison with qEW
+($\zeta=1.25$) and qKPZ ($\zeta=0.63$).
+
+\emph{(3) Scale dependence.} The local exponent is the least-squares slope of
+$S_h(n)$ over $n_0\leq n\leq2n_0$, plotted at $n=\sqrt2\,n_0$, with $95\%$
+bootstrap intervals over realizations. It is shown against $n$ and against the
+scale $L_x/n$.
+
+\emph{(4) Arc widths.} To avoid a single-valued height, we cut the contour,
+sampled uniformly in $s$, into arcs of length $\ell$ with start points $\ell/4$
+apart. Each arc is fitted by a smooth parametric cubic, with $x(s)$ and
+$y(s)$ fitted separately (a spline with no interior knot). We measure the mean
+square deviation $w^2$ of the arc from the cubic, along its normal, and take
+$X$ as the length of the cubic. The cubic removes the mean position, tilt and
+curvature of an arc. For a self-affine contour, $w\propto X^{\zeta}$; the
+local exponent is $d\ln w/d\ln X$, with $95\%$ bootstrap intervals over
+realizations. We use arcs up to $\ell=P/4$ and all sizes $L_x$.
+All quantities are computed from the saved pinned contours.
+
+\begin{table}[H]
+ \centering
+ \caption{$u_o/W$ (\%). $W^2$ is the variance of $h(s)$ along $s$, averaged
+ over disorder. We use $256$, $128$, $64$, $32$ and $32$ realizations at
+ $L_x=256$, $512$, $1024$, $2048$ and $4096$, except for edge walls at
+ $\Delta=0.08$ and $0.16$ ($64$ and $32$ at $L_x=512$ and $1024$).}
+ \label{tab:uo}
+ \begin{tabular}{llrrrrr}
+  \toprule
+  Wall & $\Delta$ & $L_x=256$ & $512$ & $1024$ & $2048$ & $4096$\\
+  \midrule
+  Isotropic & $0.02$ & $1.23$ & $6.65$ & $3.06$ & $7.69$ & --\\
+  Isotropic & $0.04$ & $13.8$ & $35.3$ & $36.0$ & $39.1$ & --\\
+  Edge & $0.02$ & $0$ & $0$ & $0$ & $0$ & --\\
+  Edge & $0.04$ & $3.19$ & $4.20$ & $2.05$ & $0.77$ & $2.91$\\
+  Edge & $0.08$ & -- & $32.6$ & $23.2$ & -- & --\\
+  Edge & $0.16$ & -- & $61.8$ & $67.9$ & -- & --\\
+  Screw & $0.02$ & $0$ & $0.20$ & $0.28$ & $0.23$ & --\\
+  Screw & $0.04$ & $14.9$ & $11.8$ & $11.7$ & $12.9$ & --\\
+  $45^\circ$ & $0.02$ & $0$ & $0$ & $0$ & -- & --\\
+  $45^\circ$ & $0.04$ & $46.8$ & $59.5$ & $65.5$ & $68.4$ & --\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig2_spectra.pdf}
+ \caption{Arc-length spectra at $L_x=1024$ for isotropic (blue), edge (red),
+ screw (green) and $45^\circ$ (purple) walls. Open symbols show
+ $\Delta=0.02$. Black guides show $n^{-3.5}$ (qEW) and $n^{-2.26}$ (qKPZ),
+ for the smallest $\Delta$ ($0.4$ times the data) and the largest $\Delta$
+ ($2.5$ times the data) in each panel. In each range, $2\leq n\leq11$ and
+ $12\leq n\leq45$, the guide is the one closer to the fitted slope, with its
+ amplitude fitted to the data.}
+ \label{fig:spectra}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig3_local_zeta.pdf}
+ \caption{Local exponent at $L_x=1024$ versus the mode $n$ (bottom) and the
+ scale $L_x/n$ (top), with the symbols of Fig.~\ref{fig:spectra}. Error bars
+ give $95\%$ bootstrap intervals. The dashed and dash-dotted lines mark qEW
+ and qKPZ. Symbols are shifted slightly in $n$ for visibility.}
+ \label{fig:local}
+\end{figure}
+
+\begin{table}[H]
+ \centering
+ \caption{Effective $\zeta$ from least-squares slopes of $S_h(n)$ at
+ $L_x=1024$, with $95\%$ bootstrap intervals.}
+ \label{tab:zeta}
+ \begin{tabular}{llrrrr}
+  \toprule
+  Wall & $\Delta$ & \multicolumn{2}{c}{$2\leq n\leq11$} &
+  \multicolumn{2}{c}{$12\leq n\leq45$}\\
+  \midrule
+  Isotropic & $0.02$ & $1.28$ & $[1.20,1.36]$ & $1.42$ & $[1.36,1.47]$\\
+  Isotropic & $0.04$ & $1.14$ & $[1.04,1.23]$ & $1.20$ & $[1.13,1.28]$\\
+  Edge & $0.02$ & $0.91$ & $[0.84,0.99]$ & $1.61$ & $[1.55,1.66]$\\
+  Edge & $0.04$ & $0.72$ & $[0.66,0.79]$ & $1.44$ & $[1.38,1.49]$\\
+  Edge & $0.08$ & $0.69$ & $[0.60,0.78]$ & $1.03$ & $[0.96,1.10]$\\
+  Edge & $0.16$ & $0.55$ & $[0.45,0.68]$ & $0.61$ & $[0.50,0.73]$\\
+  Screw & $0.02$ & $1.09$ & $[1.01,1.16]$ & $1.20$ & $[1.14,1.26]$\\
+  Screw & $0.04$ & $1.47$ & $[1.38,1.55]$ & $1.37$ & $[1.30,1.44]$\\
+  $45^\circ$ & $0.02$ & $0.88$ & $[0.81,0.95]$ & $1.35$ & $[1.29,1.40]$\\
+  $45^\circ$ & $0.04$ & $1.27$ & $[1.19,1.35]$ & $1.05$ & $[1.01,1.11]$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig4_arc_isotropic.pdf}
+ \caption{Arc widths of isotropic walls.
+ (a) Consecutive arcs of length $\ell=256$ (coloured) with their fitted
+ cubics (black), for the wall at $\Delta=0.04$, $L_x=1024$ and seed $0$.
+ (b) Width $w$ about the cubic versus the arc size $X$ at $\Delta=0.04$ for
+ every $L_x$; the grey line is $\Delta=0.02$ at $L_x=2048$.
+ The black dashed and dotted lines have slopes $1.25$ and $0.63$.
+ (c) Local exponent $d\ln w/d\ln X$, with $95\%$ bootstrap intervals.}
+ \label{fig:arc-isotropic}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig5_arc_edge.pdf}
+ \caption{Arc widths of edge walls.
+ (a) Consecutive arcs of length $\ell=256$ (coloured) with their fitted
+ cubics (black), for the wall at $\Delta=0.04$, $L_x=1024$ and seed $0$.
+ (b) Width $w$ about the cubic versus the arc size $X$ at $\Delta=0.04$ for
+ every $L_x$; grey lines are $\Delta=0.02$ ($L_x=2048$), $0.08$ and $0.16$ ($L_x=1024$), from light to dark.
+ The black dashed and dotted lines have slopes $1.25$ and $0.63$.
+ (c) Local exponent $d\ln w/d\ln X$, with $95\%$ bootstrap intervals.}
+ \label{fig:arc-edge}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig6_arc_screw.pdf}
+ \caption{Arc widths of screw walls.
+ (a) Consecutive arcs of length $\ell=256$ (coloured) with their fitted
+ cubics (black), for the wall at $\Delta=0.04$, $L_x=1024$ and seed $0$.
+ (b) Width $w$ about the cubic versus the arc size $X$ at $\Delta=0.04$ for
+ every $L_x$; the grey line is $\Delta=0.02$ at $L_x=2048$.
+ The black dashed and dotted lines have slopes $1.25$ and $0.63$.
+ (c) Local exponent $d\ln w/d\ln X$, with $95\%$ bootstrap intervals.}
+ \label{fig:arc-screw}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig7_arc_45.pdf}
+ \caption{Arc widths of $45^\circ$ walls.
+ (a) Consecutive arcs of length $\ell=256$ (coloured) with their fitted
+ cubics (black), for the wall at $\Delta=0.04$, $L_x=1024$ and seed $0$.
+ (b) Width $w$ about the cubic versus the arc size $X$ at $\Delta=0.04$ for
+ every $L_x$; the grey line is $\Delta=0.02$ at $L_x=1024$.
+ The black dashed and dotted lines have slopes $1.25$ and $0.63$.
+ (c) Local exponent $d\ln w/d\ln X$, with $95\%$ bootstrap intervals.}
+ \label{fig:arc-45}
+\end{figure}
+
+\textbf{Discussion.} \emph{(1) Isotropic disorder.} At $\Delta=0.04$, $u_o/W$
+rises from $14\%$ at $L_x=256$ to $39\%$ at $L_x=2048$. This suggests a
+crossover at $\ell_o(\Delta)$, as in the uncorrelated case~\cite{kfr}. At
+$\Delta=0.02$, $u_o/W$ stays below $8\%$. At both $\Delta$ the local exponent
+stays between $1.0$ and $1.45$ for $L_x/n\gtrsim40$, close to qEW
+(Fig.~\ref{fig:local}a). At smaller scales it rises, since the contour is
+smooth there.
+
+\emph{(2) Edge walls.} The spectra cross over from qEW at intermediate scales
+to qKPZ at large scales (Fig.~\ref{fig:local}b). The local exponent stays
+near qKPZ for $L_x/n\gtrsim180$ at $\Delta=0.02$, $\gtrsim120$ at
+$\Delta=0.04$ and $\gtrsim40$ at $\Delta=0.08$. At $\Delta=0.16$ it stays
+between $0.5$ and $1.1$ at all scales shown, apart from two noisy windows
+near $n\simeq6$.
+The qKPZ range therefore grows as $\Delta$ increases. Overhangs follow a
+different trend. At $\Delta=0.02$ no column crosses the wall more than once,
+and at $\Delta=0.04$ $u_o/W$ stays below $5\%$ up to $L_x=4096$. At
+$\Delta=0.08$ and $0.16$, folds are comparable to $W$, and $S_h(n)$ still
+shows a qKPZ-like slope. We ask whether a critical disorder $\Delta_c$
+separates these regimes.
+
+\emph{(3) Screw walls.} At $\Delta=0.02$ overhangs are negligible
+($u_o/W<0.3\%$), and the local exponent is close to qEW
+($1.0$--$1.3$ for $6\lesssim n\lesssim30$). At $\Delta=0.04$,
+$u_o/W\simeq12$--$15\%$ with no clear trend in $L_x$. The contours form long
+segments perpendicular to $\hat{\boldsymbol b}$, along the stripes of
+$\eta_a$ (Fig.~\ref{fig:force}d). The local exponent is $1.35$--$1.7$ for
+$L_x/n\gtrsim50$, steeper than qEW, and $1.15$--$1.35$ at smaller scales.
+
+\emph{(4) $45^\circ$ walls.} At $\Delta=0.02$ no column crosses the wall more
+than once up to $L_x=1024$, and the local exponent is $0.85$--$1.15$ for
+$4\lesssim n\lesssim12$. At $\Delta=0.04$, $u_o/W$ grows from $47\%$ to
+$68\%$ between $L_x=256$ and $2048$, the largest values in
+Table~\ref{tab:uo}. Here too the contours fold along segments
+perpendicular to $\hat{\boldsymbol b}$ (Fig.~\ref{fig:force}c). The local
+exponent stays between $0.9$ and $1.5$ at all scales shown, with no qKPZ
+range. For both screw and $45^\circ$ walls at $\Delta=0.04$, $u_o$ is a
+sizeable fraction of $W$.
+
+\emph{(5) Arc widths.} At small $X$ the arcs are smooth, and the local
+exponent has a maximum of $2.0$--$2.4$ at $X\simeq12$--$20$, where the cubic
+removes the curvature of short arcs. The widths for different $L_x$ nearly coincide
+where they overlap. Isotropic walls approach qEW: at $\Delta=0.04$ and
+$L_x=2048$ the local exponent is $1.25$ at $X\simeq230$ and $1.18$--$1.23$
+for $290\lesssim X\lesssim540$ (Fig.~\ref{fig:arc-isotropic}). Edge walls fall
+below qEW for $X\gtrsim120$. At $\Delta=0.04$ and $L_x=4096$ they reach
+$0.82$--$0.84$ for $380\lesssim X\lesssim740$ and $0.78$ at $X\simeq930$,
+approaching qKPZ (Fig.~\ref{fig:arc-edge}). At $\Delta=0.02$ the local
+exponent is $1.01$--$1.03$ for $300\lesssim X\lesssim490$. At $\Delta=0.08$
+and $0.16$ only $L_x=1024$ is available, and the arcs stop at $X\simeq250$,
+before the large-scale regime. Screw walls have a minimum of $0.97$ at
+$X\simeq460$ and rise to $1.2$ at $X\simeq1350$ (Fig.~\ref{fig:arc-screw}).
+The $45^\circ$ walls have a minimum of $0.98$ at $X\simeq380$ and rise to
+$1.1$ at $X\simeq900$ (Fig.~\ref{fig:arc-45}). At $\Delta=0.02$ both give
+$1.07$--$1.08$ at the largest $X$.
+
+\begin{thebibliography}{1}
+\bibitem{kfr} A.~B. Kolton, E.~E. Ferrero, and A.~Rosso, \emph{Depinning free
+of the elastic approximation}, Phys.\ Rev.\ B \textbf{108}, 174201 (2023).
+doi:\href{https://doi.org/10.1103/PhysRevB.108.174201}{10.1103/PhysRevB.108.174201}.
+\end{thebibliography}
+
+\end{document}
