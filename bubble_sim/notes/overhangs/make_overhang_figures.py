@@ -165,8 +165,42 @@ def local_figure(stats):
     plt.close(fig)
 
 
-def arc_figure(arcs, method, name, title):
-    """Local exponent d ln w / d ln X of the arc width about the mean line or the cubic, Lx = 1024."""
+def width_figure(arcs, name):
+    """Arc width w about the smooth cubic versus the arc size X, Lx = 1024, with reference slopes."""
+    fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.4), layout="constrained", sharex=True)
+    for ax, (label, panel), tag in zip(axes.flat, PANEL_ORDER, "abcd"):
+        keys = [k for k in arcs if k.split()[0] == label]
+        for k in keys:
+            D = k.split()[1]
+            c = COLORS[label]
+            r = arcs[k]["cubic"]
+            ax.loglog(r["X"], r["w"], ls="none", marker=MARKERS[D], ms=4.5, color=c,
+                      mfc="none" if D == "0.02" else c, mew=.9, label=fr"$\Delta={float(D):g}$")
+        # reference slopes over the large arcs, X >= 50: qEW above the largest Delta, qKPZ below the smallest
+        for zeta, guide, k, factor in ((1.25, "qEW", keys[-1], 2.2), (.633, "qKPZ", keys[0], 1/2.2)):
+            X, w = np.array(arcs[k]["cubic"]["X"]), np.array(arcs[k]["cubic"]["w"])
+            take = X >= 50
+            amp = factor*np.exp(np.mean(np.log(w[take]) - zeta*np.log(X[take])))
+            xx = np.geomspace(40, X.max()*1.2, 20)
+            ax.plot(xx, amp*xx**zeta, "--" if guide == "qEW" else "-.", c="black", lw=.9)
+            ax.text(xx[0], amp*xx[0]**zeta*(1.35 if factor > 1 else .72), guide, fontsize=8,
+                    ha="left", va="bottom" if factor > 1 else "top")
+        ax.set(title=f"({tag}) {panel}", xlim=(5.5, 560))
+        ax.set_xticks([8, 16, 32, 64, 128, 256], labels=["8", "16", "32", "64", "128", "256"])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.legend(frameon=False, fontsize=8, loc="upper left")
+        ax.title.set_fontsize(10)
+    for ax in axes[1]:
+        ax.set_xlabel(r"$X$")
+    for ax in axes[:, 0]:
+        ax.set_ylabel(r"$w$")
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"{name}.{ext}", dpi=200)
+    plt.close(fig)
+
+
+def arc_figure(arcs, method, name):
+    """Local exponent d ln w / d ln X of the arc width about the cubic, Lx = 1024."""
     fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.0), layout="constrained", sharex=True, sharey=True)
     for ax, (label, panel), tag in zip(axes.flat, PANEL_ORDER, "abcd"):
         keys = [k for k in arcs if k.split()[0] == label]
@@ -193,7 +227,6 @@ def arc_figure(arcs, method, name, title):
         ax.set_xlabel(r"$X$")
     for ax in axes[:, 0]:
         ax.set_ylabel(r"local $\zeta=d\ln w/d\ln X$")
-    fig.suptitle(title, fontsize=10)
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"{name}.{ext}", dpi=200)
     plt.close(fig)
@@ -208,8 +241,8 @@ def main():
     local_figure(stats)
     arcs = json.loads((OUT / "arc_width_statistics.json").read_text())
     arcs.pop("definition")
-    arc_figure(arcs, "line", "fig4_arc_line", "Width about the mean line")
-    arc_figure(arcs, "cubic", "fig5_arc_cubic", "Width about a smooth cubic")
+    width_figure(arcs, "fig4_arc_width")
+    arc_figure(arcs, "cubic", "fig5_arc_local")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-"""Width of arcs of length ell about their mean line and about a smooth cubic (spline with no interior
-knot), for every flat-wall case at Lx = 1024, with the method of
-../interface_roughness/make_bubble_arc_figure.py. Writes arc_width_statistics.json."""
+"""Width of arcs of length ell about a smooth cubic (spline with no interior knot), for every flat-wall
+case at Lx = 1024, with the method of ../interface_roughness/make_bubble_arc_figure.py.
+Writes arc_width_statistics.json."""
 import json
 import sys
 from pathlib import Path
@@ -31,7 +31,7 @@ def main():
         draws = rng.integers(len(walls), size=(2000, len(walls)))
         key = f"{label} {D}"
         report[key] = {"n": len(walls)}
-        for method in arc.METHODS:
+        for method in ("cubic",):
             rows = [arc.widths(points, ds, np.array([float(L), 0.]), len(points)*ds, method)
                     for points, ds in walls]
             w2, X = map(np.array, zip(*rows))
@@ -39,9 +39,8 @@ def main():
             report[key][method] = {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in r.items()}
         print(key, len(walls), flush=True)
     report["definition"] = ("arcs of length ell (start points ell/4 apart) of the uniformly resampled contour; "
-                            "w^2 = mean square deviation from the reference (line: mean line along the chord, "
-                            "X = chord length; cubic: parametric cubic in s, deviation along its normal, X = its "
-                            "length); zeta = d ln w / d ln X with 95% bootstrap intervals over walls; Lx = 1024")
+                            "w^2 = mean square deviation from a parametric cubic in s (deviation along its normal, "
+                            "X = its length); zeta = d ln w / d ln X with 95% bootstrap intervals over walls; Lx = 1024")
     (OUT / "arc_width_statistics.json").write_text(json.dumps(report, indent=1) + "\n")
 
 
