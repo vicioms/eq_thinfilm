@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\LARGE\bfseries Overhangs at depinning in phase-field walls: all orientations}
+\vspace{6pt}
+
+\textbf{Model.} The order parameter obeys
+$\partial_t\phi=\nabla^2\phi+\phi-\phi^3+F+\eta_a(\boldsymbol r)$, where $F$
+drives the wall. The quenched force $\eta_a$ has variance $\Delta^2$ and
+spectrum proportional to $k e^{-k^2w^2}[1+a\cos2(\chi-\beta)]$. Here $k$ and
+$\chi$ are the magnitude and angle of the wave vector, and $\beta$ is the angle
+of the Burgers vector from the $x$ axis. We compare isotropic disorder ($a=0$)
+with anisotropic disorder ($a=1$) for edge ($\beta=90^\circ$), screw
+($\beta=0^\circ$) and $45^\circ$ walls. We use $w=3$, $L_y=2L_x$ and
+periodicity along $x$.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig1_force.pdf}
+ \caption{Quenched force at $\Delta=0.04$ with the corresponding pinned
+ contours overlaid, for $L_x=512$ and seed $0$ in every panel. All panels use
+ the same horizontal scale and colour scale. The vertical window covers each
+ contour with a margin of $30$ sites.}
+ \label{fig:force}
+\end{figure}
+
+\textbf{Observables.} \emph{(1) Overhangs.} We measure their size with $u_o$.
+Its square is the variance of crossing heights on each vertical cut, averaged
+over $x$ and disorder, as in Eq.~(11) of Ref.~\cite{kfr}.
+
+\emph{(2) Roughness.} We compute the Fourier power
+$S_h(n)=\langle|\hat h_n|^2\rangle$ of the mean-subtracted height $h(s)=y(s)$,
+with $s$ the arc length along the contour. The slope
+$S_h(n)\propto n^{-(1+2\zeta)}$ gives $\zeta$ for comparison with qEW
+($\zeta=1.25$) and qKPZ ($\zeta=0.63$).
+All quantities are computed from the saved pinned contours.
+
+\begin{table}[H]
+ \centering
+ \caption{$u_o/W$ (\%). $W^2$ is the variance of $h(s)$ along $s$, averaged
+ over disorder. We use $256$, $128$, $64$, $32$ and $32$ realizations at
+ $L_x=256$, $512$, $1024$, $2048$ and $4096$, except for edge walls at
+ $\Delta=0.08$ and $0.16$ ($64$ and $32$ at $L_x=512$ and $1024$).}
+ \label{tab:uo}
+ \begin{tabular}{llrrrrr}
+  \toprule
+  Wall & $\Delta$ & $L_x=256$ & $512$ & $1024$ & $2048$ & $4096$\\
+  \midrule
+  Isotropic & $0.02$ & $1.23$ & $6.65$ & $3.06$ & $7.69$ & --\\
+  Isotropic & $0.04$ & $13.8$ & $35.3$ & $36.0$ & $39.1$ & --\\
+  Edge & $0.02$ & $0$ & $0$ & $0$ & $0$ & --\\
+  Edge & $0.04$ & $3.19$ & $4.20$ & $2.05$ & $0.77$ & $2.91$\\
+  Edge & $0.08$ & -- & $32.6$ & $23.2$ & -- & --\\
+  Edge & $0.16$ & -- & $61.8$ & $67.9$ & -- & --\\
+  Screw & $0.02$ & $0$ & $0.20$ & $0.28$ & $0.23$ & --\\
+  Screw & $0.04$ & $14.9$ & $11.8$ & $11.7$ & $12.9$ & --\\
+  $45^\circ$ & $0.02$ & $0$ & $0$ & $0$ & -- & --\\
+  $45^\circ$ & $0.04$ & $46.8$ & $59.5$ & $65.5$ & $68.4$ & --\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig2_spectra.pdf}
+ \caption{Arc-length spectra at $L_x=1024$ for isotropic (blue), edge (red),
+ screw (green) and $45^\circ$ (purple) walls. Open symbols show
+ $\Delta=0.02$. Black guides show $n^{-3.5}$ (qEW) and $n^{-2.26}$ (qKPZ),
+ placed three times above the largest $\Delta$ and three times below the
+ smallest $\Delta$ in each panel.}
+ \label{fig:spectra}
+\end{figure}
+
+\begin{table}[H]
+ \centering
+ \caption{Effective $\zeta$ from least-squares slopes of $S_h(n)$ at
+ $L_x=1024$.}
+ \label{tab:zeta}
+ \begin{tabular}{llrr}
+  \toprule
+  Wall & $\Delta$ & $2\leq n\leq8$ & $12\leq n\leq45$\\
+  \midrule
+  Isotropic & $0.02$ & $1.33$ & $1.42$\\
+  Isotropic & $0.04$ & $1.13$ & $1.20$\\
+  Edge & $0.02$ & $0.78$ & $1.61$\\
+  Edge & $0.04$ & $0.68$ & $1.44$\\
+  Edge & $0.08$ & $0.71$ & $1.03$\\
+  Edge & $0.16$ & $0.58$ & $0.61$\\
+  Screw & $0.02$ & $1.03$ & $1.20$\\
+  Screw & $0.04$ & $1.47$ & $1.37$\\
+  $45^\circ$ & $0.02$ & $0.82$ & $1.35$\\
+  $45^\circ$ & $0.04$ & $1.28$ & $1.05$\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\textbf{Discussion.} \emph{(1) Isotropic disorder.} At $\Delta=0.04$, $u_o/W$
+rises from $14\%$ at $L_x=256$ to $39\%$ at $L_x=2048$. This suggests a
+crossover at $\ell_o(\Delta)$, as in the uncorrelated case~\cite{kfr}. At
+$\Delta=0.02$, $u_o/W$ stays below $8\%$. The spectra are close to qEW at both
+$\Delta$.
+
+\emph{(2) Edge walls.} At $\Delta=0.02$ no column crosses the wall more than
+once. At $\Delta=0.04$, $u_o/W$ stays below $5\%$ up to $L_x=4096$, and the
+low modes give $\zeta\simeq0.68$, consistent with qKPZ. At $\Delta=0.08$ and
+$0.16$, folds are comparable to $W$, and at $\Delta=0.16$ the whole spectrum
+still has a qKPZ-like slope. We ask whether a critical disorder $\Delta_c$
+separates these regimes.
+
+\emph{(3) Screw walls.} At $\Delta=0.02$ overhangs are negligible
+($u_o/W<0.3\%$). At $\Delta=0.04$, $u_o/W\simeq12$--$15\%$ with no clear
+trend in $L_x$. The contours form long segments perpendicular to
+$\hat{\boldsymbol b}$, along the stripes of $\eta_a$
+(Fig.~\ref{fig:force}d), and the low modes give $\zeta\simeq1.47$, steeper
+than qEW.
+
+\emph{(4) $45^\circ$ walls.} At $\Delta=0.02$ no column crosses the wall more
+than once up to $L_x=1024$. At $\Delta=0.04$, $u_o/W$ grows from $47\%$ to
+$68\%$ between $L_x=256$ and $2048$, the largest values in
+Table~\ref{tab:uo}. Here too the contours fold along segments
+perpendicular to $\hat{\boldsymbol b}$ (Fig.~\ref{fig:force}c), and the low
+modes give $\zeta\simeq1.28$. For both screw and $45^\circ$ walls at
+$\Delta=0.04$, the effective $\zeta$ exceeds $1$ and $u_o$ is a sizeable
+fraction of $W$.
+
+\begin{thebibliography}{1}
+\bibitem{kfr} A.~B. Kolton, E.~E. Ferrero, and A.~Rosso, \emph{Depinning free
+of the elastic approximation}, Phys.\ Rev.\ B \textbf{108}, 174201 (2023).
+doi:\href{https://doi.org/10.1103/PhysRevB.108.174201}{10.1103/PhysRevB.108.174201}.
+\end{thebibliography}
+
+\end{document}
