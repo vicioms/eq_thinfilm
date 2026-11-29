@@ -40,6 +40,8 @@ SIZES = (256, 512, 1024, 2048, 4096)
 SIZE_COLORS = ("#37658b", "#23947d", "#d4932b", "#ac4263", "#6b4f9e")   # as in the roughness note
 SIZE_MARKERS = ("o", "s", "^", "D", "v")
 NBOOT = 1000
+MIN_WALLS = 8      # sizes with fewer finished walls (runs in progress) are left out
+TICKS = (0.02, 0.04, 0.06, 0.08, 0.12, 0.16)
 
 
 def overhang_extent(curve, L):
@@ -93,7 +95,7 @@ def series():
                 continue
             for L in SIZES:
                 ids = np.flatnonzero((z["L"] == L) & (z["aniso"] == a))
-                if len(ids) == 0:
+                if len(ids) < MIN_WALLS:
                     continue
                 rows = [overhang_extent(decode(z, i), L) for i in ids]
                 data[key].setdefault(D, {})[L] = summarize(rows, L, rng)
@@ -180,11 +182,12 @@ def figure(block, title, name, found):
             k = SIZES.index(L)
             ax.errorbar(D, v, yerr=[v - lo, hi - v], color=SIZE_COLORS[k], marker=SIZE_MARKERS[k], ms=5, lw=1.2,
                         capsize=2, label=rf"$L_x={L}$")
-        for f in found.get(obs, []):   # bracket where the larger size overtakes the smaller one
-            ax.axvspan(*f["bracket"], color=".9", zorder=0, lw=0)
+        if obs == "l_max_over_L":   # bracket where the larger size overtakes the smaller one (main order parameter)
+            for f in found.get(obs, []):
+                ax.axvspan(*f["bracket"], color=".9", zorder=0, lw=0)
         ax.set_xscale("log")
         ax.set_yscale(yscale)
-        deltas = sorted({float(D) for D in block})
+        deltas = [D for D in TICKS if min(map(float, block)) <= D <= max(map(float, block))]
         ax.set_xticks(deltas, [f"{D:g}" for D in deltas])
         ax.xaxis.set_minor_formatter(NullFormatter())
         if yscale == "log":
