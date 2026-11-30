@@ -5,7 +5,10 @@ For every flat-wall series runs/flat_D<Delta>_b<angle>_A2 with a walls.npz, and 
                periodic in x) over Lx: -> 0 if overhangs stay finite, -> a constant if they span the box;
   u_o / W      KFR Eq. 11 over the width (ratio of disorder averages, as in measure.py);
   P / Lx       arc length over Lx: -> constant for a self-affine wall, ~ Lx^(D_f - 1) for a fractal one;
-  multivalued fraction of the columns, and the deepest fold (largest spread of crossing heights in one column).
+  multivalued fraction of the columns, and the deepest fold (largest spread of crossing heights in one column);
+  P split into the arc near single-valued columns (per column, minus 1: the slope term of a self-affine wall) and
+  the arc near multivalued columns (over Lx: the overhang term); a segment belongs to the column x = j + 1/2
+  nearest its midpoint.
 Orientations: edge (b90, a = 1), 45 deg (b45, a = 1), screw (b0, a = 1), isotropic (b0, a = 0).
 
 A sharp transition shows up as curves O(Delta) for different Lx crossing at one Delta_c (falling with Lx below,
@@ -48,8 +51,9 @@ TREND_SIZES = (512, 1024, 2048, 4096)
 
 
 def overhang_extent(curve, L):
-    """Per wall: largest overhang along x (columns), deepest fold (height), plus u_o^2, W^2, P, multivalued fraction."""
-    _, col, y, n = crossings(curve, L)
+    """Per wall: largest overhang along x (columns), deepest fold (height), arc length near single- and multivalued
+    columns, plus u_o^2, W^2, P, multivalued fraction."""
+    line, col, y, n = crossings(curve, L)
     multi = n > 1
     if multi.all():
         l_max = L
@@ -62,8 +66,11 @@ def overhang_extent(curve, L):
     top, bottom = np.full(L, -np.inf), np.full(L, np.inf)
     np.maximum.at(top, col, y)
     np.minimum.at(bottom, col, y)
+    seg = np.linalg.norm(np.diff(line, axis=0), axis=1)
+    near = multi[np.mod(np.floor((line[:-1, 0] + line[1:, 0]) / 2).astype(np.int64), L)]
     r = wall(curve, L)
-    return dict(l_max=l_max, depth=float(np.max(top - bottom)), uo2=r["uo2"], W2=r["W2"], P=r["P"], multi=r["multi"])
+    return dict(l_max=l_max, depth=float(np.max(top - bottom)), uo2=r["uo2"], W2=r["W2"], P=r["P"], multi=r["multi"],
+                P_single=float(seg[~near].sum() / max(np.sum(~multi), 1)), P_multi=float(seg[near].sum()))
 
 
 def summarize(rows, L, rng):
@@ -74,7 +81,9 @@ def summarize(rows, L, rng):
            "uo_over_W": lambda i: np.sqrt(v["uo2"][i].mean(-1) / v["W2"][i].mean(-1)),
            "P_over_L": lambda i: v["P"][i].mean(-1) / L,
            "multivalued_fraction": lambda i: v["multi"][i].mean(-1),
-           "depth_over_W": lambda i: v["depth"][i].mean(-1) / np.sqrt(v["W2"][i].mean(-1))}
+           "depth_over_W": lambda i: v["depth"][i].mean(-1) / np.sqrt(v["W2"][i].mean(-1)),
+           "single_valued_arc_minus_1": lambda i: v["P_single"][i].mean(-1) - 1,
+           "overhang_arc_over_L": lambda i: v["P_multi"][i].mean(-1) / L}
     every = np.arange(len(rows))
     out = {k: dict(value=float(f(every)), ci95=np.quantile(f(draws), [.025, .975]).tolist()) for k, f in obs.items()}
     out["n"] = len(rows)
@@ -84,13 +93,16 @@ def summarize(rows, L, rng):
 
 
 def size_trend(rows_by_L, rng):
-    """Exponents s of <P>/L - 1 ~ L^s and <l_max>/L ~ L^s over TREND_SIZES, bootstrap 95% intervals."""
+    """Exponents s of <P>/L - 1, <l_max>/L and the two parts of the arc ~ L^s over TREND_SIZES, bootstrap 95%
+    intervals."""
     sizes = [L for L in TREND_SIZES if L in rows_by_L]
     if len(sizes) < 3:
         return None
     x = np.log(sizes) - np.log(sizes).mean()
     out = {}
-    for name, f in (("excess_P_over_L", lambda r, L: r["P"] / L - 1), ("l_max_over_L", lambda r, L: r["l_max"] / L)):
+    for name, f in (("excess_P_over_L", lambda r, L: r["P"] / L - 1), ("l_max_over_L", lambda r, L: r["l_max"] / L),
+                    ("single_valued_arc_minus_1", lambda r, L: r["P_single"] - 1),
+                    ("overhang_arc_over_L", lambda r, L: r["P_multi"] / L)):
         v = [np.array([f(r, L) for r in rows_by_L[L]]) for L in sizes]
         boot = np.array([u[rng.integers(len(u), size=(NBOOT, len(u)))].mean(-1) for u in v])
         slope = lambda m: np.log(np.maximum(m, 1e-12)).T @ x / (x @ x)
@@ -131,7 +143,8 @@ def series():
                 trend[key][D] = t
                 print(f"{key:9s} D={D:5s} trend over Lx = {t['sizes'][0]}-{t['sizes'][-1]}: "
                       + "  ".join(f"{k} ~ Lx^{t[k]['s']:+.3f} [{t[k]['ci95'][0]:+.3f}, {t[k]['ci95'][1]:+.3f}]"
-                                  for k in ("excess_P_over_L", "l_max_over_L")), flush=True)
+                                  for k in ("excess_P_over_L", "l_max_over_L", "single_valued_arc_minus_1",
+                                            "overhang_arc_over_L")), flush=True)
     return data, trend
 
 
@@ -204,7 +217,7 @@ PANELS = (("l_max_over_L", r"largest overhang $\ell_{\max}/L_x$", "linear"),
           ("P_over_L", r"arc length $P/L_x$", "log"))
 
 
-def figure(block, title, name, found):
+def figure(block, title, name):
     fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.8))
     for ax, (obs, ylabel, yscale), letter in zip(axes, PANELS, "abc"):
         c = curves(block, obs)
@@ -212,9 +225,6 @@ def figure(block, title, name, found):
             k = SIZES.index(L)
             ax.errorbar(D, v, yerr=[v - lo, hi - v], color=SIZE_COLORS[k], marker=SIZE_MARKERS[k], ms=5, lw=1.2,
                         capsize=2, label=rf"$L_x={L}$")
-        if obs == "l_max_over_L":   # bracket where the larger size overtakes the smaller one (main order parameter)
-            for f in found.get(obs, []):
-                ax.axvspan(*f["bracket"], color=".9", zorder=0, lw=0)
         ax.set_xscale("log")
         ax.set_yscale(yscale)
         deltas = [D for D in TICKS if min(map(float, block)) <= D <= max(map(float, block))]
@@ -247,7 +257,7 @@ def main():
         for obs, f in found.items():
             if f:
                 print(key, obs, "crossings:", ", ".join(f"{x['L1']}/{x['L2']}: {x['Delta_c']:.3f}" for x in f))
-        figure(data[key], title, f"delta_c_{key}", found)
+        figure(data[key], title, f"delta_c_{key}")
     (OUT / "order_parameter_statistics.json").write_text(json.dumps(result, indent=1) + "\n")
 
 
