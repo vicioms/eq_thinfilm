@@ -65,7 +65,10 @@ $x$-extent of the largest overhang, the longest run of columns that the contour
 crosses more than once. $\ell_{\max}/L_x$ vanishes as $L_x$ grows if overhangs
 stay finite, and tends to a constant if they span the system. The arc length
 per unit length, $P/L_x$, is constant for a self-affine contour with
-$\zeta<1$ and grows with $L_x$ otherwise. We also use the large-scale exponent
+$\zeta<1$ and grows with $L_x$ otherwise. For each $\Delta$ we fit
+$\langle P\rangle/L_x-1\propto L_x^{s_P}$ and
+$\langle\ell_{\max}\rangle/L_x\propto L_x^{s_\ell}$ over $L_x=512$--$4096$,
+with $95\%$ bootstrap intervals; $s_P=0$ if overhangs stay finite. We also use the large-scale exponent
 $\zeta_\psi$ of the tangent angle $\psi(s)$, with
 $S_\psi(q)\propto q^{1-2\zeta_\psi}$ fitted for $q\leq0.03$; $\zeta_\psi=1$ is
 the value at which slopes stop decreasing with scale.
@@ -77,8 +80,7 @@ All quantities are computed from the saved pinned contours.
  over disorder. We use $256$, $128$, $64$, $32$ and $32$ realizations at
  $L_x=256$, $512$, $1024$, $2048$ and $4096$, except for edge walls with
  $\Delta\geq0.05$: $64$ at $L_x=512$ and $32$ at larger $L_x$, apart from
- $\Delta=0.05$ ($60$, $30$, $30$, $31$), $0.06$ ($48$, $24$, $27$, $30$; runs in
- progress) and $0.08$ ($30$ at $L_x=2048$).}
+ $\Delta=0.08$ ($30$ at $L_x=2048$).}
  \label{tab:uo}
  \begin{tabular}{llrrrrr}
   \toprule
@@ -88,8 +90,9 @@ All quantities are computed from the saved pinned contours.
   Isotropic & $0.04$ & $13.8$ & $35.3$ & $36.0$ & $39.1$ & --\\
   Edge & $0.02$ & $0$ & $0$ & $0$ & $0$ & --\\
   Edge & $0.04$ & $3.19$ & $4.20$ & $2.05$ & $0.77$ & $2.91$\\
-  Edge & $0.05$ & -- & $16.0$ & $6.49$ & $14.1$ & $10.8$\\
-  Edge & $0.06$ & -- & $21.3$ & $19.0$ & $18.9$ & $26.2$\\
+  Edge & $0.05$ & -- & $15.7$ & $6.31$ & $13.8$ & $10.7$\\
+  Edge & $0.06$ & -- & $19.5$ & $18.3$ & $19.4$ & $25.7$\\
+  Edge & $0.07$ & -- & $19.4$ & $31.2$ & $29.0$ & $36.3$\\
   Edge & $0.08$ & -- & $32.6$ & $23.2$ & $37.6$ & $30.2$\\
   Edge & $0.10$ & -- & $42.1$ & $33.3$ & $44.1$ & $43.6$\\
   Edge & $0.12$ & -- & $36.5$ & $54.5$ & $57.0$ & $63.4$\\
@@ -205,11 +208,8 @@ All quantities are computed from the saved pinned contours.
  \centering
  \includegraphics[width=\linewidth]{delta_c_edge.pdf}
  \caption{Overhang order parameters of edge walls versus $\Delta$ for every
- $L_x$. (a) Largest overhang $\ell_{\max}/L_x$; the grey band marks where
- $L_x=4096$ first lies significantly above $L_x=2048$. (b) $u_o/W$.
- (c) Arc length $P/L_x$. Error bars give $95\%$ bootstrap intervals. Sizes with
- fewer than $8$ finished walls are omitted, so $\Delta=0.07$ appears only at
- $L_x=4096$ ($11$ walls).}
+ $L_x$. (a) Largest overhang $\ell_{\max}/L_x$. (b) $u_o/W$.
+ (c) Arc length $P/L_x$. Error bars give $95\%$ bootstrap intervals.}
  \label{fig:deltac}
 \end{figure}
 
@@ -277,21 +277,28 @@ $1.07$--$1.08$ at the largest $X$.
 
 \emph{(6) Critical disorder for edge walls.} At $\Delta\leq0.04$ all sizes
 coincide (Fig.~\ref{fig:deltac}): $P/L_x=1.12$--$1.13$ and
-$\ell_{\max}/L_x\leq0.002$ up to $L_x=4096$. For every $\Delta\geq0.05$ the
-curves separate, with the larger $L_x$ on top. Between $L_x=1024$ and $4096$,
-$P/L_x$ grows from $1.15$ to $1.21$ at $\Delta=0.05$, from $1.22$ to $1.43$ at
+$\ell_{\max}/L_x\leq0.002$ up to $L_x=4096$, and $s_P=0.02$
+($-0.01$ to $0.05$) at $\Delta=0.04$. For every $\Delta\geq0.05$ the curves
+separate, with the larger $L_x$ on top. Between $L_x=1024$ and $4096$,
+$P/L_x$ grows from $1.15$ to $1.21$ at $\Delta=0.05$, from $1.22$ to $1.42$ at
 $0.06$ and from $2.35$ to $5.12$ at $0.12$; $\ell_{\max}/L_x$ grows from
-$0.006$ to $0.017$, from $0.017$ to $0.063$ and from $0.14$ to $0.34$. At
-$L_x=4096$, $\zeta_\psi$ is $0.73$ at $\Delta=0.04$, $0.90$ at $0.05$ and
-$1.01$--$1.08$ for $\Delta\geq0.06$. Overhangs therefore start to grow with
-$L_x$ between $\Delta=0.04$ and $0.05$, where the large scales change from
-qKPZ-like to $\zeta_\psi\simeq1$. The size at which this growth sets in
-decreases as $\Delta$ increases: $\ell_{\max}/L_x$ at $L_x=512$ and $1024$
-coincides up to $\Delta\simeq0.08$, whereas $L_x=2048$ and $4096$ separate
-from $\Delta\simeq0.05$--$0.06$. With $L_x\leq4096$ we cannot decide whether
-this onset converges to a finite $\Delta_c$ or keeps moving to smaller
-$\Delta$ as $L_x$ grows. A finite-size collapse in
-$(\Delta-\Delta_c)L_x^{1/\nu}$ does not converge with these data.
+$0.006$ to $0.017$, from $0.019$ to $0.061$ and from $0.14$ to $0.34$. The
+exponent $s_P$ is $0.17$ ($0.09$ to $0.24$) at $\Delta=0.05$, $0.35$ at
+$0.06$, $0.51$ at $0.07$, $0.45$ at $0.08$, $0.65$ at $0.10$ and $0.89$ at
+$0.12$, and $s_\ell$ lies between $0.29$ and $0.64$ for every
+$\Delta\geq0.05$, all with intervals excluding zero. At $L_x=4096$,
+$\zeta_\psi$ is $0.73$ at $\Delta=0.04$, $0.90$ at $0.05$ and $1.01$--$1.07$
+for $\Delta\geq0.06$. Overhangs therefore start to grow with $L_x$ between
+$\Delta=0.04$ and $0.05$, where the large scales change from qKPZ-like to
+$\zeta_\psi\simeq1$. For a single pair of sizes the difference is
+significant only at larger $\Delta$: $\ell_{\max}/L_x$ at $L_x=2048$ and
+$4096$ differs by less than $2\sigma$ at every $\Delta$, and $L_x=512$ and
+$1024$ differ by less than $2\sigma$ up to $\Delta\simeq0.08$. We cannot tell from
+these data whether the onset converges to a finite $\Delta_c$ between $0.04$
+and $0.05$ or keeps moving to smaller $\Delta$ as $L_x$ grows. A finite-size
+collapse in $(\Delta-\Delta_c)L_x^{1/\nu}$ does not converge, and the free
+threshold fit gives $1/\nu$ between $0.45$ and $1.15$ with no trend in
+$\Delta$.
 
 \begin{thebibliography}{1}
 \bibitem{kfr} A.~B. Kolton, E.~E. Ferrero, and A.~Rosso, \emph{Depinning free

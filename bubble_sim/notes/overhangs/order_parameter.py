@@ -12,7 +12,9 @@ A sharp transition shows up as curves O(Delta) for different Lx crossing at one 
 rising above) and as a collapse in (Delta - Delta_c) Lx^(1/nu); a crossover gives curves that only shift with Lx.
 The crossing is estimated for each pair of consecutive sizes from the sign change of O(Lx2) - O(Lx1), linear
 in ln Delta. The collapse (Houdayer-Hartmann quality, grid search) is attempted only when at least three sizes
-have at least three Delta each.
+have at least three Delta each. Size trend per Delta, pooling every size: least-squares exponents s of
+<P>/Lx - 1 ~ Lx^s and <l_max>/Lx ~ Lx^s over Lx >= 512 (at least three sizes), with bootstrap intervals;
+s = 0 for overhangs that stay bounded.
 
   python order_parameter.py          # -> order_parameter_statistics.json, delta_c_<orientation>.pdf/png
 """
@@ -42,6 +44,7 @@ SIZE_MARKERS = ("o", "s", "^", "D", "v")
 NBOOT = 1000
 MIN_WALLS = 8      # sizes with fewer finished walls (runs in progress) are left out
 TICKS = (0.02, 0.04, 0.06, 0.08, 0.12, 0.16)
+TREND_SIZES = (512, 1024, 2048, 4096)
 
 
 def overhang_extent(curve, L):
@@ -80,10 +83,30 @@ def summarize(rows, L, rng):
     return out
 
 
+def size_trend(rows_by_L, rng):
+    """Exponents s of <P>/L - 1 ~ L^s and <l_max>/L ~ L^s over TREND_SIZES, bootstrap 95% intervals."""
+    sizes = [L for L in TREND_SIZES if L in rows_by_L]
+    if len(sizes) < 3:
+        return None
+    x = np.log(sizes) - np.log(sizes).mean()
+    out = {}
+    for name, f in (("excess_P_over_L", lambda r, L: r["P"] / L - 1), ("l_max_over_L", lambda r, L: r["l_max"] / L)):
+        v = [np.array([f(r, L) for r in rows_by_L[L]]) for L in sizes]
+        boot = np.array([u[rng.integers(len(u), size=(NBOOT, len(u)))].mean(-1) for u in v])
+        slope = lambda m: np.log(np.maximum(m, 1e-12)).T @ x / (x @ x)
+        out[name] = dict(s=float(slope(np.array([u.mean() for u in v]))),
+                         ci95=np.quantile(slope(boot), [.025, .975]).tolist())
+    out["sizes"] = sizes
+    return out
+
+
 def series():
-    """{orientation: {Delta: {L: summary}}} from every flat_D*_b*_A2 folder with walls.npz."""
+    """{orientation: {Delta: {L: summary}}} from every flat_D*_b*_A2 folder with walls.npz, and the size trends
+    {orientation: {Delta: trend}}."""
     rng = np.random.default_rng(20261128)
     data = {key: {} for key, *_ in ORIENTATIONS}
+    trend = {key: {} for key, *_ in ORIENTATIONS}
+    trend_rng = np.random.default_rng(20261130)   # separate stream: the summaries do not change
     for d in sorted((ROOT / "runs").glob("flat_D*_b*_A2")):
         m = re.fullmatch(r"flat_D([0-9.]+)_b(\d+)_A2", d.name)
         if m is None or not (d / "walls.npz").exists():
@@ -93,16 +116,23 @@ def series():
         for key, _, ang, a in ORIENTATIONS:
             if ang != angle:
                 continue
+            rows_by_L = {}
             for L in SIZES:
                 ids = np.flatnonzero((z["L"] == L) & (z["aniso"] == a))
                 if len(ids) < MIN_WALLS:
                     continue
-                rows = [overhang_extent(decode(z, i), L) for i in ids]
+                rows = rows_by_L[L] = [overhang_extent(decode(z, i), L) for i in ids]
                 data[key].setdefault(D, {})[L] = summarize(rows, L, rng)
                 s = data[key][D][L]
                 print(f"{key:9s} D={D:5s} L={L:5d} n={len(ids):3d}  l_max/L={s['l_max_over_L']['value']:.3f}  "
                       f"uo/W={s['uo_over_W']['value']:.3f}  P/L={s['P_over_L']['value']:.3f}", flush=True)
-    return data
+            t = size_trend(rows_by_L, trend_rng)
+            if t is not None:
+                trend[key][D] = t
+                print(f"{key:9s} D={D:5s} trend over Lx = {t['sizes'][0]}-{t['sizes'][-1]}: "
+                      + "  ".join(f"{k} ~ Lx^{t[k]['s']:+.3f} [{t[k]['ci95'][0]:+.3f}, {t[k]['ci95'][1]:+.3f}]"
+                                  for k in ("excess_P_over_L", "l_max_over_L")), flush=True)
+    return data, trend
 
 
 def curves(block, name):
@@ -206,8 +236,8 @@ def figure(block, title, name, found):
 def main():
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "font.family": "DejaVu Sans", "pdf.fonttype": 42})
-    data = series()
-    result = dict(definition=__doc__.split("\n\n")[1], series=data, crossings={}, collapse={})
+    data, trend = series()
+    result = dict(definition=__doc__.split("\n\n")[1], series=data, trend=trend, crossings={}, collapse={})
     for key, title, *_ in ORIENTATIONS:
         if not data[key]:
             continue
