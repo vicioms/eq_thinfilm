@@ -218,6 +218,20 @@ All quantities are computed from the saved pinned contours.
  \label{fig:deltac}
 \end{figure}
 
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig9_spectra_edge_delta.pdf}
+ \caption{Arc-length spectra of edge walls at every $\Delta$, from light
+ ($\Delta=0.02$, open circles) to dark ($\Delta=0.16$). (a) $S_h(n)$ at
+ $L_x=1024$. (b) $S_h(n)$ at $L_x=4096$ for $n\leq180$, the scales $L_x/n$ of
+ (a); above $n=8$ the modes are averaged in logarithmic bins. The dashed and
+ dotted guides show $n^{-3.5}$ ($\zeta=1.25$) below the smallest $\Delta$ and
+ $n^{-2.26}$ ($\zeta=0.63$) above the largest one. (c) Local exponent at
+ $L_x=4096$ versus the scale $L_x/n$, over windows $[n_0,2n_0]$, with $95\%$
+ bootstrap intervals.}
+ \label{fig:spectra-delta}
+\end{figure}
+
 \textbf{Discussion.} \emph{(1) Isotropic disorder.} At $\Delta=0.04$, $u_o/W$
 rises from $14\%$ at $L_x=256$ to $39\%$ at $L_x=2048$. This suggests a
 crossover at $\ell_o(\Delta)$, as in the uncorrelated case~\cite{kfr}. At
@@ -232,7 +246,16 @@ near qKPZ for $L_x/n\gtrsim180$ at $\Delta=0.02$, $\gtrsim120$ at
 $\Delta=0.04$ and $\gtrsim40$ at $\Delta=0.08$. At $\Delta=0.16$ it stays
 between $0.5$ and $1.1$ at all scales shown, apart from two noisy windows
 near $n\simeq6$.
-The qKPZ range therefore grows as $\Delta$ increases. Overhangs follow a
+The qKPZ range therefore grows as $\Delta$ increases.
+Fig.~\ref{fig:spectra-delta} shows the spectra for every edge $\Delta$. At
+$L_x=4096$ the smooth small-scale regime (local exponent above $1.25$) ends at
+$L_x/n\simeq45$ for $\Delta=0.04$ and $0.05$, $32$ at $0.06$, $16$ at $0.08$
+and below $12$ for $\Delta\geq0.10$. At scales $L_x/n\geq64$ the local
+exponent fluctuates between $0.4$ and $1.1$. Its average over these windows is
+$0.91$ at $\Delta=0.04$ and $0.70$--$0.84$ for $0.05\leq\Delta\leq0.12$, with
+no trend in $\Delta$. The height $h(s)$ along the arc therefore keeps a
+qKPZ-like large-scale slope at every $\Delta$, while the overhangs show up in
+$P$ and in $\zeta_\psi$ (item (6)). Overhangs follow a
 different trend. At $\Delta=0.02$ no column crosses the wall more than once,
 and at $\Delta=0.04$ $u_o/W$ stays below $5\%$ up to $L_x=4096$. At
 $\Delta=0.08$ and $0.16$, folds are comparable to $W$, and $S_h(n)$ still

@@ -228,6 +228,78 @@ def arc_figure(arcs, label, title, run, a, name):
     plt.close(fig)
 
 
+DELTA_MARKERS = {"0.02": "o", "0.04": "s", "0.05": "v", "0.06": "<", "0.07": ">", "0.08": "^", "0.10": "p",
+                 "0.12": "h", "0.16": "D"}
+
+
+def delta_colors(deltas):
+    """Shades of the edge colour, light (small Delta) to dark (large Delta)."""
+    base = np.array(matplotlib.colors.to_rgb(COLORS["Edge"]))
+    t = np.linspace(0, 1, len(deltas))
+    shade = [np.clip(np.where(x < .5, base + (1 - base) * (.5 - x) * 1.1, base * (1 - (x - .5) * 1.1)), 0, 1)
+             for x in t]
+    return dict(zip(deltas, shade))
+
+
+def edge_delta_figure(stats):
+    """(a) S_h(n) of edge walls at Lx = 1024 for every Delta, (b) the same at Lx = 4096 (n <= 180, the scales
+    Lx / n of (a)), averaged in logarithmic bins of n above n = 8, (c) local exponent versus scale Lx / n at
+    Lx = 4096."""
+    series = stats["edge_delta_spectra"]
+    deltas = list(series["1024"])
+    color = delta_colors(deltas)
+    fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.8), layout="constrained")
+    for ax, L, nmax, tag in ((axes[0], "1024", 45, "a"), (axes[1], "4096", 180, "b")):
+        for D, r in series[L].items():
+            n, S = np.array(r["n"]), np.array(r["S"])
+            keep = n <= nmax
+            n, S = n[keep], S[keep]
+            if L == "4096":   # one point per mode up to n = 8, then logarithmic bins (8 per factor 2)
+                edges = np.r_[np.arange(2, 9), np.geomspace(9, nmax + 1, 21)[1:]]
+                which = np.digitize(n, edges) - 1
+                n = np.array([np.exp(np.log(n[which == k]).mean()) for k in np.unique(which)])
+                S = np.array([S[which == k].mean() for k in np.unique(which)])
+            ax.loglog(n, S, ls="none", marker=DELTA_MARKERS[D], ms=3.5, color=color[D],
+                      mfc="none" if D == "0.02" else color[D], mew=.8)
+        # guides: qEW below the smallest Delta, qKPZ above the largest one, over the large scales
+        lo, hi = series[L][min(series[L], key=float)], series[L][max(series[L], key=float)]
+        nn = np.geomspace(2, nmax / 4, 30)
+        for r, z, ls, lw, f, va in ((lo, 1.25, "--", 1.1, .12, "top"), (hi, .63, ":", 1.4, 3, "bottom")):
+            n, S = np.array(r["n"]), np.array(r["S"])
+            take = n <= nmax / 4
+            amp = f * np.exp(np.mean(np.log(S[take]) + (1 + 2 * z) * np.log(n[take])))
+            ax.plot(nn, amp * nn**-(1 + 2 * z), ls, c="black", lw=lw)
+            mid = np.sqrt(nn[0] * nn[-1])
+            ax.text(mid, amp * mid**-(1 + 2 * z) * (.5 if va == "top" else 2), fr"$\zeta={z:g}$", ha="left",
+                    va=va, fontsize=9)
+        ticks = [2, 4, 8, 16, 32] + ([64, 128] if nmax > 64 else [])
+        ax.set_xticks(ticks, labels=[str(t) for t in ticks])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set(xlabel=r"Fourier mode $n$", ylabel=r"$S_h(n)$", title=fr"({tag}) $L_x={L}$")
+    handles = [Line2D([], [], ls="none", marker=DELTA_MARKERS[D], color=color[D], mfc="none" if D == "0.02" else color[D],
+                      label=fr"$\Delta={float(D):g}$") for D in deltas]
+    axes[0].legend(handles=handles, frameon=False, fontsize=7, loc="lower left", title="Edge walls",
+                   title_fontsize=8, alignment="left", ncol=2)
+    ax = axes[2]
+    for D, r in series["4096"].items():
+        loc = r["local"]
+        x = 4096 / np.array(loc["n"])
+        z, ci = np.array(loc["zeta"]), np.array(loc["ci95"])
+        ax.errorbar(x, z, yerr=np.abs(np.stack((z - ci[:, 0], ci[:, 1] - z))), ls="-", lw=.6,
+                    marker=DELTA_MARKERS[D], ms=3.5, color=color[D], mew=.8, elinewidth=.6, capsize=0)
+    ax.axhline(1.25, ls="--", c="black", lw=1.1)
+    ax.axhline(.63, ls=":", c="black", lw=1.4)
+    ax.text(2400, 1.25 * 1.03, r"$\zeta=1.25$", fontsize=9, ha="right", va="bottom")
+    ax.text(2400, .63 * .96, r"$\zeta=0.63$", fontsize=9, ha="right", va="top")
+    ax.set(xscale="log", xlim=(12, 2500), ylim=(0, 2.6), xlabel=r"scale $L_x/n$", ylabel=r"local $\zeta$",
+           title=r"(c) Local exponent, $L_x=4096$")
+    ax.set_xticks([16, 64, 256, 1024], labels=["16", "64", "256", "1024"])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    for ext in ("pdf", "png"):
+        fig.savefig(OUT / f"fig9_spectra_edge_delta.{ext}", dpi=200)
+    plt.close(fig)
+
+
 def main():
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "font.family": "DejaVu Sans", "pdf.fonttype": 42})
@@ -235,6 +307,7 @@ def main():
     stats = json.loads((OUT / "overhang_statistics.json").read_text())
     spectra_figure(stats)
     local_figure(stats)
+    edge_delta_figure(stats)
     arcs = json.loads((OUT / "arc_width_statistics.json").read_text())
     arcs.pop("definition")
     for label, title, run, a, name in (("Isotropic", "Isotropic walls", "flat_D0.04_b0_A2", 0.0, "fig4_arc_isotropic"),
