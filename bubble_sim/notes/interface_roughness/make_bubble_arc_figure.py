@@ -177,7 +177,7 @@ def isotropic_figure(result, flat, example, method):
         ax.loglog(r["X"], r["w"], ls="none", marker=marker, color=color, ms=5)
     ax.loglog(flat["X"], flat["w"], color=".45", lw=1.1)
     xx = np.geomspace(60, 3000, 100)
-    anchor = np.exp(np.interp(np.log(200), np.log(result[8192]["X"]), np.log(result[8192]["w"])))
+    anchor = np.exp(np.interp(np.log(200), np.log(result[mb.SIZES[-1]]["X"]), np.log(result[mb.SIZES[-1]]["w"])))
     ax.plot(xx, 1.6*anchor*(xx/200)**1.25, "--", c="black", lw=1.3)
     ax.text(700, 1.6*anchor*(700/200)**1.25*1.25, r"$\zeta=1.25$", ha="right", fontsize=10)
     ax.plot(xx, .6*anchor*(xx/200)**.63, ":", c="black", lw=1.6)
@@ -194,7 +194,7 @@ def isotropic_figure(result, flat, example, method):
         ax.errorbar(r["X"], r["zeta"], yerr=np.abs(r["ci95"] - r["zeta"]), ls="none", marker=marker,
                     color=color, ms=5, capsize=2, lw=.8)
     ax.plot(flat["X"], flat["zeta"], color=".45", lw=1.1)
-    r = result[8192]
+    r = result[mb.SIZES[-1]]
     ax.plot(r["X"], r["zeta_ell"], ls="none", marker=MARKERS[3], color=COLORS[3], mfc="none", ms=5)
     ax.axhline(1.25, ls="--", c="black", lw=1.3)
     ax.axhline(.63, ls=":", c="black", lw=1.6)
@@ -202,7 +202,7 @@ def isotropic_figure(result, flat, example, method):
     ax.text(LABEL_X[method], .63*1.04, r"$\zeta=0.63$", fontsize=10)
     ax.legend(handles=[Line2D([], [], c=".25", marker="o", ls="none", label=r"$d\ln w/d\ln X$"),
                        Line2D([], [], c=COLORS[3], marker=MARKERS[3], mfc="none", ls="none",
-                              label=r"$d\ln w/d\ln\ell$, $L=8192$")],
+                              label=fr"$d\ln w/d\ln\ell$, $L={mb.SIZES[-1]}$")],
               frameon=False, fontsize=8, loc="upper right")
     ax.set(xscale="log", xlabel=r"$X$", ylabel=r"$d\ln w/d\ln X$", ylim=(.4, 2.6),
            title="(c) Local exponent")
@@ -233,8 +233,8 @@ def anisotropic_figure(result, flat, example, method):
             ax.loglog(r["X"], r["w"], ls="none", marker=marker, color=color, ms=5, **style[name])
         ax.loglog(flat[name]["X"], flat[name]["w"], ls=flat_style[name], color=".45", lw=1.1)
     xx = np.geomspace(60, 3000, 100)
-    anchor = np.exp(np.interp(np.log(200), np.log(result["edge"][8192]["X"]),
-                              np.log(result["edge"][8192]["w"])))
+    anchor = np.exp(np.interp(np.log(200), np.log(result["edge"][mb.SIZES[-1]]["X"]),
+                              np.log(result["edge"][mb.SIZES[-1]]["w"])))
     ax.plot(xx, 1.6*anchor*(xx/200)**1.25, "--", c="black", lw=1.3)
     ax.text(3000, 1.6*anchor*(3000/200)**1.25*1.15, r"$\zeta=1.25$", ha="right", va="bottom", fontsize=10)
     ax.plot(xx, .5*anchor*(xx/200)**.63, ":", c="black", lw=1.6)

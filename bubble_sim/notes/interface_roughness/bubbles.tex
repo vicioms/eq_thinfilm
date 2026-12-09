@@ -270,3 +270,86 @@ $370\lesssim X\lesssim580$.
  each arc as the reference. $X$ is the length of the cubic.}
  \label{fig:bubble-aniso-arc-cubic}
 \end{figure}
+
+\subsection{Stronger disorder}
+\label{sec:bubble-strong}
+
+Flat edge interfaces at $\Delta=0.08$ approach qKPZ at smaller scales
+than at $\Delta=0.04$. To test whether this extends the qKPZ range of
+edge-like arcs, we repeat the bubble runs at $\Delta=0.08$ with $a=0$ and
+$a=1$ ($\beta=0$), $R_0=L/6$, and $L=512$, $1024$, $2048$ and $4096$ with
+$256$, $128$, $64$ and $32$ realizations. The ramp step is scaled with
+the threshold, $dh=0.001(\Delta/0.04)^{4/3}$. Flat edge
+($\beta=90^\circ$) and screw ($\beta=0^\circ$) interfaces with $a=1$ at the
+same $\Delta$ serve as references.
+
+The contours are strongly folded (Fig.~\ref{fig:bubble-strong-profiles}).
+For $a=1$, $\mathbb E[P]\propto L^{1.31}$ ($1.28$ to $1.34$), and
+$\mathbb E[P]/L$ grows from $3.20$ at $L=1024$ to $4.93$ at $L=4096$
+(Fig.~\ref{fig:bubble-strong-scaling}a), compared with $L^{1.20}$ and
+$2.04$ to $3.11$ for $L=1024$ to $8192$ at $\Delta=0.04$. The fraction of
+rays that cross the contour more than once grows from $0.13$ to $0.29$
+between $L=1024$ and $4096$, against $0.006$ to $0.067$ for $L=1024$ to
+$8192$ at $\Delta=0.04$. The isotropic control ($a=0$) gives
+$\mathbb E[P]\propto L^{1.28}$ and a multivalued fraction of $0.14$ to
+$0.33$. The median configuration with $a=1$ extends over
+$0.78$--$0.82$ of the box height for $L\geq2048$, compared with
+$0.86$--$0.89$ at $\Delta=0.04$.
+At $q\leq0.03$ the arc-length spectra give $\zeta_s=1.08$, $1.07$ and
+$0.99$ at $L=1024$, $2048$ and $4096$, against $\zeta_s\simeq1.33$ at
+$\Delta=0.04$. The area-preserving profile is dominated by the folds.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig17_bubble_strong_profiles.pdf}
+ \caption{As Fig.~\ref{fig:bubble-aniso-profiles}, at $\Delta=0.08$
+ ($a=1$, $\beta=0$, $L=1024$, seed $0$).}
+ \label{fig:bubble-strong-profiles}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig18_bubble_strong_scaling.pdf}
+ \caption{As Fig.~\ref{fig:bubble-aniso-scaling}, at $\Delta=0.08$,
+ with $L=512$ to $4096$ in (a) and $L=2048$ and $4096$ in (b,c).}
+ \label{fig:bubble-strong-scaling}
+\end{figure}
+
+Edge-like arcs do not approach qKPZ
+(Figs.~\ref{fig:bubble-strong-arc-line} and~\ref{fig:bubble-strong-arc-cubic}).
+With the line, the local exponent at $L=4096$ is $0.97$--$1.04$ for
+$150\lesssim X\lesssim850$. Flat edge interfaces at the same $\Delta$
+give $0.80$ at $X\simeq340$ for $L_x=2048$, and $0.82$--$0.85$ for
+$260\lesssim X\lesssim740$ for $L_x=4096$. The $95\%$ intervals do not
+overlap for $X\lesssim350$, and touch or overlap slightly at larger $X$. The edge-like arcs are also more
+folded than at $\Delta=0.04$: $X/\ell=0.62$ at $\ell=645$, against
+$0.87$. With the cubic, the local exponent of edge-like arcs is
+$1.07$--$1.10$ for $260\lesssim X\lesssim570$ and $0.93$--$0.95$ at
+$X\simeq840$--$1020$. Flat edge interfaces at $L_x=4096$ give
+$1.03$ at $X\simeq390$ and $0.85$ at $X\simeq870$.
+Screw-like arcs have a larger width. With the line, their local exponent
+decreases from about $1.2$ at $X\simeq100$ to $0.8$ at $X\simeq600$, with
+wide intervals. With the cubic, it lies between $1.1$ and $1.4$. Flat
+screw interfaces give $1.17$--$1.23$ for $200\lesssim X\lesssim700$,
+rising to $1.36$ at $X\simeq910$ (line), and $1.09$--$1.17$ for
+$200\lesssim X\lesssim990$ (cubic).
+Stronger disorder therefore does not extend the qKPZ range of bubbles.
+The contour folds, and the edge-like arcs have a local exponent close to
+one at all scales measured.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig19_bubble_strong_arc_width_line.pdf}
+ \caption{As Fig.~\ref{fig:bubble-aniso-arc-line}, at $\Delta=0.08$. The
+ grey lines give flat edge and screw interfaces at $\Delta=0.08$ and
+ $L_x=2048$. In (c), $L=2048$ and $4096$.}
+ \label{fig:bubble-strong-arc-line}
+\end{figure}
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig20_bubble_strong_arc_width_cubic.pdf}
+ \caption{As Fig.~\ref{fig:bubble-strong-arc-line}, with a cubic fitted to
+ each arc as the reference.}
+ \label{fig:bubble-strong-arc-cubic}
+\end{figure}

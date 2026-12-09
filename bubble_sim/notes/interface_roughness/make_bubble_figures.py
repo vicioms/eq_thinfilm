@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 DATA = ROOT / "runs/fss_D0.04/contours.npz"
 SIZES = (1024, 2048, 4096, 8192)
+GUIDE_RANGE, GUIDE_LABEL_L = (880, 10000), 5600   # perimeter panel: extent of the L and L^1.25 guides, label position
 RNG = np.random.default_rng(20261123)
 
 
@@ -161,13 +162,13 @@ def scaling_figure(report, groups, name):
     ci = np.array([report[L]["meanP_ci95"] for L in SIZES])
     ax.errorbar(Ls, Pmean, yerr=np.maximum(0, np.stack((Pmean-ci[:, 0], ci[:, 1]-Pmean))),
                 fmt="o", c="#275c83", ms=7, capsize=3)
-    xx = np.geomspace(880, 10000, 100)
+    xx = np.geomspace(*GUIDE_RANGE, 100)
     coefficient = .8*min(Pmean/Ls)
     ax.plot(xx, coefficient*xx, "--", c="black", lw=1.1)
-    ax.text(5600, coefficient*5600*.82, r"$L$", ha="center", va="top")
+    ax.text(GUIDE_LABEL_L, coefficient*GUIDE_LABEL_L*.82, r"$L$", ha="center", va="top")
     coefficient = 1.2*max(Pmean/Ls**1.25)
     ax.plot(xx, coefficient*xx**1.25, ":", c="black", lw=1.6)
-    ax.text(5600, coefficient*5600**1.25*1.15, r"$L^{1.25}$", ha="center")
+    ax.text(GUIDE_LABEL_L, coefficient*GUIDE_LABEL_L**1.25*1.15, r"$L^{1.25}$", ha="center")
     ax.set(xscale="log", yscale="log", xlabel=r"$L$", ylabel=r"$\langle P\rangle$", title="(a) Mean perimeter")
     ax.set_xticks(Ls, labels=[str(L) for L in Ls])
     ax.xaxis.set_minor_formatter(NullFormatter())

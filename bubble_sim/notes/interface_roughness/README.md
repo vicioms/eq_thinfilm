@@ -14,6 +14,7 @@ Read [roughness_note.pdf](roughness_note.pdf). The current results cover flat is
 - `fig9` and `fig10`: anisotropic bubble results.
 - `fig15` and `fig16`: anisotropic 45-degree results.
 - `fig11` to `fig14`: local width of arcs of bubble contours about their mean line (`fig11`, `fig13`) and about a fitted cubic (`fig12`, `fig14`), isotropic and anisotropic.
+- `fig17` to `fig20`: bubbles at Delta = 0.08 (`runs/fss_D0.08`, L = 512-4096): anisotropic profiles and scaling (`fig17`, `fig18`), arc widths about the mean line and the cubic with flat edge and screw walls at Delta = 0.08 (`fig19`, `fig20`); `make_bubble_strong_figures.py`, `bubble_strong_statistics.json` (also the a = 0 control), `bubble_strong_arc_width.json`.
 - `make_figures.py`, `make_edge_figures.py`, `make_screw_figures.py`, `make_diagonal_figures.py`, `make_bubble_figures.py`, `make_bubble_arc_figure.py`: analysis and plotting scripts using saved contours only.
 - `statistics.json`, `edge_statistics.json`, `screw_statistics.json`, `diagonal_statistics.json`, `bubble_statistics.json`, `bubble_arc_width.json`: measured quantities and fitting ranges.
 - `provenance.json`: input snapshot and SHA-256 checksums.
@@ -33,6 +34,7 @@ python3 make_screw_figures.py
 python3 make_diagonal_figures.py
 python3 make_bubble_figures.py
 python3 make_bubble_arc_figure.py
+python3 make_bubble_strong_figures.py
 ```
 
 These commands analyze saved contours and do not run simulations. The figure scripts resolve input paths relative to `bubble_sim`, regardless of the working directory. Statistics are regenerated with the figures. The bundled results use the input snapshot recorded in `provenance.json`; newer input data may give different results.
