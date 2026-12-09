@@ -85,7 +85,9 @@ All quantities are computed from the saved pinned contours.
  $L_x=256$, $512$, $1024$, $2048$ and $4096$, except for edge walls with
  $\Delta=0.04$ ($91$ and $95$ at $L_x=2048$ and $4096$) and with
  $\Delta\geq0.05$ ($64$ at $L_x=512$ and $32$ at larger $L_x$, apart from
- $30$ at $\Delta=0.08$, $L_x=2048$).}
+ $30$ at $\Delta=0.08$, $L_x=2048$), and for screw walls with $\Delta=0.04$
+ ($96$ at $L_x=2048$ and $4096$) and $\Delta=0.08$ ($64$ at $L_x=512$, $32$
+ at $1024$ and $2048$).}
  \label{tab:uo}
  \begin{tabular}{llrrrrr}
   \toprule
@@ -103,7 +105,8 @@ All quantities are computed from the saved pinned contours.
   Edge & $0.12$ & -- & $36.5$ & $54.5$ & $57.0$ & $63.4$\\
   Edge & $0.16$ & -- & $61.8$ & $67.9$ & -- & --\\
   Screw & $0.02$ & $0$ & $0.20$ & $0.28$ & $0.23$ & --\\
-  Screw & $0.04$ & $14.9$ & $11.8$ & $11.7$ & $12.9$ & --\\
+  Screw & $0.04$ & $14.9$ & $11.8$ & $11.7$ & $13.7$ & $17.6$\\
+  Screw & $0.08$ & -- & $34.7$ & $36.6$ & $37.9$ & --\\
   $45^\circ$ & $0.02$ & $0$ & $0$ & $0$ & -- & --\\
   $45^\circ$ & $0.04$ & $46.8$ & $59.5$ & $65.5$ & $68.4$ & --\\
   \bottomrule
@@ -270,7 +273,13 @@ smaller $\Delta$.
 \emph{(3) Screw walls.} At $\Delta=0.02$ overhangs are negligible
 ($u_o/W<0.3\%$), and the local exponent is close to qEW
 ($1.0$--$1.3$ for $6\lesssim n\lesssim30$). At $\Delta=0.04$,
-$u_o/W\simeq12$--$15\%$ with no clear trend in $L_x$. The contours form long
+$u_o/W\simeq12$--$15\%$ up to $L_x=2048$ and $17.6\%$ at $L_x=4096$. The
+multivalued fraction grows from $18\%$ to $28\%$ and $40\%$ at $L_x=1024$,
+$2048$ and $4096$, the overhang arc with $s_{\rm ov}=0.85$ ($0.80$ to $0.90$)
+and $\ell_{\max}/L_x$ from $0.046$ to $0.057$. Unlike edge walls, the
+single-valued arc also grows, from $0.88$ to $0.98$ per column
+($s_{\rm sv}=0.12$, $0.11$ to $0.14$). At $\Delta=0.08$, $u_o/W=35$--$38\%$
+for $L_x=512$--$2048$, with $s_{\rm ov}=0.56$ ($0.46$ to $0.66$). The contours form long
 segments perpendicular to $\hat{\boldsymbol b}$, along the stripes of
 $\eta_a$ (Fig.~\ref{fig:force}d). The local exponent is $1.35$--$1.7$ for
 $L_x/n\gtrsim50$, steeper than qEW, and $1.15$--$1.35$ at smaller scales.
@@ -324,8 +333,8 @@ the overhangs grow. $\ell_{\max}/L_x$ rises from $0.0007$ to $0.0033$ (about
 $2.5\sigma$), the multivalued fraction from $0.08\%$ to $0.37\%$ and the
 overhang arc from $0.005$ to $0.016$ per unit $L_x$. The $90$th percentile of
 $\ell_{\max}$ goes from $4$ to $27$ columns and the largest from $24$ to $275$,
-with $91$ and $95$ walls. This gives $s_{\rm ov}=0.47$ ($0.01$ to $1.14$) and
-$s_P=0.04$ ($0.01$ to $0.08$). At $\Delta=0.05$ the same growth starts one size
+with $91$ and $95$ walls. This gives $s_{\rm ov}=0.47$ ($0.05$ to $1.10$) and
+$s_P=0.04$ ($0.01$ to $0.07$). At $\Delta=0.05$ the same growth starts one size
 earlier: the overhang arc is $0.028$ at $L_x=512$ and $1024$, then $0.063$
 and $0.10$. The large scales follow: at $\Delta=0.04$, $\zeta_\psi$ rises
 from $0.58$ to $0.67$ and $0.76$ at $L_x=1024$, $2048$ and $4096$, and at
