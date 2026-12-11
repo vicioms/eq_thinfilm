@@ -82,28 +82,33 @@ All quantities are computed from the saved pinned contours.
  \centering
  \caption{$u_o/W$ (\%). $W^2$ is the variance of $h(s)$ along $s$, averaged
  over disorder. We use $256$, $128$, $64$, $32$ and $32$ realizations at
- $L_x=256$, $512$, $1024$, $2048$ and $4096$, except for edge walls with
- $\Delta=0.04$ ($91$ and $95$ at $L_x=2048$ and $4096$) and with
- $\Delta\geq0.05$ ($64$ at $L_x=512$ and $32$ at larger $L_x$, apart from
- $30$ at $\Delta=0.08$, $L_x=2048$).}
+ $L_x=256$, $512$, $1024$, $2048$ and $4096$ ($30$ for isotropic walls
+ with $\Delta=0.02$ at $L_x=4096$), except for edge walls with
+ $\Delta=0.04$ ($91$ and $95$ at $L_x=2048$ and $4096$), $\Delta=0.05$ ($96$
+ at $L_x=1024$--$4096$), $\Delta=0.06$ ($88$, $90$ and $95$) and
+ $\Delta\geq0.07$ ($32$, apart from $30$ at $\Delta=0.08$, $L_x=2048$), with
+ $64$ at $L_x=512$ for every $\Delta\geq0.05$, and for screw walls with
+ $\Delta=0.04$ ($96$ at $L_x=2048$ and $4096$) and $\Delta=0.08$ ($64$ at
+ $L_x=512$ and $32$ at larger $L_x$).}
  \label{tab:uo}
  \begin{tabular}{llrrrrr}
   \toprule
   Wall & $\Delta$ & $L_x=256$ & $512$ & $1024$ & $2048$ & $4096$\\
   \midrule
-  Isotropic & $0.02$ & $1.23$ & $6.65$ & $3.06$ & $7.69$ & --\\
+  Isotropic & $0.02$ & $1.23$ & $6.65$ & $3.06$ & $7.69$ & $20.1$\\
   Isotropic & $0.04$ & $13.8$ & $35.3$ & $36.0$ & $39.1$ & --\\
   Edge & $0.02$ & $0$ & $0$ & $0$ & $0$ & --\\
   Edge & $0.04$ & $3.19$ & $4.20$ & $2.05$ & $0.94$ & $4.57$\\
-  Edge & $0.05$ & -- & $15.7$ & $6.31$ & $13.8$ & $10.7$\\
-  Edge & $0.06$ & -- & $19.5$ & $18.3$ & $19.4$ & $25.7$\\
+  Edge & $0.05$ & -- & $15.7$ & $12.2$ & $13.1$ & $17.1$\\
+  Edge & $0.06$ & -- & $19.6$ & $13.1$ & $18.6$ & $27.8$\\
   Edge & $0.07$ & -- & $19.4$ & $31.2$ & $29.0$ & $36.3$\\
   Edge & $0.08$ & -- & $32.6$ & $23.2$ & $37.6$ & $30.2$\\
   Edge & $0.10$ & -- & $42.1$ & $33.3$ & $44.1$ & $43.6$\\
   Edge & $0.12$ & -- & $36.5$ & $54.5$ & $57.0$ & $63.4$\\
   Edge & $0.16$ & -- & $61.8$ & $67.9$ & -- & --\\
-  Screw & $0.02$ & $0$ & $0.20$ & $0.28$ & $0.23$ & --\\
-  Screw & $0.04$ & $14.9$ & $11.8$ & $11.7$ & $12.9$ & --\\
+  Screw & $0.02$ & $0$ & $0.20$ & $0.28$ & $0.23$ & $0.17$\\
+  Screw & $0.04$ & $14.9$ & $11.8$ & $11.7$ & $13.7$ & $17.6$\\
+  Screw & $0.08$ & -- & $34.7$ & $36.6$ & $37.9$ & $35.8$\\
   $45^\circ$ & $0.02$ & $0$ & $0$ & $0$ & -- & --\\
   $45^\circ$ & $0.04$ & $46.8$ & $59.5$ & $65.5$ & $68.4$ & --\\
   \bottomrule
@@ -235,7 +240,9 @@ All quantities are computed from the saved pinned contours.
 \textbf{Discussion.} \emph{(1) Isotropic disorder.} At $\Delta=0.04$, $u_o/W$
 rises from $14\%$ at $L_x=256$ to $39\%$ at $L_x=2048$. This suggests a
 crossover at $\ell_o(\Delta)$, as in the uncorrelated case~\cite{kfr}. At
-$\Delta=0.02$, $u_o/W$ stays below $8\%$. At both $\Delta$ the local exponent
+$\Delta=0.02$, $u_o/W$ stays below $8\%$ up to $L_x=2048$ and reaches $20\%$
+at $L_x=4096$ ($30$ walls), with the multivalued fraction going from $0.9\%$ to
+$3.6\%$, so the overhangs grow at this $\Delta$ as well. At both $\Delta$ the local exponent
 stays between $1.0$ and $1.45$ for $L_x/n\gtrsim40$, close to qEW
 (Fig.~\ref{fig:local}a). At smaller scales it rises, since the contour is
 smooth there.
@@ -249,7 +256,7 @@ near $n\simeq6$.
 The qKPZ range therefore grows as $\Delta$ increases.
 Fig.~\ref{fig:spectra-delta} shows the spectra for every edge $\Delta$. At
 $L_x=4096$ the smooth small-scale regime (local exponent above $1.25$) ends at
-$L_x/n\simeq45$ for $\Delta=0.04$ and $0.05$, $32$ at $0.06$, $16$ at $0.08$
+$L_x/n\simeq45$ for $\Delta=0.04$, $38$ at $0.05$, $27$ at $0.06$ and $0.07$, $16$ at $0.08$
 and below $12$ for $\Delta\geq0.10$. At scales $L_x/n\geq64$ the local
 exponent fluctuates between $0.4$ and $1.1$. Its average over these windows is
 $0.91$ at $\Delta=0.04$ and $0.70$--$0.84$ for $0.05\leq\Delta\leq0.12$, with
@@ -270,7 +277,15 @@ smaller $\Delta$.
 \emph{(3) Screw walls.} At $\Delta=0.02$ overhangs are negligible
 ($u_o/W<0.3\%$), and the local exponent is close to qEW
 ($1.0$--$1.3$ for $6\lesssim n\lesssim30$). At $\Delta=0.04$,
-$u_o/W\simeq12$--$15\%$ with no clear trend in $L_x$. The contours form long
+$u_o/W\simeq12$--$15\%$ up to $L_x=2048$ and $17.6\%$ at $L_x=4096$. The
+multivalued fraction grows from $18\%$ to $28\%$ and $40\%$ at $L_x=1024$,
+$2048$ and $4096$, the overhang arc with $s_{\rm ov}=0.85$ ($0.80$ to $0.90$)
+and $\ell_{\max}/L_x$ from $0.046$ to $0.057$. Unlike edge walls, the
+single-valued arc also grows, from $0.88$ to $0.98$ per column
+($s_{\rm sv}=0.12$, $0.11$ to $0.14$). At $\Delta=0.08$, $u_o/W=35$--$38\%$
+for $L_x=512$--$4096$, with $s_{\rm ov}=0.50$ ($0.43$ to $0.56$). At
+$\Delta=0.02$ the overhang arc is small but grows, from $0.005$ to $0.014$ and
+$0.038$ per unit $L_x$ at $L_x=1024$, $2048$ and $4096$. The contours form long
 segments perpendicular to $\hat{\boldsymbol b}$, along the stripes of
 $\eta_a$ (Fig.~\ref{fig:force}d). The local exponent is $1.35$--$1.7$ for
 $L_x/n\gtrsim50$, steeper than qEW, and $1.15$--$1.35$ at smaller scales.
@@ -305,16 +320,16 @@ $1.07$--$1.08$ at the largest $X$.
 
 \emph{(6) Critical disorder for edge walls.} For $\Delta\geq0.05$ the curves
 of Fig.~\ref{fig:deltac} separate, with the larger $L_x$ on top. Between
-$L_x=1024$ and $4096$, $P/L_x$ grows from $1.15$ to $1.21$ at $\Delta=0.05$,
-from $1.22$ to $1.42$ at $0.06$ and from $2.35$ to $5.12$ at $0.12$;
-$\ell_{\max}/L_x$ grows from $0.006$ to $0.017$, from $0.019$ to $0.061$ and
+$L_x=1024$ and $4096$, $P/L_x$ grows from $1.16$ to $1.22$ at $\Delta=0.05$,
+from $1.21$ to $1.43$ at $0.06$ and from $2.35$ to $5.12$ at $0.12$;
+$\ell_{\max}/L_x$ grows from $0.008$ to $0.023$, from $0.016$ to $0.061$ and
 from $0.14$ to $0.34$. The growth of $P$ comes from the overhangs alone. The
-single-valued part stays at $0.12$ ($\Delta=0.04$) to $0.13$ ($\Delta=0.05$) per
+single-valued part stays at $0.12$ ($\Delta=0.04$) to $0.14$ ($\Delta=0.06$) per
 column, and $s_{\rm sv}$ is consistent with zero for every $\Delta\geq0.04$
-($|s_{\rm sv}|\leq0.06$). The overhang part grows with $s_{\rm ov}=0.68$ at
+($|s_{\rm sv}|\leq0.06$). The overhang part grows with $s_{\rm ov}=0.72$ at
 $\Delta=0.05$, $0.61$--$0.85$ at $0.06$--$0.10$ and $0.94$ at $0.12$, and
-$s_\ell=0.29$--$0.64$, all with intervals excluding zero. For comparison,
-$s_P=0.17$ at $\Delta=0.05$ and $0.89$ at $0.12$. $s_P$ alone is not a clean test:
+$s_\ell=0.29$--$0.69$, all with intervals excluding zero. For comparison,
+$s_P=0.19$ at $\Delta=0.05$ and $0.89$ at $0.12$. $s_P$ alone is not a clean test:
 at $\Delta=0.02$, with no overhangs at all, $s_P=0.06$ ($0.01$ to $0.12$) from
 the slopes.
 
@@ -324,18 +339,22 @@ the overhangs grow. $\ell_{\max}/L_x$ rises from $0.0007$ to $0.0033$ (about
 $2.5\sigma$), the multivalued fraction from $0.08\%$ to $0.37\%$ and the
 overhang arc from $0.005$ to $0.016$ per unit $L_x$. The $90$th percentile of
 $\ell_{\max}$ goes from $4$ to $27$ columns and the largest from $24$ to $275$,
-with $91$ and $95$ walls. This gives $s_{\rm ov}=0.47$ ($0.01$ to $1.14$) and
-$s_P=0.04$ ($0.01$ to $0.08$). At $\Delta=0.05$ the same growth starts one size
-earlier: the overhang arc is $0.028$ at $L_x=512$ and $1024$, then $0.063$
-and $0.10$. The large scales follow: at $\Delta=0.04$, $\zeta_\psi$ rises
+with $91$ and $95$ walls. This gives $s_{\rm ov}=0.47$ ($0.04$ to $1.10$) and
+$s_P=0.04$ ($0.01$ to $0.07$). At $\Delta=0.05$ the same growth starts one size
+earlier: with $96$ walls per size the overhang arc is $0.028$ and $0.036$ at
+$L_x=512$ and $1024$ (overlapping intervals), then $0.068$ and $0.12$. At
+$\Delta=0.06$ ($88$--$95$ walls) it is $0.09$ at both $L_x=512$ and $1024$, then
+$0.21$ and $0.40$. The large scales follow: at $\Delta=0.04$, $\zeta_\psi$ rises
 from $0.58$ to $0.67$ and $0.76$ at $L_x=1024$, $2048$ and $4096$, and at
-$L_x=4096$ it is $0.90$ at $\Delta=0.05$ and $1.01$--$1.07$ for
+$L_x=4096$ it is $0.95$ at $\Delta=0.05$ and $1.01$--$1.07$ for
 $\Delta\geq0.06$. The threshold at $\Delta=0.04$ still scales as qKPZ, with
 $1/\nu=0.55\pm0.07$.
 
 The size at which overhangs start to grow therefore increases as $\Delta$
-decreases: $L_x\simeq1000$--$2000$ at $\Delta=0.05$ and $2000$--$4000$ at
-$0.04$. A sharp $\Delta_c$ would need this onset to stop at a finite $\Delta$
+decreases: $L_x\simeq1000$--$2000$ at $\Delta=0.05$ and $0.06$ and
+$2000$--$4000$ at $0.04$. With the larger samples the onset is no earlier at
+$0.06$ than at $0.05$, so between these two $\Delta$ it is not resolved by
+factors of two in $L_x$. A sharp $\Delta_c$ would need this onset to stop at a finite $\Delta$
 as $L_x\to\infty$. The data instead show it moving down to $0.04$ when
 $L_x$ doubles to $4096$. This points to a crossover length that diverges as
 $\Delta\to0$, with qKPZ walls only below it, rather than a finite $\Delta_c$.
