@@ -1,0 +1,590 @@
+{
+ "data": {
+  "0.02": {
+   "512": {
+    "walls": 256,
+    "overhangs": 1,
+    "walls_with_overhang": 0.00390625,
+    "rho": 7.62939453125e-06,
+    "rho_ci95": [
+     0.0,
+     2.288818359375e-05
+    ],
+    "multivalued_fraction": 7.62939453125e-06,
+    "mean_size": 1.0,
+    "mean_size_ci95": [
+     0.0,
+     0.0
+    ],
+    "max_size": 1
+   },
+   "1024": {
+    "walls": 256,
+    "overhangs": 0,
+    "walls_with_overhang": 0.0,
+    "rho": 0.0,
+    "rho_ci95": [
+     0.0,
+     0.0
+    ],
+    "multivalued_fraction": 0.0,
+    "mean_size": 0.0,
+    "mean_size_ci95": [
+     0.0,
+     0.0
+    ],
+    "max_size": 0
+   },
+   "2048": {
+    "walls": 32,
+    "overhangs": 0,
+    "walls_with_overhang": 0.0,
+    "rho": 0.0,
+    "rho_ci95": [
+     0.0,
+     0.0
+    ],
+    "multivalued_fraction": 0.0,
+    "mean_size": 0.0,
+    "mean_size_ci95": [
+     0.0,
+     0.0
+    ],
+    "max_size": 0
+   }
+  },
+  "0.025": {
+   "512": {
+    "walls": 256,
+    "overhangs": 3,
+    "walls_with_overhang": 0.01171875,
+    "rho": 2.288818359375e-05,
+    "rho_ci95": [
+     0.0,
+     5.340576171875e-05
+    ],
+    "multivalued_fraction": 2.288818359375e-05,
+    "mean_size": 1.0,
+    "mean_size_ci95": [
+     1.0,
+     1.0
+    ],
+    "max_size": 1
+   },
+   "1024": {
+    "walls": 256,
+    "overhangs": 7,
+    "walls_with_overhang": 0.02734375,
+    "rho": 2.6702880859375e-05,
+    "rho_ci95": [
+     7.62939453125e-06,
+     4.57763671875e-05
+    ],
+    "multivalued_fraction": 3.0517578125e-05,
+    "mean_size": 1.1428571428571428,
+    "mean_size_ci95": [
+     1.0,
+     1.4285714285714286
+    ],
+    "max_size": 2
+   }
+  },
+  "0.03": {
+   "512": {
+    "walls": 256,
+    "overhangs": 4,
+    "walls_with_overhang": 0.015625,
+    "rho": 3.0517578125e-05,
+    "rho_ci95": [
+     7.62939453125e-06,
+     6.103515625e-05
+    ],
+    "multivalued_fraction": 4.57763671875e-05,
+    "mean_size": 1.5,
+    "mean_size_ci95": [
+     1.0,
+     2.5
+    ],
+    "max_size": 3
+   },
+   "1024": {
+    "walls": 256,
+    "overhangs": 11,
+    "walls_with_overhang": 0.04296875,
+    "rho": 4.1961669921875e-05,
+    "rho_ci95": [
+     1.9073486328125e-05,
+     6.4849853515625e-05
+    ],
+    "multivalued_fraction": 0.000102996826171875,
+    "mean_size": 2.4545454545454546,
+    "mean_size_ci95": [
+     1.1818181818181819,
+     4.090909090909091
+    ],
+    "max_size": 9
+   }
+  },
+  "0.035": {
+   "512": {
+    "walls": 256,
+    "overhangs": 10,
+    "walls_with_overhang": 0.0390625,
+    "rho": 7.62939453125e-05,
+    "rho_ci95": [
+     3.0517578125e-05,
+     0.0001220703125
+    ],
+    "multivalued_fraction": 0.0001983642578125,
+    "mean_size": 2.6,
+    "mean_size_ci95": [
+     1.0,
+     5.002500000000009
+    ],
+    "max_size": 13
+   },
+   "1024": {
+    "walls": 256,
+    "overhangs": 38,
+    "walls_with_overhang": 0.14453125,
+    "rho": 0.00014495849609375,
+    "rho_ci95": [
+     0.000102996826171875,
+     0.00019073486328125
+    ],
+    "multivalued_fraction": 0.000408172607421875,
+    "mean_size": 2.8157894736842106,
+    "mean_size_ci95": [
+     1.7894736842105263,
+     4.2105263157894735
+    ],
+    "max_size": 21
+   }
+  },
+  "0.04": {
+   "512": {
+    "walls": 256,
+    "overhangs": 20,
+    "walls_with_overhang": 0.078125,
+    "rho": 0.000152587890625,
+    "rho_ci95": [
+     9.1552734375e-05,
+     0.00022125244140625
+    ],
+    "multivalued_fraction": 0.0006561279296875,
+    "mean_size": 4.3,
+    "mean_size_ci95": [
+     1.65,
+     8.9
+    ],
+    "max_size": 44
+   },
+   "1024": {
+    "walls": 256,
+    "overhangs": 71,
+    "walls_with_overhang": 0.2421875,
+    "rho": 0.000270843505859375,
+    "rho_ci95": [
+     0.000209808349609375,
+     0.000335693359375
+    ],
+    "multivalued_fraction": 0.0009918212890625,
+    "mean_size": 3.6619718309859155,
+    "mean_size_ci95": [
+     2.492957746478873,
+     5.113028169014085
+    ],
+    "max_size": 31
+   },
+   "2048": {
+    "walls": 96,
+    "overhangs": 50,
+    "walls_with_overhang": 0.3958333333333333,
+    "rho": 0.0002543131510416667,
+    "rho_ci95": [
+     0.00018310546875,
+     0.0003306070963541667
+    ],
+    "multivalued_fraction": 0.0007832845052083334,
+    "mean_size": 3.08,
+    "mean_size_ci95": [
+     1.98,
+     4.400500000000002
+    ],
+    "max_size": 24
+   },
+   "4096": {
+    "walls": 96,
+    "overhangs": 125,
+    "walls_with_overhang": 0.7395833333333334,
+    "rho": 0.0003178914388020833,
+    "rho_ci95": [
+     0.0002644856770833333,
+     0.00037384033203125
+    ],
+    "multivalued_fraction": 0.0037104288736979165,
+    "mean_size": 11.672,
+    "mean_size_ci95": [
+     6.128,
+     18.83460000000001
+    ],
+    "max_size": 275
+   }
+  },
+  "0.045": {
+   "512": {
+    "walls": 256,
+    "overhangs": 43,
+    "walls_with_overhang": 0.16015625,
+    "rho": 0.00032806396484375,
+    "rho_ci95": [
+     0.00023651123046875,
+     0.00041961669921875
+    ],
+    "multivalued_fraction": 0.00218963623046875,
+    "mean_size": 6.674418604651163,
+    "mean_size_ci95": [
+     3.511627906976744,
+     10.604651162790697
+    ],
+    "max_size": 57
+   },
+   "1024": {
+    "walls": 256,
+    "overhangs": 138,
+    "walls_with_overhang": 0.41796875,
+    "rho": 0.00052642822265625,
+    "rho_ci95": [
+     0.000438690185546875,
+     0.000614166259765625
+    ],
+    "multivalued_fraction": 0.0040435791015625,
+    "mean_size": 7.681159420289855,
+    "mean_size_ci95": [
+     5.72445652173913,
+     9.9643115942029
+    ],
+    "max_size": 94
+   }
+  },
+  "0.05": {
+   "512": {
+    "walls": 64,
+    "overhangs": 18,
+    "walls_with_overhang": 0.25,
+    "rho": 0.00054931640625,
+    "rho_ci95": [
+     0.00030517578125,
+     0.00079345703125
+    ],
+    "multivalued_fraction": 0.005828857421875,
+    "mean_size": 10.61111111111111,
+    "mean_size_ci95": [
+     3.4444444444444446,
+     20.890277777777783
+    ],
+    "max_size": 85
+   },
+   "1024": {
+    "walls": 96,
+    "overhangs": 67,
+    "walls_with_overhang": 0.53125,
+    "rho": 0.0006815592447916666,
+    "rho_ci95": [
+     0.0005289713541666666,
+     0.0008341471354166666
+    ],
+    "multivalued_fraction": 0.008310953776041666,
+    "mean_size": 12.194029850746269,
+    "mean_size_ci95": [
+     6.7164179104477615,
+     19.35858208955224
+    ],
+    "max_size": 175
+   },
+   "2048": {
+    "walls": 96,
+    "overhangs": 190,
+    "walls_with_overhang": 0.8020833333333334,
+    "rho": 0.0009663899739583334,
+    "rho_ci95": [
+     0.000823974609375,
+     0.0011138916015625
+    ],
+    "multivalued_fraction": 0.016031901041666668,
+    "mean_size": 16.589473684210525,
+    "mean_size_ci95": [
+     10.494736842105263,
+     24.05842105263158
+    ],
+    "max_size": 416
+   },
+   "4096": {
+    "walls": 96,
+    "overhangs": 394,
+    "walls_with_overhang": 0.9791666666666666,
+    "rho": 0.0010019938151041667,
+    "rho_ci95": [
+     0.000905291239420573,
+     0.0011037190755208333
+    ],
+    "multivalued_fraction": 0.03021240234375,
+    "mean_size": 30.15228426395939,
+    "mean_size_ci95": [
+     22.477093908629442,
+     38.95209390862944
+    ],
+    "max_size": 1088
+   }
+  },
+  "0.06": {
+   "512": {
+    "walls": 64,
+    "overhangs": 43,
+    "walls_with_overhang": 0.46875,
+    "rho": 0.001312255859375,
+    "rho_ci95": [
+     0.00091552734375,
+     0.001739501953125
+    ],
+    "multivalued_fraction": 0.019622802734375,
+    "mean_size": 14.953488372093023,
+    "mean_size_ci95": [
+     9.325581395348838,
+     21.53604651162791
+    ],
+    "max_size": 97
+   },
+   "1024": {
+    "walls": 96,
+    "overhangs": 158,
+    "walls_with_overhang": 0.7604166666666666,
+    "rho": 0.0016072591145833333,
+    "rho_ci95": [
+     0.0013427734375,
+     0.0018819173177083333
+    ],
+    "multivalued_fraction": 0.02093505859375,
+    "mean_size": 13.025316455696203,
+    "mean_size_ci95": [
+     9.803639240506328,
+     16.9873417721519
+    ],
+    "max_size": 196
+   },
+   "2048": {
+    "walls": 96,
+    "overhangs": 394,
+    "walls_with_overhang": 0.9791666666666666,
+    "rho": 0.0020039876302083335,
+    "rho_ci95": [
+     0.0018107096354166667,
+     0.0022125244140625
+    ],
+    "multivalued_fraction": 0.056615193684895836,
+    "mean_size": 28.251269035532996,
+    "mean_size_ci95": [
+     22.779187817258883,
+     34.58217005076143
+    ],
+    "max_size": 608
+   },
+   "4096": {
+    "walls": 96,
+    "overhangs": 882,
+    "walls_with_overhang": 1.0,
+    "rho": 0.0022430419921875,
+    "rho_ci95": [
+     0.0021082560221354165,
+     0.00238037109375
+    ],
+    "multivalued_fraction": 0.09942881266276042,
+    "mean_size": 44.32766439909297,
+    "mean_size_ci95": [
+     36.78784013605442,
+     52.81641156462585
+    ],
+    "max_size": 1414
+   }
+  },
+  "0.07": {
+   "512": {
+    "walls": 64,
+    "overhangs": 79,
+    "walls_with_overhang": 0.734375,
+    "rho": 0.002410888671875,
+    "rho_ci95": [
+     0.001922607421875,
+     0.0029296875
+    ],
+    "multivalued_fraction": 0.029144287109375,
+    "mean_size": 12.08860759493671,
+    "mean_size_ci95": [
+     8.518987341772151,
+     15.899050632911393
+    ],
+    "max_size": 82
+   },
+   "1024": {
+    "walls": 32,
+    "overhangs": 93,
+    "walls_with_overhang": 0.96875,
+    "rho": 0.002838134765625,
+    "rho_ci95": [
+     0.0023193359375,
+     0.00335693359375
+    ],
+    "multivalued_fraction": 0.0672607421875,
+    "mean_size": 23.698924731182796,
+    "mean_size_ci95": [
+     14.257795698924731,
+     34.82930107526882
+    ],
+    "max_size": 296
+   },
+   "2048": {
+    "walls": 32,
+    "overhangs": 222,
+    "walls_with_overhang": 1.0,
+    "rho": 0.003387451171875,
+    "rho_ci95": [
+     0.0029449462890625,
+     0.0037994384765625
+    ],
+    "multivalued_fraction": 0.1207427978515625,
+    "mean_size": 35.64414414414414,
+    "mean_size_ci95": [
+     26.29650900900901,
+     47.288400900900896
+    ],
+    "max_size": 829
+   },
+   "4096": {
+    "walls": 32,
+    "overhangs": 444,
+    "walls_with_overhang": 1.0,
+    "rho": 0.003387451171875,
+    "rho_ci95": [
+     0.003143310546875,
+     0.0036468505859375
+    ],
+    "multivalued_fraction": 0.17321014404296875,
+    "mean_size": 51.13288288288288,
+    "mean_size_ci95": [
+     40.161993243243245,
+     63.64453828828829
+    ],
+    "max_size": 1624
+   }
+  },
+  "0.08": {
+   "512": {
+    "walls": 64,
+    "overhangs": 140,
+    "walls_with_overhang": 0.90625,
+    "rho": 0.0042724609375,
+    "rho_ci95": [
+     0.003692626953125,
+     0.004853057861328128
+    ],
+    "multivalued_fraction": 0.07763671875,
+    "mean_size": 18.17142857142857,
+    "mean_size_ci95": [
+     13.757142857142858,
+     22.8575
+    ],
+    "max_size": 145
+   },
+   "1024": {
+    "walls": 32,
+    "overhangs": 155,
+    "walls_with_overhang": 1.0,
+    "rho": 0.004730224609375,
+    "rho_ci95": [
+     0.0040283203125,
+     0.005462646484375
+    ],
+    "multivalued_fraction": 0.09765625,
+    "mean_size": 20.64516129032258,
+    "mean_size_ci95": [
+     16.328870967741935,
+     25.335806451612903
+    ],
+    "max_size": 169
+   },
+   "2048": {
+    "walls": 32,
+    "overhangs": 319,
+    "walls_with_overhang": 1.0,
+    "rho": 0.0048675537109375,
+    "rho_ci95": [
+     0.0044708251953125,
+     0.0052490234375
+    ],
+    "multivalued_fraction": 0.170806884765625,
+    "mean_size": 35.09090909090909,
+    "mean_size_ci95": [
+     27.18432601880878,
+     45.837695924764894
+    ],
+    "max_size": 1285
+   },
+   "4096": {
+    "walls": 32,
+    "overhangs": 548,
+    "walls_with_overhang": 1.0,
+    "rho": 0.004180908203125,
+    "rho_ci95": [
+     0.00389862060546875,
+     0.004486083984375
+    ],
+    "multivalued_fraction": 0.2386322021484375,
+    "mean_size": 57.07664233576642,
+    "mean_size_ci95": [
+     47.3466697080292,
+     67.46263686131387
+    ],
+    "max_size": 1149
+   }
+  }
+ },
+ "fit": {
+  "deltas": [
+   "0.025",
+   "0.03",
+   "0.035",
+   "0.04",
+   "0.045",
+   "0.05",
+   "0.06",
+   "0.07",
+   "0.08"
+  ],
+  "delta_002": {
+   "columns": 393216,
+   "overhangs": 1
+  },
+  "inverse": {
+   "slope": -0.1953118129920749,
+   "intercept": -3.181711450744894,
+   "rms": 0.24005559508466678,
+   "rho_002": 2.382638429819304e-06,
+   "expected_count_002": 0.9368915528198274
+  },
+  "inverse_square": {
+   "slope": -0.003623321729528159,
+   "intercept": -5.506483072400209,
+   "rms": 0.48051027694746395,
+   "rho_002": 4.7270827370581766e-07,
+   "expected_count_002": 0.1858764565535068
+  },
+  "power": {
+   "slope": 4.59738225208938,
+   "intercept": 6.437482947555124,
+   "rms": 0.18657556830118444,
+   "rho_002": 9.65936943871634e-06,
+   "expected_count_002": 3.7982186132142846
+  }
+ },
+ "definition": "Number and size of overhangs of edge walls (b90, a = 1) versus Delta and Lx, from the saved contours (walls.npz).\n\nAn overhang is a maximal run of adjacent multivalued columns x = j + 1/2 (periodic in x); its size is the number of\ncolumns in the run. Per wall: rho = (number of overhangs) / Lx, the multivalued fraction and the overhang sizes;\nbootstrap 95% intervals over walls.\n  fig10_overhang_density: (a) rho versus Delta for every Lx, with the fit ln rho = b - c / Delta at Lx = 1024;\n                          (b) rho versus Lx and (c) mean overhang size versus Lx, for every Delta\n-> overhang_density.json"
+}

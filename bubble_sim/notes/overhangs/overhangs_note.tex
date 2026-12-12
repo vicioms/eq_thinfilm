@@ -263,7 +263,9 @@ $0.91$ at $\Delta=0.04$ and $0.70$--$0.84$ for $0.05\leq\Delta\leq0.12$, with
 no trend in $\Delta$. The height $h(s)$ along the arc therefore keeps a
 qKPZ-like large-scale slope at every $\Delta$, while the overhangs show up in
 $P$ and in $\zeta_\psi$ (item (6)). Overhangs follow a
-different trend. At $\Delta=0.02$ no column crosses the wall more than once,
+different trend. At $\Delta=0.02$ no column crosses the wall more than once
+up to $L_x=2048$ in the walls of Table~\ref{tab:uo} (one in $3.9\times10^5$
+columns in the larger sample of item (7)),
 and at $\Delta=0.04$ $u_o/W$ stays below $5\%$ up to $L_x=4096$. At
 $\Delta=0.08$ and $0.16$, folds are comparable to $W$, and $S_h(n)$ still
 shows a qKPZ-like slope. At $\Delta=0.08$ the overhangs do not stay finite:
@@ -358,11 +360,55 @@ factors of two in $L_x$. A sharp $\Delta_c$ would need this onset to stop at a f
 as $L_x\to\infty$. The data instead show it moving down to $0.04$ when
 $L_x$ doubles to $4096$. This points to a crossover length that diverges as
 $\Delta\to0$, with qKPZ walls only below it, rather than a finite $\Delta_c$.
-At $\Delta=0.02$ no column is multivalued up to $L_x=2048$, so we cannot
-locate the crossover there. A finite-size collapse in
+At $\Delta=0.02$ overhangs are too rare to locate the crossover (item (7)). A finite-size collapse in
 $(\Delta-\Delta_c)L_x^{1/\nu}$ does not converge, and the free threshold fit
 gives $1/\nu$ between $0.45$ and $1.15$ for $\Delta\geq0.05$, with no trend in
 $\Delta$.
+
+\emph{(7) Overhangs at small $\Delta$.} To test whether overhangs vanish
+below a finite $\Delta$, we ran edge walls at $\Delta=0.025$, $0.03$,
+$0.035$ and $0.045$ and added walls at $0.02$ and $0.04$, with $256$ walls at
+$L_x=512$ and $1024$ for each $\Delta$. We count overhangs, runs of adjacent
+multivalued columns, and give their number per column $\rho$
+(Fig.~\ref{fig:density}). Overhangs are present at every $\Delta$ down to
+$0.025$: $7$ in $256$ walls at $L_x=1024$, $\rho=2.7\times10^{-5}$. From
+$\Delta=0.08$ to $0.025$, $\rho$ at $L_x=1024$ falls smoothly by a factor
+of about $170$, with no sign of vanishing at a finite $\Delta$. Both
+$\ln\rho=-3.18-0.195/\Delta$ and $\rho\propto\Delta^{4.6}$ describe the data
+(rms $0.24$ and $0.19$ in $\ln\rho$), and $\ln\rho\propto-\Delta^{-2}$ fits
+worse (rms $0.48$). At $\Delta=0.02$ we find one overhang in
+$3.9\times10^5$ columns, against $0.9$, $3.8$ and $0.2$ expected from the
+three forms, so this point does not separate them. At $\Delta\leq0.03$ the
+overhangs are $1$--$2.5$ columns wide on average (at most $9$), comparable
+to the correlation length $w=3$ of the disorder: they are folds of the
+contour at the disorder scale, not overhangs of the wall.
+
+At fixed $\Delta$, $\rho$ hardly changes with $L_x$ once $L_x\geq1024$
+(Fig.~\ref{fig:density}b): at $\Delta=0.04$ it is $2.7$, $2.5$ and
+$3.2\times10^{-4}$ at $L_x=1024$, $2048$ and $4096$, and at $0.05$ it is
+$6.8$, $9.7$ and $10.0\times10^{-4}$. What grows is the size
+(Fig.~\ref{fig:density}c). At $\Delta=0.04$ the mean size is $3$--$4$
+columns up to $L_x=2048$ and $12$ at $4096$, the largest $275$; at $0.05$ it
+goes from $12$ to $17$ and $30$. The growth of the overhang arc in item (6)
+therefore comes from overhangs that widen, not from more of them. Within
+our sizes, overhangs exist at every $\Delta\geq0.025$, so a $\Delta_c$ can
+only concern whether they stay at the disorder scale or widen with $L_x$.
+At $\Delta=0.04$ they widen only at $L_x=4096$, and at
+$\Delta\leq0.035$ we have no sizes above $1024$.
+
+\begin{figure}[H]
+ \centering
+ \includegraphics[width=\linewidth]{fig10_overhang_density.pdf}
+ \caption{Overhangs of edge walls. (a) Number of overhangs per column versus
+ $\Delta$ for each $L_x$; the dotted line is $\ln\rho=-3.18-0.195/\Delta$,
+ fitted at $L_x=1024$. (b) $\rho$ and (c) mean overhang size versus $L_x$,
+ from light ($\Delta=0.025$) to dark ($\Delta=0.08$). For $\Delta\leq0.045$
+ we use $256$ walls at $L_x=512$ and $1024$, and for $\Delta=0.04$ also $96$
+ at $L_x=2048$ and $4096$; for $\Delta\geq0.05$ the walls of
+ Table~\ref{tab:uo}.
+ Bootstrap $95\%$ intervals over walls (sizes: over overhangs).}
+ \label{fig:density}
+\end{figure}
 
 \begin{thebibliography}{1}
 \bibitem{kfr} A.~B. Kolton, E.~E. Ferrero, and A.~Rosso, \emph{Depinning free
