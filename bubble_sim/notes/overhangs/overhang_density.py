@@ -2,9 +2,10 @@
 
 An overhang is a maximal run of adjacent multivalued columns x = j + 1/2 (periodic in x); its size is the number of
 columns in the run. Per wall: rho = (number of overhangs) / Lx, the multivalued fraction and the overhang sizes;
-bootstrap 95% intervals over walls.
+the size-weighted mean size s_w = sum s^2 / sum s over all overhangs (the size of the overhang that a multivalued
+column belongs to); bootstrap 95% intervals over walls.
   fig10_overhang_density: (a) rho versus Delta for every Lx, with the fit ln rho = b - c / Delta at Lx = 1024;
-                          (b) rho versus Lx and (c) mean overhang size versus Lx, for every Delta
+                          (b) rho versus Lx and (c) size-weighted mean size s_w versus Lx, for every Delta
 -> overhang_density.json
 """
 import json
@@ -23,8 +24,8 @@ sys.path.insert(0, str(ROOT / "notes/interface_roughness"))
 from make_figures import decode  # noqa: E402
 
 DELTAS = ("0.02", "0.025", "0.03", "0.035", "0.04", "0.045", "0.05", "0.06", "0.07", "0.08")
-SIZES = (512, 1024, 2048, 4096)
-SIZE_MARKERS = ("s", "^", "D", "v")   # as in the roughness note, L = 512 ... 4096
+SIZES = (256, 512, 1024, 2048, 4096)
+SIZE_MARKERS = ("o", "s", "^", "D", "v")   # as in the roughness note, L = 256 ... 4096
 MIN_WALLS = 8
 FIT_L = 1024
 MARKERS = dict(DELTA_MARKERS, **{"0.025": "8", "0.03": "d", "0.035": "P", "0.045": "X"})
@@ -56,6 +57,10 @@ def measure(rng):
             rho = np.array([len(r[1]) for r in rows]) / L
             sizes = np.concatenate([r[1] for r in rows]) if any(r[1] for r in rows) else np.zeros(0)
             boot = rng.integers(len(ids), size=(4000, len(ids)))
+            s1 = np.array([sum(r[1]) for r in rows], float)
+            s2 = np.array([sum(v * v for v in r[1]) for r in rows], float)
+            sw = s2.sum() / s1.sum() if s1.sum() else 0.
+            sw_b = s2[boot].sum(axis=1) / np.maximum(s1[boot].sum(axis=1), 1)
             size_ci = [0., 0.]
             if len(sizes) > 1:
                 sb = sizes[rng.integers(len(sizes), size=(4000, len(sizes)))].mean(axis=1)
@@ -64,10 +69,12 @@ def measure(rng):
                 walls=len(ids), overhangs=int(len(sizes)), walls_with_overhang=float(np.mean(rho > 0)),
                 rho=float(rho.mean()), rho_ci95=np.quantile(rho[boot].mean(axis=1), [.025, .975]).tolist(),
                 multivalued_fraction=float(mf.mean()), mean_size=float(sizes.mean()) if len(sizes) else 0.,
-                mean_size_ci95=size_ci, max_size=int(sizes.max()) if len(sizes) else 0)
+                mean_size_ci95=size_ci, weighted_size=float(sw),
+                weighted_size_ci95=np.quantile(sw_b, [.025, .975]).tolist() if sw else [0., 0.],
+                max_size=int(sizes.max()) if len(sizes) else 0)
             o = out[D][L]
             print(f"Delta={D:5s} Lx={L:4d} walls={len(ids):3d} overhangs={o['overhangs']:4d} rho={o['rho']:.2e} "
-                  f"mean size={o['mean_size']:.1f} max={o['max_size']}", flush=True)
+                  f"mean size={o['mean_size']:.1f} s_w={o['weighted_size']:.1f} max={o['max_size']}", flush=True)
     return out
 
 
@@ -92,7 +99,7 @@ def fits(data):
 def figure(data, fit):
     fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.8), layout="constrained")
     ax = axes[0]
-    for L, c, m in zip(SIZES, SIZE_COLORS[1:], SIZE_MARKERS):
+    for L, c, m in zip(SIZES, SIZE_COLORS, SIZE_MARKERS):
         Ds = [D for D in DELTAS if L in data.get(D, {}) and data[D][L]["overhangs"] > 0]
         x = np.array([float(D) for D in Ds])
         y = np.array([data[D][L]["rho"] for D in Ds])
@@ -111,7 +118,7 @@ def figure(data, fit):
 
     colors = delta_colors([D for D in DELTAS if D != "0.02"])
     for k, (key, label) in enumerate((("rho", r"overhangs per column $\rho$"),
-                                      ("mean_size", "mean overhang size (columns)")), start=1):
+                                      ("weighted_size", r"size-weighted overhang size $s_w$")), start=1):
         ax = axes[k]
         for D in DELTAS:
             if D == "0.02":
@@ -127,7 +134,8 @@ def figure(data, fit):
         ax.set_xlabel(r"$L_x$")
         ax.set_ylabel(label)
         ax.set_title(f"({'abc'[k]})", loc="left")
-    axes[1].legend(frameon=False, fontsize=8, ncol=2, loc="lower right")
+    axes[2].set_ylim(top=axes[2].get_ylim()[1] * 12)   # room for the legend above the data
+    axes[2].legend(frameon=False, fontsize=8, ncol=2, loc="upper left")
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"fig10_overhang_density.{ext}", dpi=200)
 

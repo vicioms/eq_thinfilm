@@ -1,6 +1,28 @@
 {
  "data": {
   "0.02": {
+   "256": {
+    "walls": 256,
+    "overhangs": 0,
+    "walls_with_overhang": 0.0,
+    "rho": 0.0,
+    "rho_ci95": [
+     0.0,
+     0.0
+    ],
+    "multivalued_fraction": 0.0,
+    "mean_size": 0.0,
+    "mean_size_ci95": [
+     0.0,
+     0.0
+    ],
+    "weighted_size": 0.0,
+    "weighted_size_ci95": [
+     0.0,
+     0.0
+    ],
+    "max_size": 0
+   },
    "512": {
     "walls": 256,
     "overhangs": 1,
@@ -15,6 +37,11 @@
     "mean_size_ci95": [
      0.0,
      0.0
+    ],
+    "weighted_size": 1.0,
+    "weighted_size_ci95": [
+     0.0,
+     1.0
     ],
     "max_size": 1
    },
@@ -33,6 +60,11 @@
      0.0,
      0.0
     ],
+    "weighted_size": 0.0,
+    "weighted_size_ci95": [
+     0.0,
+     0.0
+    ],
     "max_size": 0
    },
    "2048": {
@@ -47,6 +79,11 @@
     "multivalued_fraction": 0.0,
     "mean_size": 0.0,
     "mean_size_ci95": [
+     0.0,
+     0.0
+    ],
+    "weighted_size": 0.0,
+    "weighted_size_ci95": [
      0.0,
      0.0
     ],
@@ -69,6 +106,11 @@
      1.0,
      1.0
     ],
+    "weighted_size": 1.0,
+    "weighted_size_ci95": [
+     0.0,
+     1.0
+    ],
     "max_size": 1
    },
    "1024": {
@@ -78,13 +120,18 @@
     "rho": 2.6702880859375e-05,
     "rho_ci95": [
      7.62939453125e-06,
-     4.57763671875e-05
+     4.9591064453125e-05
     ],
     "multivalued_fraction": 3.0517578125e-05,
     "mean_size": 1.1428571428571428,
     "mean_size_ci95": [
      1.0,
      1.4285714285714286
+    ],
+    "weighted_size": 1.25,
+    "weighted_size_ci95": [
+     1.0,
+     1.6666666666666667
     ],
     "max_size": 2
    }
@@ -105,6 +152,11 @@
      1.0,
      2.5
     ],
+    "weighted_size": 2.0,
+    "weighted_size_ci95": [
+     1.0,
+     3.0
+    ],
     "max_size": 3
    },
    "1024": {
@@ -114,15 +166,42 @@
     "rho": 4.1961669921875e-05,
     "rho_ci95": [
      1.9073486328125e-05,
-     6.4849853515625e-05
+     6.866455078125e-05
     ],
     "multivalued_fraction": 0.000102996826171875,
     "mean_size": 2.4545454545454546,
     "mean_size_ci95": [
      1.1818181818181819,
-     4.090909090909091
+     4.0
+    ],
+    "weighted_size": 5.0,
+    "weighted_size_ci95": [
+     1.3333333333333333,
+     7.1112179487179485
     ],
     "max_size": 9
+   },
+   "4096": {
+    "walls": 23,
+    "overhangs": 6,
+    "walls_with_overhang": 0.21739130434782608,
+    "rho": 6.368885869565217e-05,
+    "rho_ci95": [
+     2.122961956521739e-05,
+     0.00011676290760869566
+    ],
+    "multivalued_fraction": 0.0002229110054347826,
+    "mean_size": 3.5,
+    "mean_size_ci95": [
+     1.8333333333333333,
+     5.166666666666667
+    ],
+    "weighted_size": 5.285714285714286,
+    "weighted_size_ci95": [
+     1.0,
+     6.0
+    ],
+    "max_size": 6
    }
   },
   "0.035": {
@@ -139,7 +218,12 @@
     "mean_size": 2.6,
     "mean_size_ci95": [
      1.0,
-     5.002500000000009
+     5.0
+    ],
+    "weighted_size": 7.538461538461538,
+    "weighted_size_ci95": [
+     1.0,
+     11.129774705581159
     ],
     "max_size": 13
    },
@@ -158,10 +242,37 @@
      1.7894736842105263,
      4.2105263157894735
     ],
+    "weighted_size": 7.897196261682243,
+    "weighted_size_ci95": [
+     2.9761759581881533,
+     12.383019639934533
+    ],
     "max_size": 21
    }
   },
   "0.04": {
+   "256": {
+    "walls": 512,
+    "overhangs": 15,
+    "walls_with_overhang": 0.02734375,
+    "rho": 0.00011444091796875,
+    "rho_ci95": [
+     6.103515625e-05,
+     0.00017547607421875
+    ],
+    "multivalued_fraction": 0.0003204345703125,
+    "mean_size": 2.8,
+    "mean_size_ci95": [
+     1.4,
+     5.0
+    ],
+    "weighted_size": 7.857142857142857,
+    "weighted_size_ci95": [
+     1.6666666666666667,
+     11.989044943820227
+    ],
+    "max_size": 16
+   },
    "512": {
     "walls": 256,
     "overhangs": 20,
@@ -175,7 +286,12 @@
     "mean_size": 4.3,
     "mean_size_ci95": [
      1.65,
-     8.9
+     8.95
+    ],
+    "weighted_size": 24.25581395348837,
+    "weighted_size_ci95": [
+     2.0622532894736842,
+     36.49333800841515
     ],
     "max_size": 44
    },
@@ -191,44 +307,59 @@
     "multivalued_fraction": 0.0009918212890625,
     "mean_size": 3.6619718309859155,
     "mean_size_ci95": [
-     2.492957746478873,
-     5.113028169014085
+     2.507042253521127,
+     5.056690140845071
+    ],
+    "weighted_size": 12.069230769230769,
+    "weighted_size_ci95": [
+     6.03518816222141,
+     16.681316605776523
     ],
     "max_size": 31
    },
    "2048": {
-    "walls": 96,
-    "overhangs": 50,
-    "walls_with_overhang": 0.3958333333333333,
-    "rho": 0.0002543131510416667,
+    "walls": 114,
+    "overhangs": 57,
+    "walls_with_overhang": 0.38596491228070173,
+    "rho": 0.000244140625,
     "rho_ci95": [
-     0.00018310546875,
-     0.0003306070963541667
+     0.00018417626096491228,
+     0.0003083881578947368
     ],
-    "multivalued_fraction": 0.0007832845052083334,
-    "mean_size": 3.08,
+    "multivalued_fraction": 0.000732421875,
+    "mean_size": 3.0,
     "mean_size_ci95": [
-     1.98,
-     4.400500000000002
+     2.0350877192982457,
+     4.192982456140351
+    ],
+    "weighted_size": 8.988304093567251,
+    "weighted_size_ci95": [
+     4.3330275229357795,
+     13.29120534327431
     ],
     "max_size": 24
    },
    "4096": {
-    "walls": 96,
-    "overhangs": 125,
-    "walls_with_overhang": 0.7395833333333334,
-    "rho": 0.0003178914388020833,
+    "walls": 171,
+    "overhangs": 236,
+    "walls_with_overhang": 0.7602339181286549,
+    "rho": 0.0003369426169590643,
     "rho_ci95": [
-     0.0002644856770833333,
-     0.00037384033203125
+     0.0002941109283625731,
+     0.00037977430555555556
     ],
-    "multivalued_fraction": 0.0037104288736979165,
-    "mean_size": 11.672,
+    "multivalued_fraction": 0.00467008177997076,
+    "mean_size": 13.860169491525424,
     "mean_size_ci95": [
-     6.128,
-     18.83460000000001
+     8.533686440677966,
+     20.690995762711868
     ],
-    "max_size": 275
+    "weighted_size": 174.64353408743503,
+    "weighted_size_ci95": [
+     77.81519865414216,
+     257.30094650035227
+    ],
+    "max_size": 489
    }
   },
   "0.045": {
@@ -238,14 +369,19 @@
     "walls_with_overhang": 0.16015625,
     "rho": 0.00032806396484375,
     "rho_ci95": [
-     0.00023651123046875,
+     0.00024394989013671882,
      0.00041961669921875
     ],
     "multivalued_fraction": 0.00218963623046875,
     "mean_size": 6.674418604651163,
     "mean_size_ci95": [
      3.511627906976744,
-     10.604651162790697
+     10.627906976744185
+    ],
+    "weighted_size": 28.986062717770036,
+    "weighted_size_ci95": [
+     10.073695851128738,
+     39.233427938529694
     ],
     "max_size": 57
    },
@@ -261,8 +397,13 @@
     "multivalued_fraction": 0.0040435791015625,
     "mean_size": 7.681159420289855,
     "mean_size_ci95": [
-     5.72445652173913,
-     9.9643115942029
+     5.601449275362318,
+     9.942028985507246
+    ],
+    "weighted_size": 29.369811320754717,
+    "weighted_size_ci95": [
+     18.673398877846637,
+     41.80484083095605
     ],
     "max_size": 94
    }
@@ -275,13 +416,18 @@
     "rho": 0.00054931640625,
     "rho_ci95": [
      0.00030517578125,
-     0.00079345703125
+     0.000823974609375
     ],
     "multivalued_fraction": 0.005828857421875,
     "mean_size": 10.61111111111111,
     "mean_size_ci95": [
-     3.4444444444444446,
-     20.890277777777783
+     3.3319444444444453,
+     21.16805555555556
+    ],
+    "weighted_size": 48.52879581151832,
+    "weighted_size_ci95": [
+     6.070077066170609,
+     71.74509803921569
     ],
     "max_size": 85
    },
@@ -291,14 +437,19 @@
     "walls_with_overhang": 0.53125,
     "rho": 0.0006815592447916666,
     "rho_ci95": [
-     0.0005289713541666666,
+     0.0005391438802083334,
      0.0008341471354166666
     ],
     "multivalued_fraction": 0.008310953776041666,
     "mean_size": 12.194029850746269,
     "mean_size_ci95": [
-     6.7164179104477615,
-     19.35858208955224
+     6.597014925373134,
+     19.239552238805974
+    ],
+    "weighted_size": 70.13096695226439,
+    "weighted_size_ci95": [
+     22.427201514017618,
+     105.82737848155035
     ],
     "max_size": 175
    },
@@ -308,14 +459,19 @@
     "walls_with_overhang": 0.8020833333333334,
     "rho": 0.0009663899739583334,
     "rho_ci95": [
-     0.000823974609375,
-     0.0011138916015625
+     0.0008290608723958334,
+     0.0011088053385416667
     ],
     "multivalued_fraction": 0.016031901041666668,
     "mean_size": 16.589473684210525,
     "mean_size_ci95": [
-     10.494736842105263,
-     24.05842105263158
+     10.49421052631579,
+     23.547894736842107
+    ],
+    "weighted_size": 155.7271573604061,
+    "weighted_size_ci95": [
+     60.421135728168736,
+     224.8897083199714
     ],
     "max_size": 416
    },
@@ -325,14 +481,19 @@
     "walls_with_overhang": 0.9791666666666666,
     "rho": 0.0010019938151041667,
     "rho_ci95": [
-     0.000905291239420573,
+     0.0009053548177083334,
      0.0011037190755208333
     ],
     "multivalued_fraction": 0.03021240234375,
     "mean_size": 30.15228426395939,
     "mean_size_ci95": [
-     22.477093908629442,
-     38.95209390862944
+     22.641116751269035,
+     39.32519035532995
+    ],
+    "weighted_size": 270.95774410774413,
+    "weighted_size_ci95": [
+     142.72438656556088,
+     421.4460378587854
     ],
     "max_size": 1088
    }
@@ -350,8 +511,13 @@
     "multivalued_fraction": 0.019622802734375,
     "mean_size": 14.953488372093023,
     "mean_size_ci95": [
-     9.325581395348838,
-     21.53604651162791
+     9.278488372093024,
+     21.465697674418607
+    ],
+    "weighted_size": 42.77604976671851,
+    "weighted_size_ci95": [
+     24.483840055985727,
+     58.74987285192983
     ],
     "max_size": 97
    },
@@ -361,14 +527,19 @@
     "walls_with_overhang": 0.7604166666666666,
     "rho": 0.0016072591145833333,
     "rho_ci95": [
-     0.0013427734375,
+     0.0013529459635416667,
      0.0018819173177083333
     ],
     "multivalued_fraction": 0.02093505859375,
     "mean_size": 13.025316455696203,
     "mean_size_ci95": [
-     9.803639240506328,
-     16.9873417721519
+     9.746677215189873,
+     16.835601265822785
+    ],
+    "weighted_size": 53.42857142857143,
+    "weighted_size_ci95": [
+     28.690628808994287,
+     82.57827378460965
     ],
     "max_size": 196
    },
@@ -378,14 +549,19 @@
     "walls_with_overhang": 0.9791666666666666,
     "rho": 0.0020039876302083335,
     "rho_ci95": [
-     0.0018107096354166667,
-     0.0022125244140625
+     0.0018157958984375,
+     0.0022023518880208335
     ],
     "multivalued_fraction": 0.056615193684895836,
     "mean_size": 28.251269035532996,
     "mean_size_ci95": [
-     22.779187817258883,
-     34.58217005076143
+     22.685215736040607,
+     34.515545685279186
+    ],
+    "weighted_size": 153.91078968646124,
+    "weighted_size_ci95": [
+     95.41200785747861,
+     218.97658036587595
     ],
     "max_size": 608
    },
@@ -401,8 +577,13 @@
     "multivalued_fraction": 0.09942881266276042,
     "mean_size": 44.32766439909297,
     "mean_size_ci95": [
-     36.78784013605442,
-     52.81641156462585
+     36.83545918367347,
+     52.35986394557823
+    ],
+    "weighted_size": 378.68437476021177,
+    "weighted_size_ci95": [
+     279.6787744358724,
+     476.3411860281566
     ],
     "max_size": 1414
    }
@@ -420,8 +601,13 @@
     "multivalued_fraction": 0.029144287109375,
     "mean_size": 12.08860759493671,
     "mean_size_ci95": [
-     8.518987341772151,
-     15.899050632911393
+     8.556962025316455,
+     16.17721518987342
+    ],
+    "weighted_size": 36.59371727748691,
+    "weighted_size_ci95": [
+     22.519797628577148,
+     47.4848047113164
     ],
     "max_size": 82
    },
@@ -437,8 +623,13 @@
     "multivalued_fraction": 0.0672607421875,
     "mean_size": 23.698924731182796,
     "mean_size_ci95": [
-     14.257795698924731,
-     34.82930107526882
+     14.161021505376345,
+     34.806720430107525
+    ],
+    "weighted_size": 131.09981851179674,
+    "weighted_size_ci95": [
+     56.600270811693136,
+     177.95693135195586
     ],
     "max_size": 296
    },
@@ -449,13 +640,18 @@
     "rho": 0.003387451171875,
     "rho_ci95": [
      0.0029449462890625,
-     0.0037994384765625
+     0.0038299560546875
     ],
     "multivalued_fraction": 0.1207427978515625,
     "mean_size": 35.64414414414414,
     "mean_size_ci95": [
-     26.29650900900901,
-     47.288400900900896
+     26.350675675675674,
+     47.76148648648649
+    ],
+    "weighted_size": 215.54315683053204,
+    "weighted_size_ci95": [
+     107.89123734861116,
+     346.0418569801316
     ],
     "max_size": 829
    },
@@ -466,13 +662,18 @@
     "rho": 0.003387451171875,
     "rho_ci95": [
      0.003143310546875,
-     0.0036468505859375
+     0.00363922119140625
     ],
     "multivalued_fraction": 0.17321014404296875,
     "mean_size": 51.13288288288288,
     "mean_size_ci95": [
-     40.161993243243245,
-     63.64453828828829
+     40.263513513513516,
+     64.22404279279279
+    ],
+    "weighted_size": 369.14746949742323,
+    "weighted_size_ci95": [
+     185.17609044595605,
+     563.0015721535381
     ],
     "max_size": 1624
    }
@@ -485,13 +686,18 @@
     "rho": 0.0042724609375,
     "rho_ci95": [
      0.003692626953125,
-     0.004853057861328128
+     0.0048828125
     ],
     "multivalued_fraction": 0.07763671875,
     "mean_size": 18.17142857142857,
     "mean_size_ci95": [
-     13.757142857142858,
-     22.8575
+     13.806964285714285,
+     22.82857142857143
+    ],
+    "weighted_size": 60.605345911949684,
+    "weighted_size_ci95": [
+     40.23716546912423,
+     78.51341916367629
     ],
     "max_size": 145
    },
@@ -507,8 +713,13 @@
     "multivalued_fraction": 0.09765625,
     "mean_size": 20.64516129032258,
     "mean_size_ci95": [
-     16.328870967741935,
-     25.335806451612903
+     16.32241935483871,
+     25.45806451612903
+    ],
+    "weighted_size": 62.295625,
+    "weighted_size_ci95": [
+     45.59393801249258,
+     78.35809198331789
     ],
     "max_size": 169
    },
@@ -524,8 +735,13 @@
     "multivalued_fraction": 0.170806884765625,
     "mean_size": 35.09090909090909,
     "mean_size_ci95": [
-     27.18432601880878,
-     45.837695924764894
+     26.915203761755485,
+     45.97225705329154
+    ],
+    "weighted_size": 249.74396998391995,
+    "weighted_size_ci95": [
+     98.92241887349402,
+     471.5026469313851
     ],
     "max_size": 1285
    },
@@ -535,14 +751,19 @@
     "walls_with_overhang": 1.0,
     "rho": 0.004180908203125,
     "rho_ci95": [
-     0.00389862060546875,
+     0.0038909912109375,
      0.004486083984375
     ],
     "multivalued_fraction": 0.2386322021484375,
     "mean_size": 57.07664233576642,
     "mean_size_ci95": [
-     47.3466697080292,
-     67.46263686131387
+     47.74224452554745,
+     67.67582116788321
+    ],
+    "weighted_size": 309.5594986891745,
+    "weighted_size_ci95": [
+     224.7237496427758,
+     393.0039806841852
     ],
     "max_size": 1149
    }
@@ -586,5 +807,5 @@
    "expected_count_002": 3.7982186132142846
   }
  },
- "definition": "Number and size of overhangs of edge walls (b90, a = 1) versus Delta and Lx, from the saved contours (walls.npz).\n\nAn overhang is a maximal run of adjacent multivalued columns x = j + 1/2 (periodic in x); its size is the number of\ncolumns in the run. Per wall: rho = (number of overhangs) / Lx, the multivalued fraction and the overhang sizes;\nbootstrap 95% intervals over walls.\n  fig10_overhang_density: (a) rho versus Delta for every Lx, with the fit ln rho = b - c / Delta at Lx = 1024;\n                          (b) rho versus Lx and (c) mean overhang size versus Lx, for every Delta\n-> overhang_density.json"
+ "definition": "Number and size of overhangs of edge walls (b90, a = 1) versus Delta and Lx, from the saved contours (walls.npz).\n\nAn overhang is a maximal run of adjacent multivalued columns x = j + 1/2 (periodic in x); its size is the number of\ncolumns in the run. Per wall: rho = (number of overhangs) / Lx, the multivalued fraction and the overhang sizes;\nthe size-weighted mean size s_w = sum s^2 / sum s over all overhangs (the size of the overhang that a multivalued\ncolumn belongs to); bootstrap 95% intervals over walls.\n  fig10_overhang_density: (a) rho versus Delta for every Lx, with the fit ln rho = b - c / Delta at Lx = 1024;\n                          (b) rho versus Lx and (c) size-weighted mean size s_w versus Lx, for every Delta\n-> overhang_density.json"
 }
