@@ -3,19 +3,19 @@
   "data_commit": "2669ac297713cf9ad6908b45ac056d583dd2affa",
   "input_sha256": {
     "runs/flat_D0.04_b0_A2/walls.npz": "3abfe607e245af7585952de8ed31121677799a41486b576f43bcde3abe5dccd8",
-    "runs/flat_D0.04_b90_A2/walls.npz": "afe86a8968e03baa1201ad47962c8286820666ca4ef5f19d83b68750dc0fb532",
+    "runs/flat_D0.04_b90_A2/walls.npz": "8486eb9100dc4896cc780c3ce31a61c9c4427122933f7d6b85c06673be597b62",
     "runs/fss_D0.04/contours.npz": "5996085b782b70c20c4cd9fb6daaa1997b3d1d6ac7008a3363dde8dd1d91c61c",
     "runs/flat_D0.04_b45_A2/walls.npz": "9382f3d959504c82eb2548953816ba0b458d2bb56855e1aec955d5c8b7d50195"
   },
   "bubble_data_commit": "ed71b7162d3147014fd6fe1e5b6be1bc48f0dfa5",
   "diagonal_data_commit": "3e0b75f471e520a8d4f33a2b4ff5001f5e509f53",
-  "edge_data_commit": "58e5665fe2560a54739d26ee12c855ee7a637296",
+  "edge_data_commit": "6aba60dc985a726c67397cb69bb07e0ef8d90f39",
   "arc_width_flat_references": {
     "note": "bubble_arc_width.json (fig11-fig14) uses the flat walls at these checksums; the flat isotropic and screw sections keep the input_sha256 snapshot",
-    "data_commit": "58e5665fe2560a54739d26ee12c855ee7a637296",
+    "data_commit": "6aba60dc985a726c67397cb69bb07e0ef8d90f39",
     "input_sha256": {
       "runs/flat_D0.04_b0_A2/walls.npz": "d848c19ba5863b481d052667a8e70accc76861d7980a848cd4a998e3423821e0",
-      "runs/flat_D0.04_b90_A2/walls.npz": "afe86a8968e03baa1201ad47962c8286820666ca4ef5f19d83b68750dc0fb532"
+      "runs/flat_D0.04_b90_A2/walls.npz": "8486eb9100dc4896cc780c3ce31a61c9c4427122933f7d6b85c06673be597b62"
     }
   }
 }

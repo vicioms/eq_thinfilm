@@ -41,8 +41,8 @@ belongs to. $\ell_{\max}$ is the size of the largest overhang of a wall.
  \caption{$u_o/W$ (\%) for edge walls. $W^2$ is the variance of $h(s)$ along $s$, averaged over
  disorder. We use $256$ walls at $L_x=512$ and $1024$ for
  $\Delta\leq0.045$ ($256$ at $L_x=256$ and $32$ at $2048$ for $\Delta=0.02$;
- $512$, $164$ and $189$ at $L_x=256$, $2048$ and $4096$ for $\Delta=0.04$;
- $48$ at $256$ and $42$ at $2048$ and $4096$ for $\Delta=0.03$), $96$ at $L_x=1024$--$4096$ for
+ $512$ at $L_x=256$ and $192$ at $2048$ and $4096$ for $\Delta=0.04$;
+ $112$, $84$ and $66$ at $256$, $2048$ and $4096$ for $\Delta=0.03$), $96$ at $L_x=1024$--$4096$ for
  $\Delta=0.05$ and $0.06$, $32$ for $\Delta\geq0.07$, and $64$ at
  $L_x=512$ for $\Delta\geq0.05$.}
  \label{tab:uo}
@@ -52,9 +52,9 @@ belongs to. $\ell_{\max}$ is the size of the largest overhang of a wall.
   \midrule
   $0.02$ & $0$ & $0.06$ & $0$ & $0$ & --\\
   $0.025$ & -- & $0.15$ & $0.10$ & -- & --\\
-  $0.03$ & $0$ & $0.28$ & $0.38$ & $0.02$ & $0.29$\\
+  $0.03$ & $0$ & $0.28$ & $0.38$ & $0.08$ & $0.23$\\
   $0.035$ & -- & $0.90$ & $1.01$ & -- & --\\
-  $0.04$ & $2.36$ & $3.02$ & $1.88$ & $3.76$ & $9.14$\\
+  $0.04$ & $2.36$ & $3.02$ & $1.88$ & $8.28$ & $9.05$\\
   $0.045$ & -- & $6.5$ & $5.1$ & -- & --\\
   $0.05$ & -- & $15.7$ & $12.2$ & $13.1$ & $17.1$\\
   $0.06$ & -- & $19.6$ & $12.9$ & $23.6$ & $27.7$\\
@@ -100,7 +100,7 @@ below which overhangs vanish.
 decrease with $L_x$, and it hardly changes once $L_x\geq1024$
 (Fig.~\ref{fig:density}b). The expected number of overhangs per wall,
 $\rho L_x$, therefore grows with the system: at $\Delta=0.04$ the fraction of
-walls with an overhang is $3\%$, $8\%$, $24\%$, $41\%$ and $77\%$ from
+walls with an overhang is $3\%$, $8\%$, $24\%$, $41\%$ and $76\%$ from
 $L_x=256$ to $4096$. Overhangs are rare events only while $\rho L_x<1$. While
 they stay a few columns wide they remain small against the roughness $W$:
 at $\Delta=0.03$, $u_o/W\leq0.4\%$ at every $L_x$, and at $\Delta=0.04$ it
@@ -116,14 +116,14 @@ $1100$--$1600$ columns. The median size stays at $4$--$15$ columns, so it
 is the tail of large overhangs that widens. The largest overhang
 $\ell_{\max}/L_x$ and the arc length $P/L_x$ grow accordingly
 (Fig.~\ref{fig:deltac}). At $\Delta=0.04$, $s_w=8$--$24$ columns from
-$L_x=256$ to $1024$, with no trend. At $2048$ one wall in $164$ holds an
-overhang of $292$ columns ($s_w=140$), and at $4096$
-$10$ of $189$ walls hold one of $100$ columns or more, the largest $1114$
-($s_w=402$, $10\%$ of $L_x$ as for $\Delta\geq0.05$). At $\Delta=0.03$, $7$ overhangs in $42$ walls at
-$L_x=4096$ are at most $10$ columns wide ($s_w=6.8$, $5.0$ at $L_x=1024$),
-and the $42$ walls at $2048$ have a single one-column overhang. Hence
-$\ell_o\simeq1000$--$2000$ for $\Delta=0.05$--$0.08$, about $2000$ at $0.04$
-and above $4096$ at $0.03$.
+$L_x=256$ to $1024$, with no trend. At $2048$, $4$ of $192$ walls hold an
+overhang of $100$ columns or more, the largest $458$ ($s_w=241$), and at
+$4096$ $10$ of $192$, the largest $1114$ ($s_w=397$, $10\%$ of $L_x$ as for
+$\Delta\geq0.05$). At $\Delta=0.03$, $10$ overhangs in $66$ walls at
+$L_x=4096$ are at most $10$ columns wide ($s_w=6.2$, $5.0$ at $L_x=1024$),
+and the $84$ walls at $2048$ hold six of at most $3$ columns. Hence
+$\ell_o\simeq1000$--$2000$ for $\Delta=0.04$--$0.08$, with fewer walls
+taking part at smaller $\Delta$, and above $4096$ at $0.03$.
 
 \emph{(4) Conclusion.} Weak disorder makes overhangs exponentially rare per
 unit length and keeps them small up to $\ell_o(\Delta)$. Below $\ell_o$ they
@@ -135,7 +135,7 @@ crossover length that diverges as $\Delta\to0$ rather than to a critical
 $\Delta_c$. A finite $\Delta_c$ would require the overhangs at
 $\Delta\lesssim0.03$ to stay at the disorder scale at all sizes; up to
 $L_x=4096$ they do. Since only $5\%$ of the walls at $\Delta=0.04$, $L_x=4096$,
-hold a large overhang, $42$ walls at $0.03$ cannot yet exclude a rarer
+hold a large overhang, $66$ walls at $0.03$ cannot yet exclude a rarer
 onset; the $\Delta=0.03$ runs are still in progress.
 
 \begin{thebibliography}{1}
