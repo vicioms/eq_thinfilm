@@ -15,23 +15,23 @@
 # same angle, aspect and Delta (squeue + scontrol) and submits the new job with afterany on them;
 # it then also finishes their leftovers if a shard hits the time limit. Different Delta run in parallel.
 #
-# Walls to add (L = 256 / 512 / 1024 / 2048 / 4096, from the results on 2026-12-16; part of the
-# 2048 and 4096 walls of 0.025, 0.035 and 0.045 are being run by the current jobs) and rough cost,
-# from the measured median time per wall (0.5-4 min up to L = 1024, 0.1-0.44 GPU-h at 2048, 0.7-4 at 4096):
+# Walls to add (L = 256 / 512 / 1024 / 2048 / 4096, from the results on 2026-12-20; the 2048 and
+# 4096 walls of 0.025 are partly being run by the current job) and rough cost, from the measured
+# median time per wall (0.5-4 min up to L = 1024, 0.1-0.44 GPU-h at 2048, 0.7-4 at 4096):
 #   0.02   256 / 256 / 256 /   - /  -     ~30 GPU-h
 #   0.025  448 / 256 / 256 / 137 / 36    ~230 GPU-h
-#   0.03   288 / 256 / 256 /  20 / 96    ~480 GPU-h   (seeds 96-191 at 4096)
-#   0.035  432 / 256 / 256 / 132 / 24    ~140 GPU-h
+#   0.03   272 / 256 / 256 /   7 /  3     ~40 GPU-h
+#   0.035  256 / 256 / 256 /   - /  -     ~20 GPU-h
 #   0.04     - / 256 / 256 /   - /  -     ~16 GPU-h
-#   0.045  512 / 256 / 256 / 192 / 60    ~250 GPU-h
-#   0.05   512 / 448 / 416 /  96 /  -     ~60 GPU-h
-#   0.06   512 / 448 / 416 /  96 /  -     ~45 GPU-h
-#   0.07   512 / 448 / 480 / 160 / 64    ~180 GPU-h
-#   0.08   512 / 448 / 480 / 160 / 64    ~160 GPU-h
-#   0.10   512 / 448 / 480 / 160 / 64    ~140 GPU-h
-#   0.12   512 / 448 / 480 / 160 / 64     ~80 GPU-h
-#   0.16   512 / 448 / 480 /   - /  -     ~17 GPU-h
-#   total ~1800 GPU-h, of which ~300 at L <= 1024; the longest shard (Delta = 0.03) is ~36 h,
+#   0.045  256 / 256 / 256 /   - /  -     ~16 GPU-h
+#   0.05   256 / 256 / 256 /   - /  -     ~18 GPU-h
+#   0.06   256 / 256 / 256 /   - /  -     ~14 GPU-h
+#   0.07   256 / 256 / 256 /   - /  -     ~13 GPU-h
+#   0.08   256 / 256 / 256 /   - /  -      ~9 GPU-h
+#   0.10   256 / 256 / 256 /   - /  -      ~9 GPU-h
+#   0.12   256 / 256 / 256 /   - /  -      ~8 GPU-h
+#   0.16   512 / 448 / 480 /   - /  -     ~12 GPU-h
+#   total ~430 GPU-h, of which ~210 at L <= 1024; the longest shard (Delta = 0.025) is ~23 h,
 #   within a 2-day time limit.
 # If a shard hits the limit, running this script again resumes it (finished walls are skipped).
 #
