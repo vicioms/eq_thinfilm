@@ -39,28 +39,28 @@ belongs to. $\ell_{\max}$ is the size of the largest overhang of a wall.
 \begin{table}[H]
  \centering
  \caption{$u_o/W$ (\%) for edge walls. $W^2$ is the variance of $h(s)$ along $s$, averaged over
- disorder. We use $256$ walls at $L_x=256$--$1024$, $192$ at $2048$ and
- $96$ at $4096$, except for $\Delta=0.02$ ($32$ at $2048$), $0.03$ ($240$,
- $184$ and $189$ at $L_x=256$, $2048$ and $4096$), $0.04$ ($512$ at $256$ and
- $192$ at $4096$) and $0.16$ ($64$ and $32$ at $L_x=512$ and $1024$).}
+ disorder. We use $512$ walls at $L_x=256$--$1024$, $192$ at $2048$ and
+ $96$ at $4096$, except for $\Delta=0.02$ ($32$ at $2048$), $0.025$ ($160$, $336$,
+ $336$, $91$ and $88$), $0.03$ ($256$ up to $L_x=1024$ and $192$ at $4096$) and
+ $0.04$ ($256$ at $512$ and $1024$ and $192$ at $4096$).}
  \label{tab:uo}
  \begin{tabular}{lrrrrr}
   \toprule
   $\Delta$ & $L_x=256$ & $512$ & $1024$ & $2048$ & $4096$\\
   \midrule
-  $0.02$ & $0$ & $0.06$ & $0$ & $0$ & --\\
-  $0.025$ & -- & $0.15$ & $0.10$ & -- & --\\
+  $0.02$ & $0$ & $0.04$ & $0.02$ & $0$ & --\\
+  $0.025$ & $0$ & $0.14$ & $0.09$ & $0.03$ & $0.07$\\
   $0.03$ & $0.12$ & $0.28$ & $0.38$ & $0.17$ & $0.16$\\
-  $0.035$ & $0.51$ & $0.90$ & $1.01$ & $1.99$ & $1.09$\\
+  $0.035$ & $0.69$ & $0.96$ & $0.86$ & $1.99$ & $1.09$\\
   $0.04$ & $2.36$ & $3.02$ & $1.88$ & $8.28$ & $9.05$\\
-  $0.045$ & $3.5$ & $6.5$ & $5.1$ & $8.8$ & $9.9$\\
-  $0.05$ & $6.2$ & $9.9$ & $10.3$ & $12.5$ & $17.1$\\
-  $0.06$ & $12.4$ & $15.2$ & $15.6$ & $23.4$ & $27.7$\\
-  $0.07$ & $25.7$ & $21.4$ & $26.8$ & $32.2$ & $29.9$\\
-  $0.08$ & $28.6$ & $28.6$ & $30.4$ & $32.2$ & $35.6$\\
-  $0.10$ & $31.0$ & $32.7$ & $34.7$ & $45.2$ & $50.1$\\
-  $0.12$ & $34.3$ & $46.1$ & $57.4$ & $63.9$ & $67.0$\\
-  $0.16$ & -- & $61.8$ & $67.9$ & -- & --\\
+  $0.045$ & $2.6$ & $6.0$ & $5.4$ & $8.8$ & $9.9$\\
+  $0.05$ & $5.3$ & $8.3$ & $10.6$ & $12.5$ & $17.1$\\
+  $0.06$ & $11.4$ & $15.3$ & $15.9$ & $23.4$ & $27.7$\\
+  $0.07$ & $20.6$ & $20.1$ & $30.0$ & $32.2$ & $29.9$\\
+  $0.08$ & $24.4$ & $27.1$ & $30.2$ & $32.2$ & $35.6$\\
+  $0.10$ & $31.7$ & $32.0$ & $36.6$ & $45.2$ & $50.1$\\
+  $0.12$ & $33.3$ & $46.9$ & $56.7$ & $63.9$ & $67.0$\\
+  $0.16$ & $64.1$ & $66.5$ & $67.9$ & -- & --\\
   \bottomrule
  \end{tabular}
 \end{table}
@@ -78,7 +78,7 @@ belongs to. $\ell_{\max}$ is the size of the largest overhang of a wall.
  \centering
  \includegraphics[width=\linewidth]{fig10_overhang_density.pdf}
  \caption{Overhangs of edge walls. (a) Number of overhangs per column
- versus $\Delta$ for each $L_x$; the dotted line is $\ln\rho=-3.13-0.196/\Delta$, fitted at
+ versus $\Delta$ for each $L_x$; the dotted line is $\ln\rho=-2.97-0.204/\Delta$, fitted at
  $L_x=1024$. (b) $\rho$ and (c) size-weighted overhang size $s_w$ versus
  $L_x$, from light ($\Delta=0.025$) to dark ($\Delta=0.08$). Bootstrap
  $95\%$ intervals over walls.}
@@ -86,12 +86,12 @@ belongs to. $\ell_{\max}$ is the size of the largest overhang of a wall.
 \end{figure}
 
 \textbf{Discussion.} \emph{(1) Overhangs at every $\Delta$.} Overhangs are
-present at every $\Delta$ down to $0.025$, where $7$ of $256$ walls at
+present at every $\Delta$ down to $0.025$, where $7$ of $336$ walls at
 $L_x=1024$ have one. From $\Delta=0.08$ to $0.025$, $\rho$ falls smoothly by
-a factor of about $160$ (Fig.~\ref{fig:density}a), as
-$\ln\rho=-3.13-0.196/\Delta$ or $\rho\propto\Delta^{4.6}$; a decay in
-$1/\Delta^2$ fits worse. At $\Delta=0.02$ we find one overhang in
-$3.9\times10^5$ columns, compatible with both forms. We see no $\Delta$
+a factor of about $210$ (Fig.~\ref{fig:density}a), as
+$\ln\rho=-2.97-0.204/\Delta$; a power law and a decay in $1/\Delta^2$ fit
+worse. At $\Delta=0.02$ we find two overhangs in $7.9\times10^5$ columns,
+against $1.5$ expected. We see no $\Delta$
 below which overhangs vanish.
 
 \emph{(2) Rare, but not rarer with size.} At fixed $\Delta$, $\rho$ does not
@@ -113,13 +113,13 @@ $7$--$9\%$ of $L_x$ at $4096$, with the largest overhangs at
 $1100$--$1700$ columns. The median size stays at $4$--$14$ columns, so it
 is the tail of large overhangs that widens. The largest overhang
 $\ell_{\max}/L_x$ and the arc length $P/L_x$ grow accordingly
-(Fig.~\ref{fig:deltac}). At $\Delta=0.04$ and $0.045$, $s_w=8$--$29$ columns
-up to $L_x=1024$, $241$ and $89$ at $2048$ and $397$ and $142$ at $4096$,
+(Fig.~\ref{fig:deltac}). At $\Delta=0.04$ and $0.045$, $s_w=7$--$28$ columns
+up to $L_x=1024$, $241$ and $88$ at $2048$ and $397$ and $142$ at $4096$,
 where $10$ of $192$ and $11$ of $96$ walls hold an overhang of $100$
 columns or more, the largest $1114$ and $370$. At $\Delta=0.035$ the
 largest reach $66$ and $78$ columns at $L_x=2048$ and $4096$ ($s_w=27$ and
 $30$), beyond the disorder scale but nearly unchanged. At $\Delta=0.03$ they stay at most $10$ columns wide up
-to $L_x=4096$ ($32$ in $189$ walls, $s_w=5.1$). Hence $\ell_o$, where a few percent of the walls hold an
+to $L_x=4096$ ($33$ in $192$ walls, $s_w=5.0$). Hence $\ell_o$, where a few percent of the walls hold an
 overhang of $50$ columns or more, is $\simeq2000$ at $\Delta=0.04$ and
 $0.045$, $1000$ at $0.05$, $500$ at $0.06$ and above $4096$ at $0.03$.
 
@@ -132,7 +132,7 @@ does not stop at a finite $\Delta$ within our sizes. This points to a
 crossover length that diverges as $\Delta\to0$ rather than to a critical
 $\Delta_c$. A finite $\Delta_c$ would require the overhangs at
 $\Delta\lesssim0.03$ to stay at the disorder scale at all sizes; up to
-$L_x=4096$ they do, but $189$ walls at $0.03$ cannot exclude large overhangs
+$L_x=4096$ they do, but $192$ walls at $0.03$ cannot exclude large overhangs
 in about $1\%$ of them.
 
 \begin{thebibliography}{1}
