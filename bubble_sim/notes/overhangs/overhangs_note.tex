@@ -84,8 +84,8 @@ All quantities are computed from the saved pinned contours.
  over disorder. We use $256$, $128$, $64$, $32$ and $32$ realizations at
  $L_x=256$, $512$, $1024$, $2048$ and $4096$ ($30$ for isotropic walls
  with $\Delta=0.02$ at $L_x=4096$), except for edge walls with
- $\Delta=0.02$ ($512$ at $L_x=256$--$1024$), $\Delta=0.04$ ($512$, $256$,
- $256$, $192$ and $192$ at $L_x=256$--$4096$), $0.05\leq\Delta\leq0.12$ ($512$,
+ $\Delta=0.02$ ($512$ at $L_x=256$--$1024$), $\Delta=0.04$ ($512$ at
+ $L_x=256$--$1024$, $347$ at $2048$ and $364$ at $4096$), $0.05\leq\Delta\leq0.12$ ($512$,
  $512$, $512$, $192$ and $96$) and $\Delta=0.16$ ($512$ at
  $L_x=256$--$1024$), and for screw walls with
  $\Delta=0.04$ ($96$ at $L_x=2048$ and $4096$) and $\Delta=0.08$ ($64$ at
@@ -98,7 +98,7 @@ All quantities are computed from the saved pinned contours.
   Isotropic & $0.02$ & $1.23$ & $6.65$ & $3.06$ & $7.69$ & $20.1$\\
   Isotropic & $0.04$ & $13.8$ & $35.3$ & $36.0$ & $39.1$ & --\\
   Edge & $0.02$ & $0$ & $0.04$ & $0.02$ & $0$ & --\\
-  Edge & $0.04$ & $2.36$ & $3.02$ & $1.88$ & $8.28$ & $9.05$\\
+  Edge & $0.04$ & $2.36$ & $3.96$ & $5.21$ & $7.38$ & $6.75$\\
   Edge & $0.05$ & $5.3$ & $8.3$ & $10.6$ & $12.5$ & $17.1$\\
   Edge & $0.06$ & $11.4$ & $15.3$ & $15.9$ & $23.4$ & $27.7$\\
   Edge & $0.07$ & $20.6$ & $20.1$ & $30.0$ & $32.2$ & $29.9$\\
@@ -151,7 +151,7 @@ All quantities are computed from the saved pinned contours.
   Isotropic & $0.02$ & $1.28$ & $[1.20,1.36]$ & $1.42$ & $[1.36,1.47]$\\
   Isotropic & $0.04$ & $1.14$ & $[1.04,1.23]$ & $1.20$ & $[1.13,1.28]$\\
   Edge & $0.02$ & $0.94$ & $[0.91,0.96]$ & $1.61$ & $[1.60,1.63]$\\
-  Edge & $0.04$ & $0.77$ & $[0.73,0.81]$ & $1.43$ & $[1.40,1.46]$\\
+  Edge & $0.04$ & $0.76$ & $[0.73,0.78]$ & $1.41$ & $[1.40,1.43]$\\
   Edge & $0.08$ & $0.77$ & $[0.74,0.80]$ & $1.01$ & $[0.99,1.04]$\\
   Edge & $0.16$ & $0.68$ & $[0.65,0.72]$ & $0.70$ & $[0.67,0.73]$\\
   Screw & $0.02$ & $1.09$ & $[1.01,1.16]$ & $1.20$ & $[1.14,1.26]$\\
@@ -257,14 +257,14 @@ Fig.~\ref{fig:spectra-delta} shows the spectra for every edge $\Delta$. At
 $L_x=4096$ the smooth small-scale regime (local exponent above $1.25$) ends at
 $L_x/n\simeq45$ for $\Delta=0.04$, $38$ at $0.05$, $27$ at $0.06$, $23$ at $0.07$, $16$ at $0.08$
 and below $12$ for $\Delta\geq0.10$. At scales $L_x/n\geq64$ the local
-exponent fluctuates between $0.5$ and $1.15$. Its average over these windows is
+exponent fluctuates between $0.5$ and $1.2$. Its average over these windows is
 $0.80$ at $\Delta=0.04$ and $0.73$--$0.76$ for $0.05\leq\Delta\leq0.12$, with
 no trend in $\Delta$. The height $h(s)$ along the arc therefore keeps a
 qKPZ-like large-scale slope at every $\Delta$, while the overhangs show up in
 $P$ and in $\zeta_\psi$ (item (6)). Overhangs follow a
 different trend. At $\Delta=0.02$ only two columns in $9.8\times10^5$ cross the wall more than
-once up to $L_x=2048$ (item (7)), and at $\Delta=0.04$ $u_o/W$ stays below
-$3.1\%$ up to $L_x=1024$ and reaches $8.3\%$ and $9.1\%$ at $L_x=2048$ and $4096$. At
+once up to $L_x=2048$ (item (7)), and at $\Delta=0.04$ $u_o/W$ grows from $2.4\%$
+at $L_x=256$ to $5.2\%$ at $1024$ and is $7.4\%$ and $6.8\%$ at $2048$ and $4096$. At
 $\Delta=0.08$ and $0.16$, folds are comparable to $W$, and $S_h(n)$ still
 shows a qKPZ-like slope. At $\Delta=0.08$ the overhangs do not stay finite:
 between $L_x=1024$ and $4096$, $u_o$ grows from $13$ to $54$, the
@@ -307,7 +307,7 @@ where they overlap. Isotropic walls approach qEW: at $\Delta=0.04$ and
 $L_x=2048$ the local exponent is $1.25$ at $X\simeq230$ and $1.18$--$1.23$
 for $290\lesssim X\lesssim540$ (Fig.~\ref{fig:arc-isotropic}). Edge walls fall
 below qEW for $X\gtrsim120$. At $\Delta=0.04$ and $L_x=4096$ the local
-exponent decreases from $0.87$ at $X\simeq380$ to $0.77$ at $X\simeq740$ and
+exponent decreases from $0.87$ at $X\simeq380$ to $0.76$ at $X\simeq740$ and
 $0.74$ at $X\simeq930$, approaching qKPZ (Fig.~\ref{fig:arc-edge}). At $\Delta=0.02$ the local
 exponent is $1.01$--$1.03$ for $300\lesssim X\lesssim490$. At $\Delta=0.08$ and
 $L_x=4096$ it decreases from $1.02$ at $X\simeq390$ to $0.88$ at
@@ -335,39 +335,39 @@ $s_P=0.21$ at $\Delta=0.05$ and $0.85$ at $0.12$. $s_P$ alone is not a clean tes
 at $\Delta=0.02$, with almost no overhangs, $s_P=0.05$ ($0.00$ to $0.09$) from
 the slopes.
 
-At $\Delta=0.04$ the overhangs stay small up to $L_x=1024$
-($\ell_{\max}/L_x\leq0.001$, $P/L_x=1.12$) and grow from $2048$ on. With
-$256$, $192$ and $192$ walls at $L_x=1024$, $2048$ and $4096$,
-$\ell_{\max}/L_x$ is $0.0009$, $0.0038$ and $0.0058$ ($0.0038\pm0.0015$ and
-$0.0058\pm0.0017$ against $0.0009\pm0.0002$ at $1024$, about $1.8\sigma$ and
-$2.8\sigma$), the multivalued fraction $0.10\%$, $0.40\%$ and $0.62\%$ and
-the overhang arc $0.006$, $0.017$ and $0.025$ per unit $L_x$. The $90$th
-percentile of $\ell_{\max}$ is $2$, $7$ and $35$ columns and the largest
-$31$, $458$ and $1114$. No wall at $L_x=1024$ has an overhang of $50$
-columns or more, $5$ of the $192$ at $2048$ do ($4$ with $100$ or more) and
-$15$ of the $192$ at $4096$ ($10$ with $100$ or more). This gives
-$s_{\rm ov}=0.97$ ($0.58$ to $1.37$), $s_\ell=1.14$ ($0.62$ to $1.73$) and
-$s_P=0.09$ ($0.06$ to $0.12$). At $\Delta=0.05$ and $0.06$ the overhang arc
+At $\Delta=0.04$ the overhangs are small up to $L_x=512$
+($\ell_{\max}/L_x\leq0.001$, $P/L_x=1.12$) and grow from $1024$ on. With
+$512$, $347$ and $364$ walls at $L_x=1024$, $2048$ and $4096$,
+$\ell_{\max}/L_x$ is $0.0018\pm0.0004$, $0.0034\pm0.0010$ and
+$0.0038\pm0.0009$ (about $1.9\sigma$ between $1024$ and $4096$, no
+significant change between $2048$ and $4096$), the multivalued fraction
+$0.19\%$, $0.36\%$ and $0.42\%$ and the overhang arc $0.009$, $0.015$ and
+$0.018$ per unit $L_x$. The $90$th percentile of $\ell_{\max}$ is $2$, $8$
+and $24$ columns and the largest $143$, $458$ and $1114$. An overhang of
+$50$ columns or more is found in $4$ of the $512$ walls at $L_x=1024$ ($2$
+with $100$ or more), $9$ of the $347$ at $2048$ ($7$ with $100$ or more) and
+$18$ of the $364$ at $4096$ ($11$ with $100$ or more). This gives
+$s_{\rm ov}=0.60$ ($0.34$ to $0.85$), $s_\ell=0.71$ ($0.37$ to $1.09$) and
+$s_P=0.07$ ($0.05$ to $0.09$). At $\Delta=0.05$ and $0.06$ the overhang arc
 grows at every size, from $0.010$ and $0.030$ at $L_x=256$ to $0.043$ and
 $0.12$ at $1024$ and $0.12$ and $0.40$ at $4096$. At $\Delta=0.045$, with $512$, $192$ and $96$ walls at
 $L_x=1024$, $2048$ and $4096$, $\ell_{\max}/L_x$ is $0.0035$, $0.0053$ and
 $0.0102$ and the multivalued fraction $0.37\%$, $0.60\%$ and $1.32\%$, with
-$s_{\rm ov}=0.75$ ($0.56$ to $0.95$) and $s_\ell=0.78$ ($0.53$ to $1.03$). At
+$s_{\rm ov}=0.75$ ($0.54$ to $0.94$) and $s_\ell=0.78$ ($0.54$ to $1.04$). At
 $\Delta=0.035$ they are $0.0004$, $0.0006$ and $0.0006$ and $0.04\%$,
 $0.07\%$ and $0.07\%$, with $s_{\rm ov}=0.42$ ($0.13$ to $0.69$). The large scales follow: at $\Delta=0.04$, $\zeta_\psi$ rises
-from $0.61$ to $0.77$ and $0.81$ at $L_x=1024$, $2048$ and $4096$, and at
+from $0.68$ to $0.75$ and $0.76$ at $L_x=1024$, $2048$ and $4096$, and at
 $L_x=4096$ it is $0.95$ at $\Delta=0.05$ and $1.02$--$1.07$ for
 $\Delta\geq0.06$. The threshold at $\Delta=0.04$ still scales as qKPZ, with
-$1/\nu=0.57\pm0.04$.
+$1/\nu=0.54\pm0.04$.
 
 The large overhangs therefore appear at a size that grows as $\Delta$
 decreases: an overhang of $50$ columns or more is found in a few percent of
 the walls at $L_x=512$ for $\Delta=0.06$ ($18$ of $512$), at $1024$ for
-$0.05$ ($22$ of $512$) and at $2048$ for $0.045$ and $0.04$ ($11$ and $5$ of
-$192$). At $L_x=4096$ it appears in $77$ of $96$ walls at $\Delta=0.06$,
-$41$ of $96$ at $0.05$, $24$ of $96$ at $0.045$, $15$ of $192$ at $0.04$
-and $1$ of $96$ at $0.035$. At
-$\Delta=0.03$ no wall does up to $L_x=4096$ (item (7)). A sharp $\Delta_c$
+$0.05$ ($22$ of $512$) and at $2048$ for $0.045$ ($11$ of $192$)
+and $0.04$ ($9$ of $347$). At $L_x=4096$ it appears in $77$ of $96$ walls at $\Delta=0.06$,
+$41$ of $96$ at $0.05$, $24$ of $96$ at $0.045$, $18$ of $364$ at
+$0.04$, $1$ of $96$ at $0.035$ and $1$ of $384$ at $0.03$ (item (7)). A sharp $\Delta_c$
 would need this onset to stop at a finite $\Delta$ as $L_x\to\infty$. The
 data instead show it reaching $\Delta=0.04$ by $L_x=2048$. This points to a crossover length that diverges as
 $\Delta\to0$, with qKPZ walls only below it, rather than a finite $\Delta_c$.
@@ -381,44 +381,44 @@ $0.99\pm0.05$ at $0.12$.
 below a finite $\Delta$, we ran edge walls at $\Delta=0.025$, $0.03$,
 $0.035$ and $0.045$ and added walls at $0.02$ and $0.04$
 (Table~\ref{tab:uo}). From $L_x=256$ to $4096$ we have $160$, $336$, $336$,
-$91$ and $88$ walls at $\Delta=0.025$, $256$, $256$, $256$, $192$ and $192$ at
+$91$ and $88$ walls at $\Delta=0.025$, $512$, $512$, $512$, $502$ and $384$ at
 $0.03$, and $512$, $512$, $512$, $192$ and $96$ at $0.035$ and $0.045$. We count overhangs, runs of adjacent
 multivalued columns, and give their number per column $\rho$
 (Fig.~\ref{fig:density}). Overhangs are present at every $\Delta$ down to
 $0.025$: $7$ in $336$ walls at $L_x=1024$, $\rho=2.0\times10^{-5}$. From
 $\Delta=0.08$ to $0.025$, $\rho$ at $L_x=1024$ falls smoothly by a factor
 of about $210$, with no sign of vanishing at a finite $\Delta$. The form
-$\ln\rho=-2.97-0.204/\Delta$ describes the data best (rms $0.16$ in
-$\ln\rho$), then $\rho\propto\Delta^{4.8}$ (rms $0.24$) and
-$\ln\rho\propto-\Delta^{-2}$ (rms $0.41$). At $\Delta=0.02$, not used in the
+$\ln\rho=-3.00-0.202/\Delta$ describes the data best (rms $0.14$ in
+$\ln\rho$), then $\rho\propto\Delta^{4.7}$ (rms $0.22$) and
+$\ln\rho\propto-\Delta^{-2}$ (rms $0.40$). At $\Delta=0.02$, not used in the
 fits, we find two overhangs in $7.9\times10^5$ columns at $L_x=512$ and
-$1024$, against $1.5$, $6.7$ and $0.3$ expected from the three forms. This
+$1024$, against $1.6$, $7.0$ and $0.3$ expected from the three forms. This
 also favours the first one, but with two overhangs the test is weak. At $\Delta\leq0.03$ the
-overhangs are $1$--$2.5$ columns wide on average at $L_x=512$ and $1024$
-(at most $9$), and at $L_x=4096$ $1.8$ at $\Delta=0.025$ (at most $5$) and $2.3$ at $0.03$ (at most $10$), comparable
-to the correlation length $w=3$ of the disorder: they are folds of the
-contour at the disorder scale, not overhangs of the wall.
+overhangs are $1$--$1.9$ columns wide on average at $L_x=512$ and $1024$
+(at most $9$), and at $L_x=4096$ $1.8$ at $\Delta=0.025$ (at most $5$) and $2.7$ at $0.03$, comparable
+to the correlation length $w=3$ of the disorder: apart from two at
+$\Delta=0.03$ (see below), they are folds of the contour at the disorder
+scale, not overhangs of the wall.
 
 At fixed $\Delta$, $\rho$ hardly changes with $L_x$ once $L_x\geq1024$
-(Fig.~\ref{fig:density}b): at $\Delta=0.04$ it is $2.7$, $3.0$ and
-$3.4\times10^{-4}$ at $L_x=1024$, $2048$ and $4096$, and at $0.05$ it is
+(Fig.~\ref{fig:density}b): at $\Delta=0.04$ it is $2.7$, $2.9$ and
+$3.3\times10^{-4}$ at $L_x=1024$, $2048$ and $4096$, and at $0.05$ it is
 $8.4$, $9.6$ and $10.0\times10^{-4}$; at $0.035$ and $0.045$ it is $1.5$,
 $1.6$ and $1.6\times10^{-4}$ and $5.3$, $5.7$ and $6.1\times10^{-4}$. Overhangs are therefore rare events
 per wall only while $\rho L_x<1$, and do not become rarer as $L_x$ grows:
 at $\Delta=0.04$ the fraction of walls with at least one overhang is $3\%$,
-$8\%$, $24\%$, $41\%$ and $76\%$ from $L_x=256$ to $4096$. What grows is
+$11\%$, $24\%$, $41\%$ and $74\%$ from $L_x=256$ to $4096$. What grows is
 the size (Fig.~\ref{fig:density}c). Since most overhangs are a few columns
 wide, we use the size-weighted mean $s_w=\sum s^2/\sum s$, the size of the
-overhang that a multivalued column belongs to. At $\Delta=0.04$, $s_w=8$--$24$
-columns from $L_x=256$ to $1024$, with no trend, $241$ ($30$ to $338$) at
-$2048$, where $4$ walls have an overhang of $100$ columns or more, the
-largest $458$, and $397$ ($116$ to $659$) at $4096$, where $10$ walls do,
+overhang that a multivalued column belongs to. At $\Delta=0.04$, $s_w=8$, $22$
+and $55$ ($22$ to $80$) columns at $L_x=256$, $512$ and $1024$, $188$ ($74$ to
+$276$) at $2048$, where $7$ walls have an overhang of $100$ columns or more,
+the largest $458$, and $319$ ($85$ to $565$) at $4096$, where $11$ walls do,
 the largest $1114$. At $\Delta=0.05$, $s_w=55$, $116$ and $271$ at
 $L_x=1024$, $2048$ and $4096$, and at $0.06$ it is $58$, $157$ and $379$, so
 for $\Delta\geq0.05$ it reaches $7$--$9\%$ of $L_x$ at $L_x=4096$, and
-$\Delta=0.04$ is in the same range ($12\%$ at $2048$ and $10\%$ at
-$4096$, from a few walls). At $\Delta=0.045$, $s_w=28$, $88$ ($36$ to $133$)
-and $142$ ($82$ to $190$) at $L_x=1024$, $2048$ and $4096$, $3.5\%$ of $L_x$
+$\Delta=0.04$ is in the same range ($9\%$ at $2048$ and $8\%$ at $4096$, from a few walls). At $\Delta=0.045$, $s_w=28$, $88$ ($38$ to $132$)
+and $142$ ($83$ to $190$) at $L_x=1024$, $2048$ and $4096$, $3.5\%$ of $L_x$
 at $4096$, where $11$ of the $96$ walls have an overhang of $100$ columns or
 more, the largest $370$. The
 typical overhang stays small: at $L_x=4096$ the median size is $2$ columns
@@ -427,20 +427,24 @@ overhang arc in item (6) therefore comes from the tail of large overhangs,
 which widen with $L_x$, not from more overhangs. Within
 our sizes, overhangs exist at every $\Delta\geq0.025$, so a $\Delta_c$ can
 only concern whether they stay at the disorder scale or widen with $L_x$.
-At $\Delta=0.04$ and $0.045$ they widen from $L_x=2048$ on. At
+They widen from $L_x=1024$ on at $\Delta=0.04$ and from $2048$ on at $0.045$. At
 $\Delta=0.035$ they grow beyond the disorder scale up to $L_x=2048$ and
-change little from $2048$ to $4096$: $s_w=6.4$, $27$ ($6.1$ to $43$) and
-$30$ ($5.4$ to $52$) at $L_x=1024$, $2048$ and $4096$, the largest $21$, $66$
-and $78$ columns. At $\Delta=0.03$ the $192$
-walls at $L_x=4096$ hold $33$ overhangs of at most $10$ columns ($s_w=5.0$, as
-at $1024$), the $192$ at $2048$ nineteen of at most $7$ columns and the
-$256$ at $256$ one of a single column, so up to $L_x=4096$ they stay at the disorder scale.
+change little from $2048$ to $4096$: $s_w=6.4$, $27$ ($5.2$ to $41$) and
+$30$ ($5.6$ to $52$) at $L_x=1024$, $2048$ and $4096$, the largest $21$, $66$
+and $78$ columns. At $\Delta=0.03$ the largest overhang
+has $3$, $4$, $9$, $32$ and $60$ columns from $L_x=256$ to $4096$, and $s_w$ is
+$3.7$ at $1024$, $11$ ($2.2$ to $20$) at $2048$ and $20$ ($3.3$ to $37$) at
+$4096$. The increase comes from one wall at each of the two largest sizes: the
+other $51$ overhangs at $2048$ and $79$ at $4096$ have at most $10$ and $11$
+columns, and without the largest one $s_w=3.6$ and $4.5$. Nearly all the
+overhangs therefore stay at the disorder scale up to $L_x=4096$, and the two
+large ones are too few to tell whether they widen with $L_x$.
 
 \begin{figure}[H]
  \centering
  \includegraphics[width=\linewidth]{fig10_overhang_density.pdf}
  \caption{Overhangs of edge walls. (a) Number of overhangs per column versus
- $\Delta$ for each $L_x$; the dotted line is $\ln\rho=-2.97-0.204/\Delta$,
+ $\Delta$ for each $L_x$; the dotted line is $\ln\rho=-3.00-0.202/\Delta$,
  fitted at $L_x=1024$. (b) $\rho$ and (c) size-weighted overhang size $s_w$
  versus $L_x$, from light ($\Delta=0.025$) to dark ($\Delta=0.08$). The numbers of walls are in Table~\ref{tab:uo} and item (7). Bootstrap $95\%$ intervals over walls.}
  \label{fig:density}
