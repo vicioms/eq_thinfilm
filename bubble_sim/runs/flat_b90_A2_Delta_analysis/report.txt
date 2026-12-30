@@ -1,5 +1,5 @@
 runs: runs/flat_D0.04_b90_A2, runs/flat_D0.05_b90_A2, runs/flat_D0.06_b90_A2, runs/flat_D0.07_b90_A2, runs/flat_D0.08_b90_A2, runs/flat_D0.10_b90_A2, runs/flat_D0.12_b90_A2, runs/flat_D0.16_b90_A2
-  edge walls (line ⊥ b), Ly/L = 2: 2727 walls
+  edge walls (line ⊥ b), Ly/L = 2: 2912 walls
   edge walls (line ⊥ b), Ly/L = 2: 1824 walls
   edge walls (line ⊥ b), Ly/L = 2: 1824 walls
   edge walls (line ⊥ b), Ly/L = 2: 1824 walls
@@ -9,67 +9,67 @@ runs: runs/flat_D0.04_b90_A2, runs/flat_D0.05_b90_A2, runs/flat_D0.06_b90_A2, ru
   edge walls (line ⊥ b), Ly/L = 2: 1536 walls
 == roughness: edge walls (line ⊥ b), Ly/L = 2
    zeta from pooled spectra, modes n >= 2 up to q = 0.1; intrinsic S_psi ~ q^(1-2 zeta) | profile (u(x)) S ~ q^-(1+2 zeta) | intrinsic split at the median travel (memory) | large scales q <= 0.03: intrinsic, profile
-   a=0.50 L=  256 n= 256: intrinsic 1.009±0.067 | profile 0.856±0.069 | travel<242: 0.868±0.097, >: 1.142±0.088 | q<=0.03: nan±nan, nan±nan
-   a=0.50 L=  512 n= 128: intrinsic 1.041±0.032 | profile 0.866±0.039 | travel<487: 1.051±0.045, >: 1.027±0.043 | q<=0.03: nan±nan, nan±nan
-   a=0.50 L= 1024 n=  64: intrinsic 1.042±0.027 | profile 0.722±0.027 | travel<931: 1.029±0.037, >: 1.046±0.039 | q<=0.03: 0.809±0.122, 0.598±0.135
-   a=0.50 L= 2048 n=  32: intrinsic 1.038±0.023 | profile 0.636±0.097 | travel<1893: 0.988±0.026, >: 1.071±0.029 | q<=0.03: 0.876±0.064, 0.799±0.075
-   a=1.00 L=  256 n= 512: intrinsic 0.983±0.044 | profile 0.874±0.042 | travel<219: 1.065±0.067, >: 0.896±0.059 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L=  512 n= 512: intrinsic 0.930±0.017 | profile 0.799±0.016 | travel<458: 0.943±0.022, >: 0.919±0.027 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L= 1024 n= 512: intrinsic 0.876±0.013 | profile 0.736±0.009 | travel<899: 0.869±0.021, >: 0.875±0.014 | q<=0.03: 0.682±0.032, 0.609±0.045
-   a=1.00 L= 2048 n= 347: intrinsic 0.853±0.016 | profile 0.717±0.007 | travel<1713: 0.864±0.024, >: 0.840±0.021 | q<=0.03: 0.754±0.044, 0.608±0.018
-   a=1.00 L= 4096 n= 364: intrinsic 0.842±0.011 | profile 0.579±0.043 | travel<3744: 0.830±0.010, >: 0.852±0.019 | q<=0.03: 0.756±0.029, 0.265±0.193
+   a=0.50 L=  256 n= 256: intrinsic 1.009±0.070 | profile 0.856±0.069 | travel<242: 0.868±0.092, >: 1.142±0.088 | q<=0.03: nan±nan, nan±nan
+   a=0.50 L=  512 n= 128: intrinsic 1.041±0.031 | profile 0.866±0.037 | travel<487: 1.051±0.046, >: 1.027±0.041 | q<=0.03: nan±nan, nan±nan
+   a=0.50 L= 1024 n=  64: intrinsic 1.042±0.030 | profile 0.722±0.027 | travel<931: 1.029±0.037, >: 1.046±0.037 | q<=0.03: 0.809±0.124, 0.598±0.135
+   a=0.50 L= 2048 n=  32: intrinsic 1.038±0.023 | profile 0.636±0.094 | travel<1893: 0.988±0.024, >: 1.071±0.030 | q<=0.03: 0.876±0.063, 0.799±0.075
+   a=1.00 L=  256 n= 512: intrinsic 0.983±0.042 | profile 0.874±0.041 | travel<219: 1.065±0.064, >: 0.896±0.057 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L=  512 n= 512: intrinsic 0.930±0.017 | profile 0.799±0.016 | travel<458: 0.943±0.022, >: 0.919±0.026 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L= 1024 n= 512: intrinsic 0.876±0.013 | profile 0.736±0.010 | travel<899: 0.869±0.021, >: 0.875±0.014 | q<=0.03: 0.682±0.033, 0.609±0.046
+   a=1.00 L= 2048 n= 512: intrinsic 0.857±0.013 | profile 0.723±0.005 | travel<1773: 0.868±0.017, >: 0.845±0.017 | q<=0.03: 0.737±0.035, 0.613±0.015
+   a=1.00 L= 4096 n= 384: intrinsic 0.843±0.010 | profile 0.581±0.044 | travel<3720: 0.832±0.009, >: 0.853±0.017 | q<=0.03: 0.756±0.027, 0.274±0.176
 == roughness: edge walls (line ⊥ b), Ly/L = 2
    zeta from pooled spectra, modes n >= 2 up to q = 0.1; intrinsic S_psi ~ q^(1-2 zeta) | profile (u(x)) S ~ q^-(1+2 zeta) | intrinsic split at the median travel (memory) | large scales q <= 0.03: intrinsic, profile
-   a=1.00 L=  256 n= 512: intrinsic 0.883±0.041 | profile 0.759±0.047 | travel<223: 0.907±0.056, >: 0.857±0.061 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L=  512 n= 512: intrinsic 0.883±0.020 | profile 0.741±0.018 | travel<455: 0.887±0.025, >: 0.878±0.029 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L= 1024 n= 512: intrinsic 0.896±0.015 | profile 0.376±0.077 | travel<918: 0.906±0.020, >: 0.886±0.018 | q<=0.03: 0.791±0.047, 0.476±0.066
-   a=1.00 L= 2048 n= 192: intrinsic 0.938±0.018 | profile 0.318±0.073 | travel<1760: 0.925±0.026, >: 0.951±0.026 | q<=0.03: 0.868±0.048, 0.285±0.091
-   a=1.00 L= 4096 n=  96: intrinsic 0.978±0.018 | profile 0.392±0.027 | travel<3384: 0.952±0.028, >: 0.998±0.024 | q<=0.03: 0.948±0.038, 0.232±0.083
+   a=1.00 L=  256 n= 512: intrinsic 0.883±0.039 | profile 0.759±0.043 | travel<223: 0.907±0.062, >: 0.857±0.059 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L=  512 n= 512: intrinsic 0.883±0.019 | profile 0.741±0.017 | travel<455: 0.887±0.025, >: 0.878±0.026 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L= 1024 n= 512: intrinsic 0.896±0.014 | profile 0.376±0.081 | travel<918: 0.906±0.020, >: 0.886±0.019 | q<=0.03: 0.791±0.048, 0.476±0.066
+   a=1.00 L= 2048 n= 192: intrinsic 0.938±0.019 | profile 0.318±0.069 | travel<1760: 0.925±0.027, >: 0.951±0.026 | q<=0.03: 0.868±0.049, 0.285±0.091
+   a=1.00 L= 4096 n=  96: intrinsic 0.978±0.018 | profile 0.392±0.026 | travel<3384: 0.952±0.027, >: 0.998±0.022 | q<=0.03: 0.948±0.038, 0.232±0.076
 == roughness: edge walls (line ⊥ b), Ly/L = 2
    zeta from pooled spectra, modes n >= 2 up to q = 0.1; intrinsic S_psi ~ q^(1-2 zeta) | profile (u(x)) S ~ q^-(1+2 zeta) | intrinsic split at the median travel (memory) | large scales q <= 0.03: intrinsic, profile
-   a=1.00 L=  256 n= 512: intrinsic 0.932±0.051 | profile 0.650±0.060 | travel<225: 0.881±0.064, >: 0.985±0.073 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L=  512 n= 512: intrinsic 0.948±0.023 | profile 0.538±0.066 | travel<478: 0.945±0.039, >: 0.952±0.027 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L= 1024 n= 512: intrinsic 0.978±0.015 | profile 0.273±0.035 | travel<882: 0.987±0.023, >: 0.971±0.019 | q<=0.03: 0.801±0.046, 0.072±0.119
-   a=1.00 L= 2048 n= 192: intrinsic 1.050±0.014 | profile 0.260±0.023 | travel<1667: 1.066±0.019, >: 1.033±0.018 | q<=0.03: 0.999±0.031, 0.151±0.044
-   a=1.00 L= 4096 n=  96: intrinsic 1.062±0.012 | profile 0.251±0.016 | travel<2777: 1.067±0.015, >: 1.056±0.017 | q<=0.03: 1.070±0.021, 0.101±0.042
+   a=1.00 L=  256 n= 512: intrinsic 0.932±0.048 | profile 0.650±0.062 | travel<225: 0.881±0.067, >: 0.985±0.074 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L=  512 n= 512: intrinsic 0.948±0.025 | profile 0.538±0.069 | travel<478: 0.945±0.040, >: 0.952±0.029 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L= 1024 n= 512: intrinsic 0.978±0.015 | profile 0.273±0.035 | travel<882: 0.987±0.021, >: 0.971±0.019 | q<=0.03: 0.801±0.050, 0.072±0.117
+   a=1.00 L= 2048 n= 192: intrinsic 1.050±0.014 | profile 0.260±0.024 | travel<1667: 1.066±0.019, >: 1.033±0.020 | q<=0.03: 0.999±0.029, 0.151±0.043
+   a=1.00 L= 4096 n=  96: intrinsic 1.062±0.011 | profile 0.251±0.016 | travel<2777: 1.067±0.015, >: 1.056±0.019 | q<=0.03: 1.070±0.021, 0.101±0.045
 == roughness: edge walls (line ⊥ b), Ly/L = 2
    zeta from pooled spectra, modes n >= 2 up to q = 0.1; intrinsic S_psi ~ q^(1-2 zeta) | profile (u(x)) S ~ q^-(1+2 zeta) | intrinsic split at the median travel (memory) | large scales q <= 0.03: intrinsic, profile
-   a=1.00 L=  256 n= 512: intrinsic 1.031±0.050 | profile 0.485±0.094 | travel<217: 0.991±0.056, >: 1.073±0.086 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L=  512 n= 512: intrinsic 1.006±0.025 | profile 0.197±0.046 | travel<479: 1.031±0.032, >: 0.979±0.034 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L= 1024 n= 512: intrinsic 1.070±0.011 | profile 0.144±0.019 | travel<804: 1.061±0.017, >: 1.081±0.016 | q<=0.03: 1.064±0.027, 0.054±0.090
-   a=1.00 L= 2048 n= 192: intrinsic 1.085±0.008 | profile 0.177±0.014 | travel<1337: 1.081±0.011, >: 1.089±0.013 | q<=0.03: 1.030±0.022, 0.080±0.040
-   a=1.00 L= 4096 n=  96: intrinsic 1.084±0.008 | profile 0.110±0.014 | travel<2380: 1.078±0.012, >: 1.090±0.010 | q<=0.03: 1.047±0.015, -0.019±0.029
+   a=1.00 L=  256 n= 512: intrinsic 1.031±0.050 | profile 0.485±0.096 | travel<217: 0.991±0.059, >: 1.073±0.080 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L=  512 n= 512: intrinsic 1.006±0.022 | profile 0.197±0.045 | travel<479: 1.031±0.033, >: 0.979±0.032 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L= 1024 n= 512: intrinsic 1.070±0.012 | profile 0.144±0.022 | travel<804: 1.061±0.017, >: 1.081±0.016 | q<=0.03: 1.064±0.026, 0.054±0.084
+   a=1.00 L= 2048 n= 192: intrinsic 1.085±0.009 | profile 0.177±0.015 | travel<1337: 1.081±0.012, >: 1.089±0.013 | q<=0.03: 1.030±0.019, 0.080±0.041
+   a=1.00 L= 4096 n=  96: intrinsic 1.084±0.008 | profile 0.110±0.015 | travel<2380: 1.078±0.012, >: 1.090±0.011 | q<=0.03: 1.047±0.016, -0.019±0.027
 == roughness: edge walls (line ⊥ b), Ly/L = 2
    zeta from pooled spectra, modes n >= 2 up to q = 0.1; intrinsic S_psi ~ q^(1-2 zeta) | profile (u(x)) S ~ q^-(1+2 zeta) | intrinsic split at the median travel (memory) | large scales q <= 0.03: intrinsic, profile
-   a=1.00 L=  256 n= 512: intrinsic 1.078±0.047 | profile 0.246±0.072 | travel<218: 1.033±0.059, >: 1.157±0.073 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L=  512 n= 512: intrinsic 1.063±0.019 | profile 0.122±0.031 | travel<446: 1.082±0.027, >: 1.042±0.027 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L= 1024 n= 512: intrinsic 1.080±0.009 | profile 0.063±0.014 | travel<761: 1.069±0.012, >: 1.094±0.013 | q<=0.03: 1.075±0.024, -0.142±0.065
-   a=1.00 L= 2048 n= 192: intrinsic 1.083±0.007 | profile 0.046±0.015 | travel<1204: 1.070±0.010, >: 1.093±0.009 | q<=0.03: 1.021±0.017, -0.074±0.032
-   a=1.00 L= 4096 n=  96: intrinsic 1.100±0.006 | profile 0.074±0.009 | travel<2225: 1.111±0.008, >: 1.086±0.009 | q<=0.03: 1.039±0.010, -0.087±0.022
+   a=1.00 L=  256 n= 512: intrinsic 1.078±0.049 | profile 0.246±0.070 | travel<218: 1.033±0.060, >: 1.157±0.074 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L=  512 n= 512: intrinsic 1.063±0.019 | profile 0.122±0.032 | travel<446: 1.082±0.026, >: 1.042±0.027 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L= 1024 n= 512: intrinsic 1.080±0.009 | profile 0.063±0.014 | travel<761: 1.069±0.012, >: 1.094±0.013 | q<=0.03: 1.075±0.024, -0.142±0.067
+   a=1.00 L= 2048 n= 192: intrinsic 1.083±0.007 | profile 0.046±0.014 | travel<1204: 1.070±0.010, >: 1.093±0.010 | q<=0.03: 1.021±0.015, -0.074±0.036
+   a=1.00 L= 4096 n=  96: intrinsic 1.100±0.006 | profile 0.074±0.009 | travel<2225: 1.111±0.008, >: 1.086±0.009 | q<=0.03: 1.039±0.010, -0.087±0.025
 == roughness: edge walls (line ⊥ b), Ly/L = 2
    zeta from pooled spectra, modes n >= 2 up to q = 0.1; intrinsic S_psi ~ q^(1-2 zeta) | profile (u(x)) S ~ q^-(1+2 zeta) | intrinsic split at the median travel (memory) | large scales q <= 0.03: intrinsic, profile
-   a=1.00 L=  256 n= 512: intrinsic 1.162±0.036 | profile 0.143±0.065 | travel<210: 1.148±0.054, >: 1.154±0.058 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L=  512 n= 512: intrinsic 1.069±0.015 | profile -0.037±0.029 | travel<355: 1.064±0.019, >: 1.078±0.020 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L= 1024 n= 512: intrinsic 1.078±0.007 | profile -0.025±0.013 | travel<581: 1.082±0.009, >: 1.080±0.010 | q<=0.03: 1.064±0.018, -0.259±0.058
-   a=1.00 L= 2048 n= 192: intrinsic 1.076±0.005 | profile -0.026±0.012 | travel<1136: 1.078±0.007, >: 1.075±0.007 | q<=0.03: 1.024±0.011, -0.177±0.029
-   a=1.00 L= 4096 n=  96: intrinsic 1.085±0.004 | profile -0.001±0.009 | travel<2452: 1.087±0.005, >: 1.082±0.004 | q<=0.03: 1.021±0.008, -0.162±0.019
+   a=1.00 L=  256 n= 512: intrinsic 1.162±0.037 | profile 0.143±0.071 | travel<210: 1.148±0.053, >: 1.154±0.051 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L=  512 n= 512: intrinsic 1.069±0.015 | profile -0.037±0.025 | travel<355: 1.064±0.019, >: 1.078±0.019 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L= 1024 n= 512: intrinsic 1.078±0.007 | profile -0.025±0.012 | travel<581: 1.082±0.009, >: 1.080±0.010 | q<=0.03: 1.064±0.019, -0.259±0.055
+   a=1.00 L= 2048 n= 192: intrinsic 1.076±0.005 | profile -0.026±0.010 | travel<1136: 1.078±0.007, >: 1.075±0.007 | q<=0.03: 1.024±0.011, -0.177±0.032
+   a=1.00 L= 4096 n=  96: intrinsic 1.085±0.003 | profile -0.001±0.009 | travel<2452: 1.087±0.005, >: 1.082±0.004 | q<=0.03: 1.021±0.009, -0.162±0.019
 == roughness: edge walls (line ⊥ b), Ly/L = 2
    zeta from pooled spectra, modes n >= 2 up to q = 0.1; intrinsic S_psi ~ q^(1-2 zeta) | profile (u(x)) S ~ q^-(1+2 zeta) | intrinsic split at the median travel (memory) | large scales q <= 0.03: intrinsic, profile
-   a=1.00 L=  256 n= 512: intrinsic 1.193±0.029 | profile 0.018±0.061 | travel<176: 1.192±0.040, >: 1.194±0.040 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L=  512 n= 512: intrinsic 1.096±0.012 | profile -0.038±0.023 | travel<292: 1.094±0.015, >: 1.111±0.020 | q<=0.03: 1.203±0.049, nan±nan
-   a=1.00 L= 1024 n= 512: intrinsic 1.089±0.004 | profile -0.024±0.013 | travel<532: 1.099±0.006, >: 1.081±0.007 | q<=0.03: 1.047±0.010, -0.135±0.056
-   a=1.00 L= 2048 n= 192: intrinsic 1.092±0.003 | profile 0.021±0.012 | travel<1042: 1.091±0.005, >: 1.093±0.004 | q<=0.03: 1.051±0.007, -0.006±0.034
-   a=1.00 L= 4096 n=  96: intrinsic 1.090±0.003 | profile 0.060±0.028 | travel<1801: 1.094±0.004, >: 1.085±0.003 | q<=0.03: 1.041±0.005, 0.153±0.051
+   a=1.00 L=  256 n= 512: intrinsic 1.193±0.031 | profile 0.018±0.062 | travel<176: 1.192±0.037, >: 1.194±0.039 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L=  512 n= 512: intrinsic 1.096±0.012 | profile -0.038±0.024 | travel<292: 1.094±0.015, >: 1.111±0.020 | q<=0.03: 1.203±0.049, nan±nan
+   a=1.00 L= 1024 n= 512: intrinsic 1.089±0.004 | profile -0.024±0.012 | travel<532: 1.099±0.005, >: 1.081±0.006 | q<=0.03: 1.047±0.011, -0.135±0.053
+   a=1.00 L= 2048 n= 192: intrinsic 1.092±0.003 | profile 0.021±0.012 | travel<1042: 1.091±0.005, >: 1.093±0.004 | q<=0.03: 1.051±0.007, -0.006±0.030
+   a=1.00 L= 4096 n=  96: intrinsic 1.090±0.003 | profile 0.060±0.027 | travel<1801: 1.094±0.004, >: 1.085±0.003 | q<=0.03: 1.041±0.005, 0.153±0.049
 == roughness: edge walls (line ⊥ b), Ly/L = 2
    zeta from pooled spectra, modes n >= 2 up to q = 0.1; intrinsic S_psi ~ q^(1-2 zeta) | profile (u(x)) S ~ q^-(1+2 zeta) | intrinsic split at the median travel (memory) | large scales q <= 0.03: intrinsic, profile
-   a=1.00 L=  256 n= 512: intrinsic 1.170±0.013 | profile -0.016±0.050 | travel<120: 1.166±0.020, >: 1.170±0.017 | q<=0.03: nan±nan, nan±nan
-   a=1.00 L=  512 n= 512: intrinsic 1.135±0.006 | profile -0.016±0.020 | travel<246: 1.139±0.008, >: 1.136±0.008 | q<=0.03: 1.089±0.015, nan±nan
-   a=1.00 L= 1024 n= 512: intrinsic 1.110±0.002 | profile 0.020±0.013 | travel<475: 1.113±0.003, >: 1.108±0.003 | q<=0.03: 1.056±0.006, 0.201±0.052
+   a=1.00 L=  256 n= 512: intrinsic 1.170±0.013 | profile -0.016±0.048 | travel<120: 1.166±0.020, >: 1.170±0.017 | q<=0.03: nan±nan, nan±nan
+   a=1.00 L=  512 n= 512: intrinsic 1.135±0.006 | profile -0.016±0.021 | travel<246: 1.139±0.008, >: 1.136±0.008 | q<=0.03: 1.089±0.015, nan±nan
+   a=1.00 L= 1024 n= 512: intrinsic 1.110±0.002 | profile 0.020±0.013 | travel<475: 1.113±0.003, >: 1.108±0.003 | q<=0.03: 1.056±0.006, 0.201±0.049
 == threshold: edge walls (line ⊥ b), Ly/L = 2   (<h_d> = h_c + A L^(-1/nu), L >= 0)
    a=0.50: L=256: 0.02859±0.00013  L=512: 0.02748±0.00011  L=1024: 0.02675±0.00008  L=2048: 0.02628±0.00008
           nu(var) = 1.31±0.09;  h_c[qEW] = 0.02569±0.00009 (chi2/dof 0.2);  h_c[qKPZ] = 0.02527±0.00011 (chi2/dof 0.0);  h_c[free, 1/nu = 0.62±0.20] = 0.02541±0.00054 (chi2/dof 0.0)
-   a=1.00: L=256: 0.03102±0.00012  L=512: 0.02922±0.00007  L=1024: 0.02786±0.00004  L=2048: 0.02707±0.00003  L=4096: 0.02643±0.00002
-          nu(var) = 1.36±0.04;  h_c[qEW] = 0.02577±0.00002 (chi2/dof 13.1);  h_c[qKPZ] = 0.02527±0.00003 (chi2/dof 1.4);  h_c[free, 1/nu = 0.54±0.04] = 0.02511±0.00016 (chi2/dof 1.5)
+   a=1.00: L=256: 0.03102±0.00012  L=512: 0.02922±0.00007  L=1024: 0.02786±0.00004  L=2048: 0.02708±0.00003  L=4096: 0.02643±0.00002
+          nu(var) = 1.38±0.04;  h_c[qEW] = 0.02577±0.00002 (chi2/dof 15.0);  h_c[qKPZ] = 0.02527±0.00003 (chi2/dof 1.9);  h_c[free, 1/nu = 0.53±0.03] = 0.02508±0.00016 (chi2/dof 1.9)
 == threshold: edge walls (line ⊥ b), Ly/L = 2   (<h_d> = h_c + A L^(-1/nu), L >= 0)
    a=1.00: L=256: 0.03828±0.00014  L=512: 0.03594±0.00008  L=1024: 0.03441±0.00005  L=2048: 0.03348±0.00005  L=4096: 0.03273±0.00004
           nu(var) = 1.35±0.06;  h_c[qEW] = 0.03201±0.00004 (chi2/dof 5.4);  h_c[qKPZ] = 0.03136±0.00005 (chi2/dof 0.6);  h_c[free, 1/nu = 0.59±0.04] = 0.03141±0.00020 (chi2/dof 0.8)
@@ -90,78 +90,78 @@ runs: runs/flat_D0.04_b90_A2, runs/flat_D0.05_b90_A2, runs/flat_D0.06_b90_A2, ru
           nu(var) = 1.20±0.04;  h_c[qEW] = 0.06756±0.00007 (chi2/dof 8.2);  h_c[qKPZ] = 0.06669±0.00009 (chi2/dof 23.9);  h_c[free, 1/nu = 0.99±0.05] = 0.06828±0.00013 (chi2/dof 0.2)
 == threshold: edge walls (line ⊥ b), Ly/L = 2   (<h_d> = h_c + A L^(-1/nu), L >= 0)
    a=1.00: L=256: 0.08057±0.00030  L=512: 0.07595±0.00017  L=1024: 0.07330±0.00010
-          nu(var) = 1.21±0.06;  h_c[qEW] = 0.06934±0.00022 (chi2/dof 0.1);  h_c[qKPZ] = 0.06749±0.00029 (chi2/dof 1.5)
+          nu(var) = 1.21±0.05;  h_c[qEW] = 0.06934±0.00022 (chi2/dof 0.1);  h_c[qKPZ] = 0.06749±0.00029 (chi2/dof 1.5)
 == h(s) spectrum: edge walls (line ⊥ b), Ly/L = 2   h = y(s) along the arc length s, S_h ~ q^-(1+2 zeta), modes n >= 2: zeta for q <= 0.1 | q <= 0.03
-   a=0.50 L=  256 n= 256: zeta_h 1.021±0.065 | q<=0.03: nan±nan
-   a=0.50 L=  512 n= 128: zeta_h 1.036±0.034 | q<=0.03: nan±nan
-   a=0.50 L= 1024 n=  64: zeta_h 0.949±0.027 | q<=0.03: 0.720±0.081
-   a=0.50 L= 2048 n=  32: zeta_h 0.993±0.020 | q<=0.03: 0.859±0.066
-   a=1.00 L=  256 n= 512: zeta_h 0.997±0.044 | q<=0.03: nan±nan
-   a=1.00 L=  512 n= 512: zeta_h 0.923±0.017 | q<=0.03: nan±nan
-   a=1.00 L= 1024 n= 512: zeta_h 0.852±0.008 | q<=0.03: 0.656±0.031
-   a=1.00 L= 2048 n= 347: zeta_h 0.806±0.007 | q<=0.03: 0.642±0.016
-   a=1.00 L= 4096 n= 364: zeta_h 0.798±0.004 | q<=0.03: 0.677±0.008
+   a=0.50 L=  256 n= 256: zeta_h 1.021±0.066 | q<=0.03: nan±nan
+   a=0.50 L=  512 n= 128: zeta_h 1.036±0.035 | q<=0.03: nan±nan
+   a=0.50 L= 1024 n=  64: zeta_h 0.949±0.026 | q<=0.03: 0.720±0.086
+   a=0.50 L= 2048 n=  32: zeta_h 0.993±0.020 | q<=0.03: 0.859±0.065
+   a=1.00 L=  256 n= 512: zeta_h 0.997±0.045 | q<=0.03: nan±nan
+   a=1.00 L=  512 n= 512: zeta_h 0.923±0.014 | q<=0.03: nan±nan
+   a=1.00 L= 1024 n= 512: zeta_h 0.852±0.009 | q<=0.03: 0.656±0.032
+   a=1.00 L= 2048 n= 512: zeta_h 0.815±0.006 | q<=0.03: 0.647±0.014
+   a=1.00 L= 4096 n= 384: zeta_h 0.798±0.004 | q<=0.03: 0.677±0.008
 == h(s) spectrum: edge walls (line ⊥ b), Ly/L = 2   h = y(s) along the arc length s, S_h ~ q^-(1+2 zeta), modes n >= 2: zeta for q <= 0.1 | q <= 0.03
-   a=1.00 L=  256 n= 512: zeta_h 0.891±0.046 | q<=0.03: nan±nan
-   a=1.00 L=  512 n= 512: zeta_h 0.852±0.016 | q<=0.03: nan±nan
-   a=1.00 L= 1024 n= 512: zeta_h 0.820±0.009 | q<=0.03: 0.694±0.033
-   a=1.00 L= 2048 n= 192: zeta_h 0.805±0.008 | q<=0.03: 0.691±0.024
+   a=1.00 L=  256 n= 512: zeta_h 0.891±0.044 | q<=0.03: nan±nan
+   a=1.00 L=  512 n= 512: zeta_h 0.852±0.017 | q<=0.03: nan±nan
+   a=1.00 L= 1024 n= 512: zeta_h 0.820±0.009 | q<=0.03: 0.694±0.032
+   a=1.00 L= 2048 n= 192: zeta_h 0.805±0.008 | q<=0.03: 0.691±0.023
    a=1.00 L= 4096 n=  96: zeta_h 0.775±0.008 | q<=0.03: 0.668±0.019
 == h(s) spectrum: edge walls (line ⊥ b), Ly/L = 2   h = y(s) along the arc length s, S_h ~ q^-(1+2 zeta), modes n >= 2: zeta for q <= 0.1 | q <= 0.03
    a=1.00 L=  256 n= 512: zeta_h 0.870±0.044 | q<=0.03: nan±nan
-   a=1.00 L=  512 n= 512: zeta_h 0.838±0.016 | q<=0.03: nan±nan
+   a=1.00 L=  512 n= 512: zeta_h 0.838±0.017 | q<=0.03: nan±nan
    a=1.00 L= 1024 n= 512: zeta_h 0.826±0.010 | q<=0.03: 0.704±0.039
-   a=1.00 L= 2048 n= 192: zeta_h 0.797±0.008 | q<=0.03: 0.734±0.021
-   a=1.00 L= 4096 n=  96: zeta_h 0.777±0.006 | q<=0.03: 0.720±0.016
+   a=1.00 L= 2048 n= 192: zeta_h 0.797±0.009 | q<=0.03: 0.734±0.023
+   a=1.00 L= 4096 n=  96: zeta_h 0.777±0.006 | q<=0.03: 0.720±0.015
 == h(s) spectrum: edge walls (line ⊥ b), Ly/L = 2   h = y(s) along the arc length s, S_h ~ q^-(1+2 zeta), modes n >= 2: zeta for q <= 0.1 | q <= 0.03
-   a=1.00 L=  256 n= 512: zeta_h 0.920±0.040 | q<=0.03: nan±nan
-   a=1.00 L=  512 n= 512: zeta_h 0.837±0.019 | q<=0.03: nan±nan
-   a=1.00 L= 1024 n= 512: zeta_h 0.810±0.009 | q<=0.03: 0.789±0.027
+   a=1.00 L=  256 n= 512: zeta_h 0.920±0.042 | q<=0.03: nan±nan
+   a=1.00 L=  512 n= 512: zeta_h 0.837±0.017 | q<=0.03: nan±nan
+   a=1.00 L= 1024 n= 512: zeta_h 0.810±0.008 | q<=0.03: 0.789±0.029
    a=1.00 L= 2048 n= 192: zeta_h 0.787±0.007 | q<=0.03: 0.758±0.018
-   a=1.00 L= 4096 n=  96: zeta_h 0.777±0.005 | q<=0.03: 0.751±0.011
+   a=1.00 L= 4096 n=  96: zeta_h 0.777±0.006 | q<=0.03: 0.751±0.012
 == h(s) spectrum: edge walls (line ⊥ b), Ly/L = 2   h = y(s) along the arc length s, S_h ~ q^-(1+2 zeta), modes n >= 2: zeta for q <= 0.1 | q <= 0.03
-   a=1.00 L=  256 n= 512: zeta_h 0.909±0.047 | q<=0.03: nan±nan
+   a=1.00 L=  256 n= 512: zeta_h 0.909±0.044 | q<=0.03: nan±nan
    a=1.00 L=  512 n= 512: zeta_h 0.823±0.017 | q<=0.03: nan±nan
    a=1.00 L= 1024 n= 512: zeta_h 0.807±0.007 | q<=0.03: 0.801±0.025
-   a=1.00 L= 2048 n= 192: zeta_h 0.784±0.006 | q<=0.03: 0.780±0.019
-   a=1.00 L= 4096 n=  96: zeta_h 0.768±0.005 | q<=0.03: 0.758±0.011
+   a=1.00 L= 2048 n= 192: zeta_h 0.784±0.006 | q<=0.03: 0.780±0.018
+   a=1.00 L= 4096 n=  96: zeta_h 0.768±0.005 | q<=0.03: 0.758±0.012
 == h(s) spectrum: edge walls (line ⊥ b), Ly/L = 2   h = y(s) along the arc length s, S_h ~ q^-(1+2 zeta), modes n >= 2: zeta for q <= 0.1 | q <= 0.03
-   a=1.00 L=  256 n= 512: zeta_h 0.908±0.036 | q<=0.03: nan±nan
-   a=1.00 L=  512 n= 512: zeta_h 0.807±0.014 | q<=0.03: nan±nan
-   a=1.00 L= 1024 n= 512: zeta_h 0.791±0.006 | q<=0.03: 0.805±0.022
-   a=1.00 L= 2048 n= 192: zeta_h 0.754±0.006 | q<=0.03: 0.768±0.013
+   a=1.00 L=  256 n= 512: zeta_h 0.908±0.041 | q<=0.03: nan±nan
+   a=1.00 L=  512 n= 512: zeta_h 0.807±0.015 | q<=0.03: nan±nan
+   a=1.00 L= 1024 n= 512: zeta_h 0.791±0.007 | q<=0.03: 0.805±0.022
+   a=1.00 L= 2048 n= 192: zeta_h 0.754±0.005 | q<=0.03: 0.768±0.014
    a=1.00 L= 4096 n=  96: zeta_h 0.753±0.005 | q<=0.03: 0.745±0.010
 == h(s) spectrum: edge walls (line ⊥ b), Ly/L = 2   h = y(s) along the arc length s, S_h ~ q^-(1+2 zeta), modes n >= 2: zeta for q <= 0.1 | q <= 0.03
    a=1.00 L=  256 n= 512: zeta_h 0.884±0.034 | q<=0.03: nan±nan
-   a=1.00 L=  512 n= 512: zeta_h 0.844±0.022 | q<=0.03: 1.037±0.097
+   a=1.00 L=  512 n= 512: zeta_h 0.844±0.025 | q<=0.03: 1.037±0.106
    a=1.00 L= 1024 n= 512: zeta_h 0.765±0.005 | q<=0.03: 0.792±0.016
    a=1.00 L= 2048 n= 192: zeta_h 0.752±0.004 | q<=0.03: 0.769±0.010
    a=1.00 L= 4096 n=  96: zeta_h 0.737±0.003 | q<=0.03: 0.729±0.007
 == h(s) spectrum: edge walls (line ⊥ b), Ly/L = 2   h = y(s) along the arc length s, S_h ~ q^-(1+2 zeta), modes n >= 2: zeta for q <= 0.1 | q <= 0.03
    a=1.00 L=  256 n= 512: zeta_h 0.813±0.029 | q<=0.03: nan±nan
-   a=1.00 L=  512 n= 512: zeta_h 0.760±0.007 | q<=0.03: 0.756±0.025
+   a=1.00 L=  512 n= 512: zeta_h 0.760±0.008 | q<=0.03: 0.756±0.024
    a=1.00 L= 1024 n= 512: zeta_h 0.716±0.003 | q<=0.03: 0.706±0.008
 == length: edge walls (line ⊥ b), Ly/L = 2   P ∝ L^alpha (P/L; overhangs = fraction of columns crossing the wall more than once)
    a=0.50: alpha = 1.044±0.005; local 1.05±0.01 1.04±0.02 1.03±0.02
           L=256: 1.153  L=512: 1.195  L=1024: 1.231  L=2048: 1.255
           overhangs: L=256: 0.002  L=512: 0.004  L=1024: 0.016  L=2048: 0.020
-   a=1.00: alpha = 1.010±0.001; local 1.02±0.00 1.01±0.00 1.01±0.00 1.00±0.00
+   a=1.00: alpha = 1.010±0.001; local 1.02±0.00 1.01±0.00 1.01±0.00 1.01±0.00
           L=256: 1.104  L=512: 1.117  L=1024: 1.124  L=2048: 1.132  L=4096: 1.136
           overhangs: L=256: 0.000  L=512: 0.001  L=1024: 0.002  L=2048: 0.003  L=4096: 0.005
 == length: edge walls (line ⊥ b), Ly/L = 2   P ∝ L^alpha (P/L; overhangs = fraction of columns crossing the wall more than once)
-   a=1.00: alpha = 1.026±0.002; local 1.02±0.00 1.03±0.00 1.03±0.01 1.04±0.02
+   a=1.00: alpha = 1.026±0.002; local 1.02±0.00 1.03±0.00 1.03±0.01 1.04±0.01
           L=256: 1.126  L=512: 1.141  L=1024: 1.164  L=2048: 1.186  L=4096: 1.220
           overhangs: L=256: 0.002  L=512: 0.004  L=1024: 0.010  L=2048: 0.032  L=4096: 0.097
 == length: edge walls (line ⊥ b), Ly/L = 2   P ∝ L^alpha (P/L; overhangs = fraction of columns crossing the wall more than once)
-   a=1.00: alpha = 1.064±0.004; local 1.04±0.01 1.05±0.01 1.10±0.02 1.11±0.03
+   a=1.00: alpha = 1.064±0.003; local 1.04±0.01 1.05±0.01 1.10±0.02 1.11±0.03
           L=256: 1.153  L=512: 1.189  L=1024: 1.231  L=2048: 1.320  L=4096: 1.428
           overhangs: L=256: 0.008  L=512: 0.023  L=1024: 0.060  L=2048: 0.165  L=4096: 0.444
 == length: edge walls (line ⊥ b), Ly/L = 2   P ∝ L^alpha (P/L; overhangs = fraction of columns crossing the wall more than once)
-   a=1.00: alpha = 1.109±0.005; local 1.05±0.01 1.15±0.01 1.15±0.03 1.10±0.04
+   a=1.00: alpha = 1.109±0.005; local 1.05±0.01 1.15±0.02 1.15±0.03 1.10±0.04
           L=256: 1.199  L=512: 1.243  L=1024: 1.376  L=2048: 1.523  L=4096: 1.637
           overhangs: L=256: 0.028  L=512: 0.076  L=1024: 0.213  L=2048: 0.470  L=4096: 0.735
 == length: edge walls (line ⊥ b), Ly/L = 2   P ∝ L^alpha (P/L; overhangs = fraction of columns crossing the wall more than once)
-   a=1.00: alpha = 1.149±0.006; local 1.10±0.02 1.15±0.02 1.19±0.03 1.22±0.04
+   a=1.00: alpha = 1.149±0.005; local 1.10±0.02 1.15±0.02 1.19±0.02 1.22±0.04
           L=256: 1.252  L=512: 1.345  L=1024: 1.492  L=2048: 1.706  L=4096: 1.992
           overhangs: L=256: 0.072  L=512: 0.187  L=1024: 0.470  L=2048: 0.753  L=4096: 0.935
 == length: edge walls (line ⊥ b), Ly/L = 2   P ∝ L^alpha (P/L; overhangs = fraction of columns crossing the wall more than once)
@@ -169,11 +169,11 @@ runs: runs/flat_D0.04_b90_A2, runs/flat_D0.05_b90_A2, runs/flat_D0.06_b90_A2, ru
           L=256: 1.352  L=512: 1.475  L=1024: 1.756  L=2048: 2.196  L=4096: 2.990
           overhangs: L=256: 0.259  L=512: 0.558  L=1024: 0.824  L=2048: 0.944  L=4096: 0.975
 == length: edge walls (line ⊥ b), Ly/L = 2   P ∝ L^alpha (P/L; overhangs = fraction of columns crossing the wall more than once)
-   a=1.00: alpha = 1.424±0.013; local 1.29±0.03 1.49±0.04 1.64±0.06 1.52±0.10
+   a=1.00: alpha = 1.424±0.012; local 1.29±0.03 1.49±0.04 1.64±0.06 1.52±0.10
           L=256: 1.469  L=512: 1.791  L=1024: 2.507  L=2048: 3.900  L=4096: 5.583
           overhangs: L=256: 0.562  L=512: 0.837  L=1024: 0.937  L=2048: 0.982  L=4096: 0.985
 == length: edge walls (line ⊥ b), Ly/L = 2   P ∝ L^alpha (P/L; overhangs = fraction of columns crossing the wall more than once)
-   a=1.00: alpha = 1.534±0.021; local 1.49±0.05 1.62±0.05
+   a=1.00: alpha = 1.534±0.020; local 1.49±0.05 1.62±0.05
           L=256: 2.211  L=512: 3.107  L=1024: 4.783
           overhangs: L=256: 0.875  L=512: 0.958  L=1024: 0.987
 == roughness density (Caballero-Giamarchi): edge walls (line ⊥ b), Ly/L = 2   B(r) = slope of -2 ln chi(q, r) vs q^2 at q -> 0 (= exact <Δu^2> + B(0), u the signed height); local slope d lnB/d ln r of B - B(0) (2 zeta for zeta < 1; 2 for zeta > 1); B(32) - B(0) vs L ∝ L^(2 zeta - 2) for zeta > 1; B(0) = overhangs
@@ -185,9 +185,9 @@ runs: runs/flat_D0.04_b90_A2, runs/flat_D0.05_b90_A2, runs/flat_D0.06_b90_A2, ru
    a=1.00 L=  256 n= 512: B(0) = 0.281 | slope r 2-16: 1.82  16-128: 1.04  8-32: 1.60 | B(32) - B(0) = 124.7 | max |B - Bdir| / Bdir = 3.5e-08
    a=1.00 L=  512 n= 512: B(0) = 2.01 | slope r 2-16: 1.83  16-128: 1.25  16-64: 1.38 | B(32) - B(0) = 150.6 | max |B - Bdir| / Bdir = 4.9e-09
    a=1.00 L= 1024 n= 512: B(0) = 9.06 | slope r 2-16: 1.82  16-128: 1.32  32-128: 1.23 | B(32) - B(0) = 164.2 | max |B - Bdir| / Bdir = 6.8e-09
-   a=1.00 L= 2048 n= 347: B(0) = 45.3 | slope r 2-16: 1.83  16-128: 1.38  64-256: 1.16 | B(32) - B(0) = 174.4 | max |B - Bdir| / Bdir = 2.2e-08
-   a=1.00 L= 4096 n= 364: B(0) = 74.6 | slope r 2-16: 1.83  16-128: 1.40  128-512: 1.15 | B(32) - B(0) = 182.2 | max |B - Bdir| / Bdir = 1.2e-07
-          B(32) - B(0) ∝ L^0.13  -> zeta = 1.07 if anomalous (zeta > 1); local 0.27 0.12 0.09 0.06
+   a=1.00 L= 2048 n= 512: B(0) = 37.5 | slope r 2-16: 1.83  16-128: 1.38  64-256: 1.16 | B(32) - B(0) = 175.4 | max |B - Bdir| / Bdir = 1.9e-08
+   a=1.00 L= 4096 n= 384: B(0) = 72.7 | slope r 2-16: 1.83  16-128: 1.40  128-512: 1.15 | B(32) - B(0) = 182.6 | max |B - Bdir| / Bdir = 1.1e-07
+          B(32) - B(0) ∝ L^0.13  -> zeta = 1.07 if anomalous (zeta > 1); local 0.27 0.12 0.10 0.06
 == roughness density (Caballero-Giamarchi): edge walls (line ⊥ b), Ly/L = 2   B(r) = slope of -2 ln chi(q, r) vs q^2 at q -> 0 (= exact <Δu^2> + B(0), u the signed height); local slope d lnB/d ln r of B - B(0) (2 zeta for zeta < 1; 2 for zeta > 1); B(32) - B(0) vs L ∝ L^(2 zeta - 2) for zeta > 1; B(0) = overhangs
    a=1.00 L=  256 n= 512: B(0) = 1.56 | slope r 2-16: 1.76  16-128: 1.00  8-32: 1.53 | B(32) - B(0) = 138.2 | max |B - Bdir| / Bdir = 4.9e-09
    a=1.00 L=  512 n= 512: B(0) = 9.98 | slope r 2-16: 1.76  16-128: 1.21  16-64: 1.32 | B(32) - B(0) = 162.2 | max |B - Bdir| / Bdir = 5.2e-09
